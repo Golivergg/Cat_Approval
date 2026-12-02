@@ -1,0 +1,292 @@
+{
+  "projeto": "CAT ECONOMY | FICTÍCIO",
+  "preparado_em": "2026-11-29",
+  "principal": "CAT-MAN-001 v2.5",
+  "paginas_por_manual": 60,
+  "clausulas_por_manual": 56,
+  "versoes": [
+    {
+      "version": "1.0",
+      "kind": "historico",
+      "emission": "2025-12-15",
+      "effective": "2026-01-01",
+      "end": "2026-09-30",
+      "path": "02_historico/CAT_ECONOMY_manual_v1_0_historico.pdf",
+      "status": "HISTÓRICO | NÃO USAR COMO REGRA ATUAL"
+    },
+    {
+      "version": "2.0",
+      "kind": "base",
+      "emission": "2026-09-25",
+      "effective": "2026-10-01",
+      "end": null,
+      "path": "02_historico/CAT_ECONOMY_manual_v2_0_base.pdf",
+      "status": "BASE DE OUTUBRO | CONFERIR ERRATAS"
+    },
+    {
+      "version": "2.5",
+      "kind": "consolidado",
+      "emission": "2026-11-20",
+      "effective": "2026-11-20",
+      "end": null,
+      "path": "01_principal/CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+      "status": "CONSOLIDADO | POSIÇÃO EM 29/11/2026"
+    }
+  ],
+  "parametros_por_edicao": {
+    "1.0": {
+      "resgate": "60",
+      "cutoff": "16h00",
+      "complement": "5",
+      "complaint": "10",
+      "access": "3",
+      "retention": "24"
+    },
+    "2.0": {
+      "resgate": "30",
+      "cutoff": "16h00",
+      "complement": "5",
+      "complaint": "10",
+      "access": "3",
+      "retention": "24"
+    },
+    "2.5": {
+      "resgate": "30",
+      "cutoff": "15h00",
+      "complement": "10",
+      "complaint": "7",
+      "access": "2",
+      "retention": "36"
+    }
+  },
+  "erratas": [
+    {
+      "id": "CAT-ERR-2026-001",
+      "clause": "6.2",
+      "topic": "Horário de corte de aquisições",
+      "published": "2026-10-05",
+      "effective": "2026-10-10",
+      "version": "2.1",
+      "token": "cutoff",
+      "old": "16h00",
+      "new": "15h00",
+      "trigger": "Data e horário em que a ordem de aquisição fica completa.",
+      "reason": "Antecipar o fechamento da fila para ampliar o período de conferência operacional, sem alterar o prazo de carência de resgate.",
+      "transition": "Ordens completadas antes de 10/10/2026 conservam a classificação pelo corte de 16h00. Ordens completadas a partir de 10/10/2026 seguem o corte de 15h00. Não reclassificar aquisições já confirmadas.",
+      "example": "Uma ordem completa às 15h30 em 09/10/2026 entra na fila daquele dia. Uma ordem completa às 15h30 em 13/10/2026 entra na fila do dia útil seguinte. O dia 12/10 é útil no calendário fictício, que não considera feriados.",
+      "oldrule": "O horário de corte para classificar uma ordem completa de aquisição no processamento do mesmo dia útil é 16h00, no fuso America/Sao_Paulo.",
+      "newrule": "O horário de corte para classificar uma ordem completa de aquisição no processamento do mesmo dia útil é 15h00, no fuso America/Sao_Paulo.",
+      "preserved": "Mantêm-se a inclusão de ordens no horário exato, a regra de ordem completa e a ausência de garantia de execução instantânea.",
+      "area": "Operações"
+    },
+    {
+      "id": "CAT-ERR-2026-002",
+      "clause": "3.2",
+      "topic": "Prazo de complementação cadastral",
+      "published": "2026-10-19",
+      "effective": "2026-10-22",
+      "version": "2.2",
+      "token": "complement",
+      "old": "5",
+      "new": "10",
+      "trigger": "Data da comunicação registrada da pendência.",
+      "reason": "Ampliar o período para reunir documentos sintéticos e reduzir arquivamentos causados por complementações incompletas.",
+      "transition": "Comunicações de pendência até 21/10/2026 conservam cinco dias úteis. Comunicações a partir de 22/10/2026 têm dez dias úteis. A mudança não reinicia prazo de processo já comunicado.",
+      "example": "Uma pendência comunicada em 21/10/2026 vence em 28/10/2026. Outra comunicada em 22/10/2026 vence em 05/11/2026. Em ambos os casos, exclui-se o dia da comunicação e contam-se apenas segundas a sextas-feiras.",
+      "oldrule": "O prazo para complementar uma solicitação é de 5 dias úteis, contado conforme 7.4 a partir da comunicação registrada da pendência.",
+      "newrule": "O prazo para complementar uma solicitação é de 10 dias úteis, contado conforme 7.4 a partir da comunicação registrada da pendência.",
+      "preserved": "Mantêm-se o pedido específico de itens ausentes, a revisão humana de divergências e a distinção entre recebimento de arquivos e validação de identidade.",
+      "area": "Cadastro"
+    },
+    {
+      "id": "CAT-ERR-2026-003",
+      "clause": "10.4",
+      "topic": "Resposta conclusiva a reclamações",
+      "published": "2026-10-30",
+      "effective": "2026-11-03",
+      "version": "2.3",
+      "token": "complaint",
+      "old": "10",
+      "new": "7",
+      "trigger": "Data de recebimento registrado da reclamação completa.",
+      "reason": "Reduzir o prazo interno de resposta conclusiva, mantendo o registro explícito de atrasos e a independência da revisão.",
+      "transition": "Reclamações completas recebidas até 02/11/2026 conservam dez dias úteis. Reclamações recebidas a partir de 03/11/2026 seguem sete dias úteis. Não alterar o prazo de reclamação em andamento.",
+      "example": "Reclamação completa recebida em 02/11/2026 vence em 16/11/2026. Reclamação completa recebida em 03/11/2026 vence em 12/11/2026. Feriados reais não são excluídos da contagem fictícia.",
+      "oldrule": "Uma reclamação completa deve receber resposta conclusiva em até 10 dias úteis, contados conforme 7.4 a partir do recebimento registrado.",
+      "newrule": "Uma reclamação completa deve receber resposta conclusiva em até 7 dias úteis, contados conforme 7.4 a partir do recebimento registrado.",
+      "preserved": "Aviso de recebimento ou de atraso não substitui resposta conclusiva. O prazo não é promessa de pagamento de resgate nem de indenização.",
+      "area": "Atendimento"
+    },
+    {
+      "id": "CAT-ERR-2026-004",
+      "clause": "11.2",
+      "topic": "Revisão inicial de acesso ao histórico",
+      "published": "2026-11-09",
+      "effective": "2026-11-12",
+      "version": "2.4",
+      "token": "access",
+      "old": "3",
+      "new": "2",
+      "trigger": "Data de protocolo do pedido de acesso ao histórico.",
+      "reason": "Priorizar a triagem humana de pedidos de acesso sem autorizar exposição automática de registros ou dados de outros casos.",
+      "transition": "Pedidos protocolados até 11/11/2026 conservam três dias úteis para revisão inicial. Pedidos protocolados desde 12/11/2026 seguem dois dias úteis. A mudança não define prazo final de entrega.",
+      "example": "Pedido protocolado em 11/11/2026 tem revisão inicial até 16/11/2026. Pedido protocolado em 12/11/2026 também vence em 16/11/2026, mas por aplicação de prazo diferente.",
+      "oldrule": "O pedido de acesso ao histórico do próprio caso deve receber revisão humana inicial em até 3 dias úteis, contados conforme 7.4 a partir do protocolo.",
+      "newrule": "O pedido de acesso ao histórico do próprio caso deve receber revisão humana inicial em até 2 dias úteis, contados conforme 7.4 a partir do protocolo.",
+      "preserved": "Permanece necessária a delimitação dos registros e a verificação do destino de envio. Não há prazo final universal de entrega do histórico.",
+      "area": "Proteção de Registros"
+    },
+    {
+      "id": "CAT-ERR-2026-005",
+      "clause": "11.3",
+      "topic": "Retenção de registros de casos encerrados",
+      "published": "2026-11-17",
+      "effective": "2026-11-20",
+      "version": "2.5",
+      "token": "retention",
+      "old": "24",
+      "new": "36",
+      "trigger": "Data do encerramento do caso.",
+      "reason": "Ampliar o histórico disponível para reconciliação e revisão de casos encerrados após a mudança. Trata-se de prazo interno fictício, sem alegação de fundamento legal real.",
+      "transition": "Casos encerrados até 19/11/2026 conservam retenção de 24 meses. Casos encerrados desde 20/11/2026 ficam preservados por 36 meses. Impedimentos de descarte e reabertura seguem 11.3.",
+      "example": "Caso encerrado em 19/11/2026 tem término ordinário de retenção em 19/11/2028. Caso encerrado em 20/11/2026 tem término ordinário em 20/11/2029. O descarte depende de verificar se existe revisão ou investigação aberta.",
+      "oldrule": "Os registros de casos encerrados ficam preservados por 24 meses a partir da data de encerramento.",
+      "newrule": "Os registros de casos encerrados ficam preservados por 36 meses a partir da data de encerramento.",
+      "preserved": "Edições normativas permanecem no arquivo de referência. Casos em revisão ou investigação não são descartados apenas pelo vencimento do período ordinário.",
+      "area": "Gestão Documental"
+    }
+  ],
+  "lacunas_intencionais": [
+    "elegibilidade etária",
+    "procedimento de declaração de IR",
+    "prazo de liquidação",
+    "câmbio",
+    "spread",
+    "tributação real"
+  ],
+  "fontes_reais": [
+    {
+      "titulo": "CVM | consulta documental de fundo",
+      "url": "https://cvmweb.cvm.gov.br/SWB/Sistemas/SCW/CPublica/CConsolFdo/ResultBuscaDocsFdo.aspx?PK_PARTIC=79171",
+      "uso": "Navegação por regulamento e lâmina; identificação de fontes e versões. O fundo da consulta não é a Estrutura Horizonte.",
+      "consulta": "2026-11-29"
+    },
+    {
+      "titulo": "CVM | regulamento histórico BTG Previdência",
+      "url": "https://sistemas.cvm.gov.br/docsrecebidos/20200512124541UP8fb5b1ff91034a83a4aa6638cc2564c8.pdf",
+      "uso": "Exemplo histórico arquivado em 2020, com 30 páginas. Inspiração para capítulos, artigos e responsabilidades; não comprova regras atuais.",
+      "consulta": "2026-11-29"
+    },
+    {
+      "titulo": "Banco do Brasil | informe e condições comerciais",
+      "url": "https://www.bb.com.br/uci/informe-mensal.html?gfi=1100",
+      "uso": "Referência de campos de taxas, cotização e crédito de resgate. A página é dinâmica; o informe de setembro/2026 foi localizado na pesquisa. Não houve reprodução do texto comercial.",
+      "consulta": "2026-11-29"
+    },
+    {
+      "titulo": "Itaú Asset | FAQ",
+      "url": "https://www.itauassetmanagement.com.br/aprenda/faq/",
+      "uso": "Referência de perguntas por assunto e explicação de conceitos. O conteúdo tributário real não foi incorporado ao cenário.",
+      "consulta": "2026-11-29"
+    },
+    {
+      "titulo": "Cupertino Capital | política KYC",
+      "url": "https://cupertinocapital.com.br/v2/wp-content/uploads/2024/12/Cupertino-Politica-KYC-e-Prevencao-a-Lavagem-de-Dinheiro-e-ao-Terrorismo.pdf",
+      "uso": "V.0, emissão de 13/08/2024, 18 páginas. Referência de organização de finalidade, abrangência, cadastro e responsabilidades; sem copiar política ou dados reais.",
+      "consulta": "2026-11-29"
+    },
+    {
+      "titulo": "CVM | Resoluções 175 e 50",
+      "url": "https://conteudo.cvm.gov.br/legislacao/resolucoes/resol175.html",
+      "uso": "Contexto documental de fundos e cadastro. A Resolução 50 está em https://conteudo.cvm.gov.br/legislacao/resolucoes/resol050.html. Não se atribui enquadramento regulatório à empresa inventada.",
+      "consulta": "2026-11-29"
+    }
+  ],
+  "arquivos": [
+    {
+      "caminho": "01_principal/CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+      "bytes": 237739,
+      "sha256": "f211888e89356434fa0709b7589a005e2a556d037ebd021943e6bc0923a91e96"
+    },
+    {
+      "caminho": "02_historico/CAT_ECONOMY_manual_v1_0_historico.pdf",
+      "bytes": 237051,
+      "sha256": "cc0e94bd7bf9015c2a0f3633a21034df6b32d2dfa253b015adadf3c8d74b6866"
+    },
+    {
+      "caminho": "02_historico/CAT_ECONOMY_manual_v2_0_base.pdf",
+      "bytes": 237080,
+      "sha256": "7e037a97f7a7c1d37ecabc11c27b5daadc118c0a23d3085649cf741518bc35d4"
+    },
+    {
+      "caminho": "03_erratas/CAT-ERR-2026-001.pdf",
+      "bytes": 79950,
+      "sha256": "fcde8852523f6989587c139700fd98c01f05a537b8e94a116b8660087c16cb06"
+    },
+    {
+      "caminho": "03_erratas/CAT-ERR-2026-002.pdf",
+      "bytes": 79849,
+      "sha256": "3826c54b8d18579b272f53089f3e6ae79effe80915ba2d959d62095803656f8a"
+    },
+    {
+      "caminho": "03_erratas/CAT-ERR-2026-003.pdf",
+      "bytes": 79771,
+      "sha256": "ee80ad1e38fd09787f95578adebd62d8a15d41c9333c93b2209da20edf4e2b08"
+    },
+    {
+      "caminho": "03_erratas/CAT-ERR-2026-004.pdf",
+      "bytes": 79890,
+      "sha256": "1a816306ac7935436fda1000739a92a61c80cac3a6a47491498146e6e9dcead3"
+    },
+    {
+      "caminho": "03_erratas/CAT-ERR-2026-005.pdf",
+      "bytes": 79797,
+      "sha256": "234e4ee6d6b5433a54cb37e944cc0752e05a3dc8d02bab9fca7d8cc9cd288d8c"
+    },
+    {
+      "caminho": "03_erratas/CAT_ECONOMY_caderno_de_cinco_erratas.pdf",
+      "bytes": 394495,
+      "sha256": "f8451632625f89c27a13342b99feb2dac500b50c97f9ff8f0e53b0649064e597"
+    },
+    {
+      "caminho": "04_documentacao/CAT_ECONOMY_guia_de_versoes_e_referencias.pdf",
+      "bytes": 88259,
+      "sha256": "a6a4b2dd9db33e7a57f16020c36d65ff890c1c96059545aa3af0633458e69b48"
+    },
+    {
+      "caminho": "04_documentacao/verificacao_do_conjunto.json",
+      "bytes": 2894,
+      "sha256": "36e6a9f97b2d30ef6d1bef6c0e9f39c6ff06a0571fad1332b725cfd53f482d6d"
+    },
+    {
+      "caminho": "05_fontes_editaveis/erratas_estruturadas.json",
+      "bytes": 7217,
+      "sha256": "1fefc7ab344123ec5d34695952f7b1d875f784b9eb3650c6eed1bbaa0ede753c"
+    },
+    {
+      "caminho": "05_fontes_editaveis/manual_v1_0.md",
+      "bytes": 87663,
+      "sha256": "29e31d4bf64988e82070eb8f1123b727cf5a0fc614d67859bcde4cb1b21bef60"
+    },
+    {
+      "caminho": "05_fontes_editaveis/manual_v2_0.md",
+      "bytes": 87658,
+      "sha256": "ad4bcae82d616493d5a034239c2647c5098f52a13ff7a88a59f2bad80cb356c9"
+    },
+    {
+      "caminho": "05_fontes_editaveis/manual_v2_5.md",
+      "bytes": 89135,
+      "sha256": "791066694817c19bff960b94a65bfea76a9213cc3d173aaa783a16a40fcdffb2"
+    },
+    {
+      "caminho": "06_avaliacao_nao_indexar/perguntas_gabarito_CAT_v1.json",
+      "bytes": 15424,
+      "sha256": "1d8d71d35bc76668be3da29226b91cb90f02bd01279f018166fcf83aaee55208"
+    },
+    {
+      "caminho": "LEIA_PRIMEIRO.txt",
+      "bytes": 1371,
+      "sha256": "d798daec7d83c713ac5e29bca56989d8d1d325bb9a1c9295dd31352fd23bbdac"
+    }
+  ]
+}

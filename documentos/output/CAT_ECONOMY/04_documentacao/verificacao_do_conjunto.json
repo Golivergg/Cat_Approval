@@ -1,0 +1,77 @@
+{
+  "data": "2026-11-29",
+  "verificacoes": [
+    {
+      "arquivo": "01_principal\\CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+      "paginas": 60,
+      "todas_paginas_com_rodape_ficticio": true,
+      "caracteres_texto": 101499
+    },
+    {
+      "arquivo": "02_historico\\CAT_ECONOMY_manual_v1_0_historico.pdf",
+      "paginas": 60,
+      "todas_paginas_com_rodape_ficticio": true,
+      "caracteres_texto": 100360
+    },
+    {
+      "arquivo": "02_historico\\CAT_ECONOMY_manual_v2_0_base.pdf",
+      "paginas": 60,
+      "todas_paginas_com_rodape_ficticio": true,
+      "caracteres_texto": 100383
+    },
+    {
+      "arquivo": "03_erratas\\CAT-ERR-2026-001.pdf",
+      "paginas": 2,
+      "todas_paginas_com_rodape_ficticio": true,
+      "caracteres_texto": 2793
+    },
+    {
+      "arquivo": "03_erratas\\CAT-ERR-2026-002.pdf",
+      "paginas": 2,
+      "todas_paginas_com_rodape_ficticio": true,
+      "caracteres_texto": 2758
+    },
+    {
+      "arquivo": "03_erratas\\CAT-ERR-2026-003.pdf",
+      "paginas": 2,
+      "todas_paginas_com_rodape_ficticio": true,
+      "caracteres_texto": 2754
+    },
+    {
+      "arquivo": "03_erratas\\CAT-ERR-2026-004.pdf",
+      "paginas": 2,
+      "todas_paginas_com_rodape_ficticio": true,
+      "caracteres_texto": 2796
+    },
+    {
+      "arquivo": "03_erratas\\CAT-ERR-2026-005.pdf",
+      "paginas": 2,
+      "todas_paginas_com_rodape_ficticio": true,
+      "caracteres_texto": 2768
+    },
+    {
+      "arquivo": "03_erratas\\CAT_ECONOMY_caderno_de_cinco_erratas.pdf",
+      "paginas": 10,
+      "todas_paginas_com_rodape_ficticio": true,
+      "caracteres_texto": 13869
+    },
+    {
+      "arquivo": "04_documentacao\\CAT_ECONOMY_guia_de_versoes_e_referencias.pdf",
+      "paginas": 5,
+      "todas_paginas_com_rodape_ficticio": true,
+      "caracteres_texto": 7321
+    }
+  ],
+  "total_paginas_pdf_incluindo_caderno_duplicado": 205,
+  "criterios": [
+    "Rodapé FICTÍCIO em cada página",
+    "Paginação dos manuais igual a 60",
+    "56 cláusulas nos manuais e sumário com destinos",
+    "Sem placeholders ou páginas vazias",
+    "Texto pesquisável preservado"
+  ],
+  "nota": "As páginas do caderno de erratas repetem os cinco documentos individuais. A revisão visual é registrada após a inspeção das imagens.",
+  "revisao_visual": "Imagens renderizadas com PDFium; inspeção de todas as páginas do principal por pranchas, páginas ampliadas de texto, sumário e errata, capas históricas, caderno das cinco erratas e guia. Ajustados espaçamento do sumário e separação tipográfica de subtítulos e parágrafos.",
+  "calculos_de_prazos_verificados": 6,
+  "verificacao_de_conteudo": "Carência histórica de 60 dias e atual de 30 dias; cinco mudanças com valores e transições distintos; fórmula de aquisição e lacunas intencionais conferidas."
+}

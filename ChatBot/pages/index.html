@@ -1,0 +1,38 @@
+{% extends "notes/base.html" %}
+
+{% block content %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'notes/style/style.css' %}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Redaction+70:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+
+<img src="{% static 'notes/img/logo-getit.png' %}" width="100" height="60"/>
+
+
+<h1>Get-it</h1>
+
+<ul>
+  {% for note in notes %}
+  <li>{{ note.id }}.{{ note.title }} <a href="anotacoes/{{ note.id }}/">✏️</a> <a href="anotacoes/{{ note.id }}/apagar/">❌</a></li>
+  <p>{{ note.content }}</p>
+  {% empty %}
+  <li>Nenhuma anotação por enquanto.</li>
+  {% endfor %}
+</ul>
+
+<form method="post" action="/">
+{% csrf_token %}
+  <label for="titulo">Título</label>
+  <input id="titulo" type="text" name="titulo" />
+
+  <label for="detalhes">Detalhes</label>
+  <textarea id="detalhes" name="detalhes"></textarea>
+
+  <input type="submit" />
+</form>
+
+{% endblock %}
