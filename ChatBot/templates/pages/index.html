@@ -10,17 +10,18 @@
           <h2 id="titulo-chats">Chats</h2>
           <p><a href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" rel="noopener">Novo chat</a></p>
           {% if chats %}
-          <ul>
-            {% for chat in chats %}
-            <li>
-              <a href="{% url 'chat' chat.pk %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" rel="noopener"{% if chat == chat_atual %} aria-current="page"{% endif %}>
-                Chat {{ forloop.revcounter }}
-              </a>
-            </li>
-            {% endfor %}
-          </ul>
+            <ul>
+              {% for id_chat, numero in chats %}
+                <li>
+                  <a href="{% url 'chat' id_chat %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}"
+                     rel="noopener"{% if id_chat == chat_id %} aria-current="page"{% endif %}>
+                    Chat {{ numero }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
           {% else %}
-          <p>Nenhum chat ainda.</p>
+            <p>Nenhum chat ainda.</p>
           {% endif %}
         </nav>
       </aside>
@@ -29,30 +30,30 @@
       <main>
         <div align="right">
           {% if user.is_authenticated %}
-          <form action="{% url 'logout' %}" method="post">
-            {% csrf_token %}
-            <button type="submit">Sair</button>
-          </form>
+            <form action="{% url 'logout' %}" method="post">
+              {% csrf_token %}
+              <button type="submit">Sair</button>
+            </form>
           {% else %}
-          <button type="button" disabled>Entrar</button>
-          <button type="button" disabled>Registrar</button>
+            <button type="button" disabled>Entrar</button>
+            <button type="button" disabled>Registrar</button>
           {% endif %}
         </div>
-        <h1>{% if chat_atual %}Chat {{ numero_chat_atual }}{% else %}ChatBot{% endif %}</h1>
+        <h1>{% if numero_chat_atual %}Chat {{ numero_chat_atual }}{% else %}ChatBot{% endif %}</h1>
         <img src="{% static 'chatbot/gato.png' %}" alt="Gato laranja deitado no sofá" width="520" height="347" />
         <section aria-label="Mensagens">
           {% if mensagens %}
-          <table role="presentation" width="100%">
-            {% for mensagem in mensagens %}
-            <tr>
-              <td align="{% if mensagem.eh_do_bot %}left{% else %}right{% endif %}">
-                <strong>{% if mensagem.eh_do_bot %}Bot{% else %}{{ conta.nome }}{% endif %}</strong>
-                <time datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'d/m/Y H:i' }}</time>
-                {{ mensagem.conteudo|linebreaks }}
-              </td>
-            </tr>
-            {% endfor %}
-          </table>
+            <table role="presentation" width="100%">
+              {% for mensagem in mensagens %}
+                <tr>
+                  <td align="{% if mensagem.eh_do_bot %}left{% else %}right{% endif %}">
+                    <strong>{% if mensagem.eh_do_bot %}Bot{% else %}{{ conta.nome }}{% endif %}</strong>
+                    <time datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'d/m/Y H:i' }}</time>
+                    {{ mensagem.conteudo|linebreaks }}
+                  </td>
+                </tr>
+              {% endfor %}
+            </table>
           {% endif %}
         </section>
         {% if erro %}<p role="alert">{{ erro }}</p>{% endif %}

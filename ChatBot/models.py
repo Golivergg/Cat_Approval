@@ -2,7 +2,6 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
-# Create your models here.
 
 class Usuario(models.Model):
     nome = models.CharField()
@@ -26,8 +25,10 @@ class Visitante(models.Model):
             models.UniqueConstraint(fields=['sessao', 'aba'], name='visitante_por_aba'),
         ]
 
+
 class Chat(models.Model):
     conta = models.ForeignKey(Usuario, models.CASCADE)
+
 
 class MensagemChatBot(models.Model):
     conta = models.ForeignKey(Usuario, models.CASCADE)
@@ -36,15 +37,17 @@ class MensagemChatBot(models.Model):
     eh_do_bot = models.BooleanField()
     criada_em = models.DateTimeField(default=timezone.now)
 
+
 class Conversas(models.Model):
-    conta = models.ForeignKey(Usuario,models.DO_NOTHING)
+    conta = models.ForeignKey(Usuario, models.DO_NOTHING)
+
 
 class MensagemConversas(models.Model):
-    conta = models.ForeignKey(Usuario,models.DO_NOTHING)
+    conta = models.ForeignKey(Usuario, models.DO_NOTHING)
     conteudo = models.TextField()
     conversa = models.ForeignKey(Conversas, models.DO_NOTHING)
     eh_do_usuario = models.BooleanField()
 
 
 class Configuracoes(models.Model):
-    conta = models.ForeignKey(Usuario,models.DO_NOTHING)
+    conta = models.ForeignKey(Usuario, models.DO_NOTHING)
