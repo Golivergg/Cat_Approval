@@ -1,0 +1,75 @@
+"""Criação, renovação e limpeza das contas temporárias do chat."""
+
+from datetime import timedelta
+from threading import Timer
+from uuid import uuid4
+
+from django.db import connection
+from django.utils import timezone
+
+from ChatBot.models import Usuario, Visitante
+
+
+NOME_VISITANTE = "Visitante"
+PRAZO_VISITANTE = timedelta(minutes=15)
+PRAZO_FECHAR_ABA = timedelta(seconds=20)
+
+
+def limpar_visitantes_expirados(agora):
+    Usuario.objects.filter(visitante__expira_em__lte=agora).delete()
+
+
+def obter_visitante(sessao, aba, agora, *, nova_pagina):
+    expira_em = agora + PRAZO_VISITANTE
+    visitante, criado = Visitante.objects.select_related("conta").get_or_create(
+        sessao=sessao,
+        aba=aba,
+        defaults={
+            "conta": lambda: Usuario.objects.create(nome=NOME_VISITANTE),
+            "pagina": uuid4(),
+            "expira_em": expira_em,
+        },
+    )
+    if criado:
+        return visitante
+
+    campos = ["expira_em"]
+    visitante.expira_em = expira_em
+    if nova_pagina:
+        visitante.pagina = uuid4()
+        campos.append("pagina")
+    visitante.save(update_fields=campos)
+    return visitante
+
+
+def atualizar_presenca(sessao, aba, pagina, *, fechando):
+    agora = timezone.now()
+    visitantes = Visitante.objects.filter(
+        sessao=sessao, aba=aba, pagina=pagina, expira_em__gt=agora,
+    )
+    if not fechando:
+        renovados = visitantes.update(expira_em=agora + PRAZO_VISITANTE)
+        limpar_visitantes_expirados(agora)
+        return bool(renovados)
+
+    expira_em = agora + PRAZO_FECHAR_ABA
+    if visitantes.filter(expira_em__gt=expira_em).update(expira_em=expira_em):
+        # A mesma aba pode navegar ou recarregar antes da limpeza.
+        limpeza = Timer(
+            PRAZO_FECHAR_ABA.total_seconds(), _limpar_aba_encerrada, (sessao, aba, pagina),
+        )
+        limpeza.daemon = True
+        limpeza.start()
+    return True
+
+
+def _limpar_aba_encerrada(sessao, aba, pagina):
+    try:
+        Usuario.objects.filter(
+            visitante__sessao=sessao,
+            visitante__aba=aba,
+            visitante__pagina=pagina,
+            visitante__expira_em__lte=timezone.now(),
+        ).delete()
+    finally:
+        connection.close()

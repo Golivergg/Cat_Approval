@@ -1,10 +1,12 @@
-from django.contrib import admin
-from django.urls import path, include
+from django.contrib.auth.views import LogoutView
+from django.urls import path
+
 from . import views
-# from usuarios.views import inicio
-# from usuarios.google import retorno_google
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', views.index, name = "index"),
+    path('', views.index, name='index'),
+    path('chats/<int:chat_id>/', views.index, name='chat'),
+    path('visitante/', views.atualizar_visitante, name='atualizar_visitante'),
+    path('avatar/', views.avatar, name='avatar'),
+    path('logout/', LogoutView.as_view(next_page='index'), name='logout'),
 ]

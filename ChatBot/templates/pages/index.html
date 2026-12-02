@@ -1,0 +1,88 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block content %}
+<table role="presentation" cellspacing="16">
+  <tr>
+    <td width="220" valign="top">
+      <aside aria-label="Barra lateral">
+        <nav aria-labelledby="titulo-chats">
+          <h2 id="titulo-chats">Chats</h2>
+          <p><a href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" rel="noopener">Novo chat</a></p>
+          {% if chats %}
+            <ul>
+              {% for id_chat, numero in chats %}
+                <li>
+                  <a href="{% url 'chat' id_chat %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}"
+                     rel="noopener"{% if id_chat == chat_id %} aria-current="page"{% endif %}>
+                    Chat {{ numero }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>Nenhum chat ainda.</p>
+          {% endif %}
+        </nav>
+      </aside>
+    </td>
+    <td rowspan="2" valign="top" width="560">
+      <main>
+        <div align="right">
+          {% if user.is_authenticated %}
+            <form action="{% url 'logout' %}" method="post">
+              {% csrf_token %}
+              <button type="submit">Sair</button>
+            </form>
+          {% else %}
+            <button type="button" disabled>Entrar</button>
+            <button type="button" disabled>Registrar</button>
+          {% endif %}
+        </div>
+        <h1>{% if numero_chat_atual %}Chat {{ numero_chat_atual }}{% else %}ChatBot{% endif %}</h1>
+        <img src="{% static 'chatbot/gato.png' %}" alt="Gato laranja deitado no sofá" width="520" height="347" />
+        <section aria-label="Mensagens">
+          {% if mensagens %}
+            <table role="presentation" width="100%">
+              {% for mensagem in mensagens %}
+                <tr>
+                  <td align="{% if mensagem.eh_do_bot %}left{% else %}right{% endif %}">
+                    <strong>{% if mensagem.eh_do_bot %}Bot{% else %}{{ conta.nome }}{% endif %}</strong>
+                    <time datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'d/m/Y H:i' }}</time>
+                    {{ mensagem.conteudo|linebreaks }}
+                  </td>
+                </tr>
+              {% endfor %}
+            </table>
+          {% endif %}
+        </section>
+        {% if erro %}<p role="alert">{{ erro }}</p>{% endif %}
+        <form id="enviar-mensagem" method="post">
+          {% csrf_token %}
+          <label for="mensagem">Envie a mensagem</label>
+          <br />
+          <textarea id="mensagem" name="mensagem" rows="3" cols="56" required{% if not conta %} disabled{% endif %}></textarea>
+          <button type="submit" aria-label="Enviar mensagem"{% if not conta %} disabled{% endif %}>➤</button>
+        </form>
+      </main>
+    </td>
+  </tr>
+  <tr>
+    <td valign="bottom">
+      <footer aria-label="Conta">
+        <img src="{% url 'avatar' %}" alt="" width="40" height="40" />
+        {{ conta.nome|default:"Visitante" }}
+        <button type="button" aria-label="Configurações" disabled>⚙</button>
+      </footer>
+    </td>
+  </tr>
+</table>
+
+{% if not user.is_authenticated %}
+<script src="{% static 'chatbot/visitante.js' %}" defer
+  data-inicio="{% url 'index' %}"
+  data-atualizar="{% url 'atualizar_visitante' %}"
+  data-aba="{{ visitante.aba }}"
+  data-pagina="{{ visitante.pagina }}"></script>
+{% endif %}
+{% endblock %}

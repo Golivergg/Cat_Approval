@@ -1,31 +1,53 @@
+from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
-# Create your models here.
 
-class Usuario(models.model):
+class Usuario(models.Model):
     nome = models.CharField()
     senha = models.CharField()
     email = models.CharField()
     imagem = models.ImageField()
+    usuario_django = models.OneToOneField(
+        settings.AUTH_USER_MODEL, models.SET_NULL, null=True, blank=True,
+    )
+
+
+class Visitante(models.Model):
+    conta = models.OneToOneField(Usuario, models.CASCADE)
+    sessao = models.CharField(max_length=32)
+    aba = models.UUIDField()
+    pagina = models.UUIDField()
+    expira_em = models.DateTimeField(db_index=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['sessao', 'aba'], name='visitante_por_aba'),
+        ]
+
 
 class Chat(models.Model):
-    conta = models.ForeignKey(Usuario,models.DO_NOTHING)
+    conta = models.ForeignKey(Usuario, models.CASCADE)
 
-class MensagemChatBot(models.model):
-    conta = models.ForeignKey(Usuario,models.DO_NOTHING)
+
+class MensagemChatBot(models.Model):
+    conta = models.ForeignKey(Usuario, models.CASCADE)
     conteudo = models.TextField()
-    chat = models.ForeignKey(Chat, models.DO_NOTHING)
+    chat = models.ForeignKey(Chat, models.CASCADE)
     eh_do_bot = models.BooleanField()
+    criada_em = models.DateTimeField(default=timezone.now)
+
 
 class Conversas(models.Model):
-    conta = models.ForeignKey(Usuario,models.DO_NOTHING)
+    conta = models.ForeignKey(Usuario, models.DO_NOTHING)
 
-class MensagemConversas(models.model):
-    conta = models.ForeignKey(Usuario,models.DO_NOTHING)
+
+class MensagemConversas(models.Model):
+    conta = models.ForeignKey(Usuario, models.DO_NOTHING)
     conteudo = models.TextField()
     conversa = models.ForeignKey(Conversas, models.DO_NOTHING)
     eh_do_usuario = models.BooleanField()
 
 
 class Configuracoes(models.Model):
-    conta = models.ForeignKey(Usuario,models.DO_NOTHING)
+    conta = models.ForeignKey(Usuario, models.DO_NOTHING)
