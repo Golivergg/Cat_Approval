@@ -1,5 +1,5 @@
 {% load tz %}
-<section class="mensagens" id="mensagens" aria-label="Mensagens" tabindex="0">
+<section class="mensagens" id="mensagens" aria-label="Mensagens" tabindex="0"{% if not mensagens %} hidden{% endif %}>
   {% for mensagem in mensagens %}
     <article class="mensagem {% if mensagem.eh_do_bot %}mensagem-bot{% else %}mensagem-usuario{% endif %}">
       <div class="corpo-mensagem">
@@ -16,7 +16,7 @@
                 <a href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>Entre em contato com o nosso suporte</a>
                 para tentar sanar suas dúvidas.</p>
             {% endif %}
-            {% if mensagem.resposta_rag.data_referencia %}<p><small>Data de referência: {{ mensagem.resposta_rag.data_referencia }}</small></p>{% endif %}
+            {% if mensagem.resposta_rag.data_referencia and mensagem.resposta_rag.status != "conversa" %}<p><small>Data de referência: {{ mensagem.resposta_rag.data_referencia }}</small></p>{% endif %}
           {% endif %}
         </div>
         {% timezone "America/Sao_Paulo" %}

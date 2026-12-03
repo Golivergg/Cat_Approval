@@ -39,11 +39,11 @@
 
         {% if numero_chat_atual %}
           <h1 class="somente-leitor">Chat {{ numero_chat_atual }}</h1>
-          {% include "pages/mensagens.html" %}
         {% else %}
           <h1 class="saudacao">Como posso ajudar?</h1>
         {% endif %}
 
+        {% include "pages/mensagens.html" %}
         {% include "pages/compositor.html" %}
       </div>
     {% endif %}

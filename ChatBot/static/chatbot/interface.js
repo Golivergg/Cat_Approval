@@ -19,20 +19,19 @@ alternarBarra.addEventListener("click", () => {
 const alternarBusca = document.getElementById("alternar-busca");
 const buscaChats = document.getElementById("busca-chats");
 const termoBusca = document.getElementById("termo-busca");
-const linhasChat = document.querySelectorAll("[data-chat]");
 const semResultados = document.getElementById("sem-resultados");
 const semChats = document.getElementById("sem-chats");
 
 function filtrarChats() {
   const termo = termoBusca.value.trim().toLocaleLowerCase("pt-BR");
   let encontrados = 0;
-  for (const linha of linhasChat) {
+  for (const linha of document.querySelectorAll("[data-chat]")) {
     const corresponde = linha.textContent.toLocaleLowerCase("pt-BR").includes(termo);
     linha.hidden = !corresponde;
     if (corresponde) encontrados += 1;
   }
   semResultados.hidden = !termo || encontrados > 0;
-  if (semChats) semChats.hidden = Boolean(termo);
+  if (semChats?.isConnected) semChats.hidden = Boolean(termo);
 }
 
 function mostrarBusca(aberta) {

@@ -213,13 +213,16 @@ python manage.py runserver 127.0.0.1:8000
 ```
 
 Abra http://127.0.0.1:8000/ e envie uma mensagem no formulário existente.
-A tela aguarda o RAG e mostra conclusão, limite da informação, data de referência,
+A mensagem do usuário aparece imediatamente. O envio ocorre em segundo plano e, quando o RAG termina, a caixa do bot aparece com conclusão, limite da informação, data de referência,
 fontes e indicação de revisão humana. A primeira consulta pode demorar mais para
-indexar a base. O envio é síncrono, sem streaming.
+indexar a base. O servidor processa a resposta completa, sem streaming; a tela permanece interativa durante a espera. A pergunta e a resposta são salvas juntas ao terminar. Em falha de rede, recarregue antes de reenviar para conferir se já foram salvas.
 
 As fontes ficam em uma área expansível da mensagem. A resposta e seus metadados
 são salvos em MensagemChatBot.resposta_rag e continuam disponíveis ao recarregar
 o chat. Visitantes mantêm as regras anteriores de sessão, aba e expiração.
+Cumprimentos, agradecimentos e despedidas simples recebem respostas locais, sem consumir a API.
+Se houver cumprimento junto de uma dúvida, a resposta cumprimenta e mantém a consulta ao RAG, com fontes ou indicação de revisão humana.
+
 O histórico é exibido, mas somente a pergunta atual é enviada ao RAG; memória
 de conversa e coleta de datas em mensagens seguintes ainda não foram implementadas.
 

@@ -150,3 +150,63 @@ class ChatRagTests(TestCase):
         self.assertEqual(response.status_code, 200)
         bot = MensagemChatBot.objects.get(conta=self.conta, eh_do_bot=True)
         self.assertEqual(bot.resposta_rag, self.resposta)
+
+
+    def test_cumprimento_real_aparece_no_chat_sem_api_fontes_ou_revisao(self):
+        from .services import rag
+        self.rag.side_effect = rag.responder_pergunta
+        with patch.object(rag, "carregar_modelos") as modelos:
+            response = self.enviar("Bom dia!")
+        modelos.assert_not_called()
+        self.assertContains(response, "Bom dia! Como posso ajudar?")
+        self.assertNotContains(response, "Fontes da resposta")
+        self.assertNotContains(response, "Data de referência:")
+        bot = MensagemChatBot.objects.get(conta=self.conta, eh_do_bot=True)
+        self.assertEqual(bot.resposta_rag["status"], "conversa")
+        self.assertFalse(bot.resposta_rag["encaminhar_humano"])
+
+
+    def test_envio_em_segundo_plano_devolve_historico_com_fontes_sem_redirecionar(self):
+        response = self.client.post(reverse("index"), {"mensagem": "<script>alert(1)</script>"}, HTTP_ACCEPT="application/json")
+        self.assertEqual(response.status_code, 200)
+        dados = response.json()
+        chat = Chat.objects.get(conta=self.conta)
+        self.assertEqual(dados["url"], reverse("chat", args=[chat.pk]))
+        self.assertEqual(dados["numero"], 1)
+        self.assertEqual(dados["configuracoes_url"], reverse("configuracoes_chat", args=[chat.pk]))
+        self.assertIn("Fontes da resposta", dados["mensagens"])
+        self.assertIn(self.resposta["conclusao"], dados["mensagens"])
+        self.assertIn("&lt;script&gt;", dados["mensagens"])
+        self.assertNotIn("<script>", dados["mensagens"])
+        self.assertEqual(chat.mensagemchatbot_set.count(), 2)
+
+    def test_envio_em_segundo_plano_nao_acessa_chat_de_outra_conta(self):
+        outro = Usuario.objects.create(nome="Outra conta")
+        chat = Chat.objects.create(conta=outro)
+        response = self.client.post(reverse("chat", args=[chat.pk]), {"mensagem": "Pergunta"}, HTTP_ACCEPT="application/json")
+        self.assertEqual(response.status_code, 404)
+        self.rag.assert_not_called()
+        self.assertFalse(MensagemChatBot.objects.exists())
+
+    def test_visitante_envia_sem_trocar_identificador_da_pagina(self):
+        from .models import Visitante
+        cliente = Client()
+        aba = uuid4()
+        inicio = reverse("index") + f"?aba={aba}"
+        cliente.get(inicio)
+        visitante = Visitante.objects.get(aba=aba)
+        pagina = visitante.pagina
+        response = cliente.post(inicio, {"mensagem": "Pergunta"}, HTTP_ACCEPT="application/json")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(str(aba), response.json()["url"])
+        visitante.refresh_from_db()
+        self.assertEqual(visitante.pagina, pagina)
+
+    def test_envio_em_segundo_plano_preserva_csrf_e_validacao(self):
+        cliente = Client(enforce_csrf_checks=True)
+        cliente.force_login(self.usuario)
+        response = cliente.post(reverse("index"), {"mensagem": "Pergunta"}, HTTP_ACCEPT="application/json")
+        self.assertEqual(response.status_code, 403)
+        response = self.client.post(reverse("index"), {"mensagem": " "}, HTTP_ACCEPT="application/json")
+        self.assertEqual(response.status_code, 400)
+        self.rag.assert_not_called()

@@ -25,12 +25,109 @@ campoMensagem.addEventListener("keydown", (evento) => {
   if (!botaoChat.disabled && campoMensagem.value.trim()) formularioChat.requestSubmit();
 });
 
-formularioChat.addEventListener("submit", (evento) => {
-  if (botaoChat.disabled) { evento.preventDefault(); return; }
+function mostrarMensagemEnviada(texto) {
+  const lista = document.getElementById("mensagens");
+  const mensagem = document.createElement("article");
+  mensagem.className = "mensagem mensagem-usuario";
+  const corpo = document.createElement("div");
+  corpo.className = "corpo-mensagem";
+  const balao = document.createElement("div");
+  balao.className = "balao-mensagem";
+  const orelhas = document.createElement("span");
+  orelhas.className = "orelhas-balao";
+  orelhas.setAttribute("aria-hidden", "true");
+  balao.append(orelhas);
+  for (const linha of texto.split("\n")) {
+    const paragrafo = document.createElement("p");
+    paragrafo.textContent = linha;
+    balao.append(paragrafo);
+  }
+  const horario = document.createElement("time");
+  horario.className = "horario";
+  const agora = new Date();
+  horario.dateTime = agora.toISOString();
+  horario.textContent = new Intl.DateTimeFormat("pt-BR", {timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short"}).format(agora);
+  corpo.append(balao, horario);
+  mensagem.append(corpo);
+  lista.hidden = false;
+  lista.append(mensagem);
+  document.querySelector(".chat").classList.add("chat-ativo");
+  document.querySelector(".chat > .saudacao")?.remove();
+  lista.scrollTop = lista.scrollHeight;
+  return mensagem;
+}
+
+function atualizarConversa(dados) {
+  // O HTML vem do template Django, com texto e fontes escapados no servidor.
+  const pagina = new DOMParser().parseFromString(dados.mensagens, "text/html");
+  const lista = document.getElementById("mensagens");
+  lista.replaceChildren(...pagina.getElementById("mensagens").childNodes);
+  const url = new URL(dados.url, location.origin);
+  history.replaceState(null, "", url);
+  formularioChat.action = url.href;
+  document.getElementById("abrir-configuracoes").href = dados.configuracoes_url;
+  const navegacao = document.querySelector(".navegacao-chats");
+  let chats = navegacao.querySelector(".lista-chats");
+  if (!chats) {
+    chats = document.createElement("ul");
+    chats.className = "lista-chats";
+    navegacao.querySelector("#titulo-chats").after(chats);
+    document.getElementById("sem-chats")?.remove();
+  }
+  for (const link of chats.querySelectorAll("a")) link.removeAttribute("aria-current");
+  let atual = [...chats.querySelectorAll("a")].find(link => link.href === url.href);
+  if (!atual) {
+    const linha = document.createElement("li");
+    linha.dataset.chat = "";
+    atual = document.createElement("a");
+    atual.href = url.href;
+    atual.rel = "noopener";
+    atual.textContent = "Chat " + dados.numero;
+    linha.append(atual);
+    chats.prepend(linha);
+  }
+  atual.setAttribute("aria-current", "page");
+  filtrarChats();
+  lista.scrollTop = lista.scrollHeight;
+}
+
+formularioChat.addEventListener("submit", async (evento) => {
+  if (formularioChat.dataset.estadoEnvio) {
+    if (botaoChat.disabled) { evento.preventDefault(); return; }
+    botaoChat.disabled = true;
+    formularioChat.setAttribute("aria-busy", "true");
+    estadoChat.textContent = formularioChat.dataset.estadoEnvio;
+    try { sessionStorage.setItem(chaveFocoChat, "1"); } catch {}
+    return;
+  }
+  evento.preventDefault();
+  if (botaoChat.disabled || !formularioChat.reportValidity()) return;
+  const texto = campoMensagem.value.trim();
+  if (!texto) return;
+  const dados = new FormData(formularioChat);
+  dados.set("mensagem", texto);
+  const mensagem = mostrarMensagemEnviada(texto);
+  campoMensagem.value = "";
+  ajustarAlturaMensagem();
   botaoChat.disabled = true;
+  campoMensagem.readOnly = true;
   formularioChat.setAttribute("aria-busy", "true");
-  estadoChat.textContent = formularioChat.dataset.estadoEnvio || "Consultando os documentos...";
-  try { sessionStorage.setItem(chaveFocoChat, "1"); } catch {}
+  estadoChat.textContent = "Preparando a resposta...";
+  try {
+    const resposta = await fetch(formularioChat.action || location.href, {method: "POST", body: dados, headers: {Accept: "application/json"}, credentials: "same-origin"});
+    if (!resposta.ok || !resposta.headers.get("content-type")?.includes("application/json")) throw new Error("Envio não confirmado");
+    atualizarConversa(await resposta.json());
+    estadoChat.textContent = "";
+  } catch {
+    // Não repete o POST: o servidor pode ter salvado a mensagem antes da falha de rede.
+    mensagem.setAttribute("aria-label", "Mensagem com envio não confirmado");
+    estadoChat.textContent = "Não foi possível confirmar o envio. Recarregue a conversa antes de tentar novamente.";
+  } finally {
+    botaoChat.disabled = campoMensagem.disabled;
+    campoMensagem.readOnly = false;
+    formularioChat.removeAttribute("aria-busy");
+    campoMensagem.focus({preventScroll: true});
+  }
 });
 
 window.addEventListener("pageshow", () => {

@@ -6,6 +6,7 @@ import os
 import hashlib
 import json
 import re
+from unicodedata import normalize, combining
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from langchain_core.documents import Document
@@ -397,17 +398,40 @@ def carregar_modelos():
     return embeddings, llm
 
 
+def identificar_conversa(pergunta):
+    # Reconhece a mensagem inteira; uma dúvida junto do cumprimento segue para o RAG.
+    texto = "".join(letra for letra in normalize("NFKD", pergunta.casefold()) if not combining(letra))
+    texto = " ".join(re.findall(r"\w+", texto))
+    cumprimentos = {"oi": "Olá!", "ola": "Olá!", "bom dia": "Bom dia!", "boa tarde": "Boa tarde!", "boa noite": "Boa noite!"}
+    inicio = re.match(r"^(bom dia|boa tarde|boa noite|ola|oi)\b", texto)
+    saudacao = cumprimentos[inicio.group()] if inicio else ""
+    complemento = texto[inicio.end():].strip() if inicio else texto
+    if complemento in {"", "tudo bem", "tudo bom", "como vai", "como voce esta"} and (saudacao or complemento):
+        return saudacao, f"{saudacao or 'Olá!'} Como posso ajudar? Você pode tirar dúvidas sobre os documentos da CAT ECONOMY."
+    if texto in {"obrigado", "obrigada", "muito obrigado", "muito obrigada", "valeu", "obrigado pela ajuda", "obrigada pela ajuda"}:
+        return "", "Por nada! Se tiver outra dúvida sobre os documentos, é só perguntar."
+    if texto in {"tchau", "ate mais", "ate logo", "ate a proxima"}:
+        return "", "Até mais! Estarei por aqui quando precisar."
+    return saudacao, None
+
+
 def responder_pergunta(pergunta, recebida_em=None, data_evento=None):
     if not isinstance(pergunta, str) or not pergunta.strip() or len(pergunta) > 8000:
         raise ValueError("Envie uma pergunta com ate 8.000 caracteres.")
     recebida_em = recebida_em or datetime.now(ZoneInfo("America/Sao_Paulo"))
     data_referencia = recebida_em.astimezone(ZoneInfo("America/Sao_Paulo")).date().isoformat()
+    saudacao, conversa = identificar_conversa(pergunta)
+    if conversa:
+        return {"status": "conversa", "conclusao": conversa, "limite": "", "citacoes": [], "encaminhar_humano": False, "data_referencia": data_referencia, "data_evento": str(data_evento) if data_evento else None}
     embeddings, llm = carregar_modelos()
     PASTA_CHROMA.parent.mkdir(parents=True, exist_ok=True)
     # Evita atualizar o mesmo indice ao mesmo tempo em requisicoes diferentes.
     with FileLock(str(PASTA_CHROMA.parent / "rag.lock"), timeout=60):
         docs = recuperar_trechos(pergunta.strip(), embeddings, data_referencia, data_evento)
-    return gerar_resposta({"docs": docs, "question": pergunta.strip()}, llm, data_referencia, data_evento)
+    resposta = gerar_resposta({"docs": docs, "question": pergunta.strip()}, llm, data_referencia, data_evento)
+    if saudacao and not resposta["conclusao"].casefold().startswith(saudacao.rstrip("!").casefold()):
+        resposta["conclusao"] = f"{saudacao} {resposta['conclusao']}"
+    return resposta
 
 
 if __name__ == "__main__":

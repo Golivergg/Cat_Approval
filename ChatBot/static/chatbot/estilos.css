@@ -395,3 +395,5 @@ button:disabled { cursor: not-allowed; }
 @media (max-height: 540px) {
   .foto-chat { max-height: 32dvh; }
 }
+
+.mensagens[hidden] { display: none; }

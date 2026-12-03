@@ -3,8 +3,9 @@ from uuid import UUID, uuid4
 
 from django.contrib.auth import get_user_model, login
 from django.db import IntegrityError, transaction
-from django.http import HttpResponse, HttpResponseBadRequest, HttpResponseGone
+from django.http import HttpResponse, HttpResponseBadRequest, HttpResponseGone, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import override
@@ -154,7 +155,13 @@ def index(request, chat_id=None, *, configuracoes_abertas=False):
                 resposta = {"status": "erro", "conclusao": "Não consegui consultar os documentos agora. Tente novamente em instantes.", "limite": "Nenhuma regra foi confirmada nesta tentativa.", "citacoes": [], "encaminhar_humano": False}
             chat = _salvar_mensagens(conta, chat, conteudo, resposta, agora)
             query = {'aba': visitante.aba} if visitante else None
-            return redirect(reverse('chat', args=[chat.pk], query=query))
+            url = reverse('chat', args=[chat.pk], query=query)
+            if request.headers.get('Accept') == 'application/json':
+                mensagens = chat.mensagemchatbot_set.filter(conta=conta).order_by('criada_em', 'pk')
+                html = render_to_string('pages/mensagens.html', {'mensagens': mensagens, 'conta': conta, 'visitante': visitante}, request=request)
+                numero = chats.filter(pk__lte=chat.pk).count()
+                return JsonResponse({'mensagens': html, 'url': url, 'numero': numero, 'configuracoes_url': reverse('configuracoes_chat', args=[chat.pk], query=query)})
+            return redirect(url)
 
     mensagens = (
         chat.mensagemchatbot_set.filter(conta=conta).order_by('criada_em', 'pk')

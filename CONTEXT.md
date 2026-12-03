@@ -42,3 +42,7 @@ Referências oficiais do [Django](https://docs.djangoproject.com/en/6.0/howto/de
 - O histórico de suporte usa `Conversas` e `MensagemConversas`. Abrir um atendimento não transfere o histórico do bot. As mensagens de suporte não são consultadas pelo RAG.
 - Contas comuns só leem e escrevem nas próprias conversas. Para conceder acesso à caixa de atendimento, um administrador autorizado atribui a permissão **Pode atender conversas de suporte** no painel do Django, diretamente ou por grupo. A permissão concede acesso à caixa de suporte sem exigir acesso ao painel do Django. O cadastro público não concede permissões.
 - Visitantes usam a mesma conta temporária ao navegar entre o bot e o suporte. O histórico de suporte é removido com essa conta ou transferido para a conta autenticada ao entrar ou se cadastrar enquanto a sessão de visitante está válida.
+
+- Conversa simples reconhecida por mensagem completa recebe texto fixo local, sem API. Cumprimento junto de dúvida mantém a consulta e a validação do RAG; apenas a conclusão recebe a saudação. O modelo não pode escolher o status local conversa.
+
+- O chat mostra a pergunta imediatamente no navegador e faz POST com CSRF em segundo plano. A resposta JSON contém somente o histórico autorizado, renderizado com escape pelo template; o envio tradicional continua disponível. A pergunta só fica persistida junto da resposta. Não há repetição automática de POST em falhas de rede. O visitante mantém o identificador da página durante o envio, sem redirecionar nem renovar esse identificador.

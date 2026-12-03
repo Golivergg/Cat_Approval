@@ -30,8 +30,8 @@ if (scriptVisitante.dataset.aba !== aba) {
   }
 
   setInterval(renovarAba, 30000);
-  formulario?.addEventListener("submit", () => {
-    navegandoNoChat = true;
+  formulario?.addEventListener("submit", (evento) => {
+    if (!evento.defaultPrevented) navegandoNoChat = true;
   });
   document.addEventListener("click", (evento) => {
     const link = evento.target.closest("nav a, a[data-navegacao-chat]");
