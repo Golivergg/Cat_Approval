@@ -1,0 +1,55 @@
+<aside class="barra-lateral" aria-label="Barra lateral">
+  <header class="cabecalho-barra">
+    <a class="marca" href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>FunnyCat bot</a>
+    <div class="ferramentas-barra">
+      <button class="botao-icone ferramenta-secundaria" type="button" id="alternar-busca" aria-label="Buscar chats"
+              title="Buscar chats" aria-controls="busca-chats" aria-expanded="false">
+        {% include "pages/icone.html" with icone="buscar" only %}
+      </button>
+      <button class="botao-icone ferramenta-secundaria" type="button" id="abrir-ajuda" aria-label="Ajuda"
+              title="Ajuda" aria-haspopup="dialog" aria-controls="painel-ajuda">
+        {% include "pages/icone.html" with icone="ajuda" only %}
+      </button>
+      <button class="botao-icone" type="button" id="alternar-barra" aria-label="Recolher barra lateral"
+              title="Recolher barra lateral" aria-controls="conteudo-barra" aria-expanded="true">
+        {% include "pages/icone.html" with icone="barra" only %}
+      </button>
+    </div>
+  </header>
+
+  <div class="conteudo-barra" id="conteudo-barra">
+    <nav class="navegacao-chats" aria-labelledby="titulo-chats">
+      <a class="botao botao-contorno novo-chat" href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" rel="noopener">
+        {% include "pages/icone.html" with icone="adicionar" only %} Novo chat
+      </a>
+      <div id="busca-chats" hidden>
+        <label class="somente-leitor" for="termo-busca">Buscar por título</label>
+        <input class="campo" id="termo-busca" type="search" placeholder="Buscar por título" />
+      </div>
+      <h2 id="titulo-chats">Conversas</h2>
+      {% if chats %}
+        <ul class="lista-chats">
+          {% for id_chat, numero in chats %}
+            <li data-chat>
+              <a href="{% url 'chat' id_chat %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" rel="noopener"
+                 {% if id_chat == chat_id and not configuracoes_abertas %}aria-current="page"{% endif %}>Chat {{ numero }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="texto-muted" id="sem-chats">Nenhum chat ainda.</p>
+      {% endif %}
+      <p class="texto-muted" id="sem-resultados" role="status" hidden>Nenhum chat encontrado.</p>
+    </nav>
+
+    <footer class="perfil-barra" aria-label="Conta">
+      <img src="{% url 'avatar' %}" alt="" width="40" height="40" />
+      <span>{{ conta.nome|default:"Visitante" }}</span>
+      <a class="botao-icone" id="abrir-configuracoes"
+         href="{% if chat_id %}{% url 'configuracoes_chat' chat_id %}{% else %}{% url 'configuracoes' %}{% endif %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}"
+         data-navegacao-chat aria-label="Configurações" title="Configurações"{% if configuracoes_abertas %} aria-current="page"{% endif %}>
+        {% include "pages/icone.html" with icone="configuracoes" only %}
+      </a>
+    </footer>
+  </div>
+</aside>

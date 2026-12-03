@@ -1,26 +1,14 @@
-{% extends "pages/base.html" %}
-
-{% block content %}
-<main>
-  <h1>Entrar</h1>
-  <form id="formulario-conta" method="post">
-    {% csrf_token %}
-    {{ form.non_field_errors }}
-    {% for campo in form %}
-      <p>
-        {{ campo.label_tag }}
-        {{ campo }}
-      </p>
-      {{ campo.errors }}
-    {% endfor %}
-    <button type="submit">Entrar</button>
-  </form>
-  <p><a href="{% url 'registro' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>Ainda não tenho uma conta</a></p>
-  <button type="button" disabled>Entrar com Google</button>
-</main>
-
-{% if visitante %}
-  {% url 'login' as inicio_visitante %}
-  {% include "pages/visitante.html" %}
-{% endif %}
+{% extends "pages/autenticacao.html" %}
+{% block title %}Entrar · FunnyCat bot{% endblock %}
+{% block titulo_acesso %}Entrar{% endblock %}
+{% block enviar_acesso %}Entrar{% endblock %}
+{% block opcoes_acesso %}
+<p class="link-acesso"><a href="{% url 'registro' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>Ainda não tenho uma conta</a></p>
+<button class="botao botao-google" type="button" disabled><span aria-hidden="true">G</span> Entrar com Google</button>
+{% endblock %}
+{% block presenca_acesso %}
+  {% if visitante %}
+    {% url 'login' as inicio_visitante %}
+    {% include "pages/visitante.html" %}
+  {% endif %}
 {% endblock %}

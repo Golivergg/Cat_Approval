@@ -12,7 +12,7 @@ if (scriptVisitante.dataset.aba !== aba) {
   location.replace(inicio.href);
 } else {
   const formulario = document.querySelector("#enviar-mensagem, #formulario-conta");
-  const csrf = formulario.elements.csrfmiddlewaretoken.value;
+  const csrf = scriptVisitante.dataset.csrf;
   const endereco = scriptVisitante.dataset.atualizar;
   const dados = new URLSearchParams({
     aba,
@@ -30,7 +30,7 @@ if (scriptVisitante.dataset.aba !== aba) {
   }
 
   setInterval(renovarAba, 30000);
-  formulario.addEventListener("submit", () => {
+  formulario?.addEventListener("submit", () => {
     navegandoNoChat = true;
   });
   document.addEventListener("click", (evento) => {

@@ -1,37 +1,42 @@
-<dialog id="configuracoes" aria-labelledby="titulo-configuracoes">
-  <h2 id="titulo-configuracoes">Configurações</h2>
+<section class="configuracoes" aria-labelledby="titulo-configuracoes">
+  <h1 id="titulo-configuracoes">Configurações</h1>
 
-  {% if user.is_authenticated %}
-    <h3>Conta</h3>
-    <dl>
-      {% if conta.nome %}
-        <dt>Nome</dt>
-        <dd>{{ conta.nome }}</dd>
-      {% endif %}
-      <dt>Nome de usuário</dt>
-      <dd>{{ user.get_username }}</dd>
-      {% with email=conta.email|default:user.email %}
-        {% if email %}
-          <dt>E-mail</dt>
-          <dd>{{ email }}</dd>
+  <section class="grupo-configuracoes" aria-labelledby="titulo-conta">
+    <h2 id="titulo-conta">Conta</h2>
+    {% if user.is_authenticated %}
+      <dl class="dados-conta">
+        {% if conta.nome %}
+          <div class="linha-configuracao"><dt>Nome</dt><dd>{{ conta.nome }}</dd></div>
         {% endif %}
-      {% endwith %}
-    </dl>
-  {% else %}
-    <p>
-      {% include "pages/links_conta.html" %}
-    </p>
-  {% endif %}
+        <div class="linha-configuracao"><dt>Nome de usuário</dt><dd>{{ user.get_username }}</dd></div>
+        {% with email=conta.email|default:user.email %}
+          {% if email %}
+            <div class="linha-configuracao"><dt>E-mail</dt><dd>{{ email }}</dd></div>
+          {% endif %}
+        {% endwith %}
+      </dl>
+    {% else %}
+      <div class="acoes-conta configuracoes-acoes">
+        {% include "pages/links_conta.html" with entrada_contorno=True %}
+      </div>
+    {% endif %}
+  </section>
 
-  <p>
-    <label for="idioma">Idioma</label>
-    <select id="idioma">
-      <option value="pt-BR" selected>Português</option>
-      <option value="en" lang="en">English</option>
-    </select>
-  </p>
-
-  <form method="dialog">
-    <button type="submit">Fechar</button>
-  </form>
-</dialog>
+  <section class="grupo-configuracoes" aria-labelledby="titulo-preferencias">
+    <h2 id="titulo-preferencias">Preferências</h2>
+    <div class="linha-configuracao">
+      <label for="idioma">Idioma</label>
+      <select class="campo controle-preferencia" id="idioma">
+        <option value="pt-BR" selected>Português</option>
+        <option value="en" lang="en">English</option>
+      </select>
+    </div>
+    <div class="linha-configuracao">
+      <span id="rotulo-tema">Tema</span>
+      <div class="controle-preferencia opcoes-tema" role="radiogroup" aria-labelledby="rotulo-tema">
+        <label><input class="somente-leitor" type="radio" name="tema" value="claro" /><span>Claro</span></label>
+        <label><input class="somente-leitor" type="radio" name="tema" value="escuro" /><span>Escuro</span></label>
+      </div>
+    </div>
+  </section>
+</section>

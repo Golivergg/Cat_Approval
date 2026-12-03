@@ -1,0 +1,26 @@
+{% extends "pages/base.html" %}
+
+{% block content %}
+<div class="pagina-acesso">
+  <header class="cabecalho-acesso">
+    <a class="marca" href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>FunnyCat bot</a>
+  </header>
+  <main class="conteudo-acesso">
+    <h1>{% block titulo_acesso %}{% endblock %}</h1>
+    <form id="formulario-conta" class="formulario-acesso" method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for campo in form %}
+        <div class="campo-acesso">
+          {{ campo.label_tag }}
+          {{ campo }}
+          {{ campo.errors }}
+        </div>
+      {% endfor %}
+      <button class="botao botao-primario" type="submit">{% block enviar_acesso %}{% endblock %}</button>
+    </form>
+    {% block opcoes_acesso %}{% endblock %}
+  </main>
+</div>
+{% block presenca_acesso %}{% endblock %}
+{% endblock %}

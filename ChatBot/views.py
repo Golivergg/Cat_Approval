@@ -10,7 +10,7 @@ from django.utils import timezone
 from django.utils.translation import override
 from django.views.decorators.cache import never_cache
 from django.views.decorators.debug import sensitive_post_parameters
-from django.views.decorators.http import require_POST, require_http_methods
+from django.views.decorators.http import require_POST, require_http_methods, require_safe
 
 from .forms import EMAIL_EM_USO, LoginForm, RegistroForm
 from .models import Chat, MensagemChatBot, Usuario
@@ -109,7 +109,7 @@ def registrar(request):
 
 @never_cache
 @require_http_methods(['GET', 'HEAD', 'POST'])
-def index(request, chat_id=None):
+def index(request, chat_id=None, *, configuracoes_abertas=False):
     agora = timezone.now()
     limpar_visitantes_expirados(agora)
     visitante = None
@@ -122,7 +122,10 @@ def index(request, chat_id=None):
         if aba is None:
             if request.method == 'POST':
                 return HttpResponseBadRequest()
-            return render(request, 'pages/index.html', {'limite_mensagem': LIMITE_MENSAGEM})
+            return render(request, 'pages/index.html', {
+                'limite_mensagem': LIMITE_MENSAGEM,
+                'configuracoes_abertas': configuracoes_abertas,
+            })
 
         visitante = obter_visitante(sessao, aba, agora, nova_pagina=request.method != 'POST')
         conta = visitante.conta
@@ -150,7 +153,7 @@ def index(request, chat_id=None):
 
     mensagens = (
         chat.mensagemchatbot_set.filter(conta=conta).order_by('criada_em', 'pk')
-        if chat else ()
+        if chat and not configuracoes_abertas else ()
     )
     numeros_dos_chats = {
         pk: numero for numero, pk in enumerate(chats.order_by('pk').values_list('pk', flat=True), 1)
@@ -164,7 +167,13 @@ def index(request, chat_id=None):
         'visitante': visitante,
         'erro': erro,
         'limite_mensagem': LIMITE_MENSAGEM,
+        'configuracoes_abertas': configuracoes_abertas,
     }, status=400 if erro else 200)
+
+
+@require_safe
+def configuracoes(request, chat_id=None):
+    return index(request, chat_id, configuracoes_abertas=True)
 
 
 @transaction.atomic

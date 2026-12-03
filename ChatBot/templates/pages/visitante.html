@@ -2,5 +2,6 @@
 <script src="{% static 'chatbot/visitante.js' %}" defer
   data-inicio="{{ inicio_visitante }}"
   data-atualizar="{% url 'atualizar_visitante' %}"
+  data-csrf="{{ csrf_token }}"
   data-aba="{{ visitante.aba }}"
   data-pagina="{{ visitante.pagina }}"></script>

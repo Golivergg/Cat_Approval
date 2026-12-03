@@ -1,26 +1,14 @@
-{% extends "pages/base.html" %}
-
-{% block content %}
-<main>
-  <h1>Registrar</h1>
-  <form id="formulario-conta" method="post">
-    {% csrf_token %}
-    {{ form.non_field_errors }}
-    {% for campo in form %}
-      <p>
-        {{ campo.label_tag }}
-        {{ campo }}
-      </p>
-      {{ campo.errors }}
-    {% endfor %}
-    <button type="submit">Confirmar</button>
-  </form>
-  <p><a href="{% url 'login' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>Já tenho uma conta</a></p>
-  <button type="button" disabled>Registrar com Google</button>
-</main>
-
-{% if visitante %}
-  {% url 'registro' as inicio_visitante %}
-  {% include "pages/visitante.html" %}
-{% endif %}
+{% extends "pages/autenticacao.html" %}
+{% block title %}Criar conta · FunnyCat bot{% endblock %}
+{% block titulo_acesso %}Criar conta{% endblock %}
+{% block enviar_acesso %}Confirmar{% endblock %}
+{% block opcoes_acesso %}
+<p class="link-acesso"><a href="{% url 'login' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>Já tenho uma conta</a></p>
+<button class="botao botao-google" type="button" disabled><span aria-hidden="true">G</span> Registrar com Google</button>
+{% endblock %}
+{% block presenca_acesso %}
+  {% if visitante %}
+    {% url 'registro' as inicio_visitante %}
+    {% include "pages/visitante.html" %}
+  {% endif %}
 {% endblock %}

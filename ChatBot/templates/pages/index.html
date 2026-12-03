@@ -1,112 +1,80 @@
 {% extends "pages/base.html" %}
-{% load static tz %}
+{% load static %}
+
+{% block title %}{% if configuracoes_abertas %}Configurações · {% endif %}FunnyCat bot{% endblock %}
 
 {% block content %}
-<table role="presentation" cellspacing="16">
-  <tr>
-    <td width="220" valign="top">
-      <aside aria-label="Barra lateral">
-        <nav aria-labelledby="titulo-chats">
-          <h2 id="titulo-chats">Chats</h2>
-          <p><a href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" rel="noopener">Novo chat</a></p>
-          {% if chats %}
-            <ul>
-              {% for id_chat, numero in chats %}
-                <li>
-                  <a href="{% url 'chat' id_chat %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}"
-                     rel="noopener"{% if id_chat == chat_id %} aria-current="page"{% endif %}>
-                    Chat {{ numero }}
-                  </a>
-                </li>
-              {% endfor %}
-            </ul>
-          {% else %}
-            <p>Nenhum chat ainda.</p>
-          {% endif %}
-        </nav>
-      </aside>
-    </td>
-    <td rowspan="2" valign="top" width="560">
-      <main>
-        <div align="right">
-          {% if user.is_authenticated %}
-            <form action="{% url 'logout' %}" method="post">
-              {% csrf_token %}
-              <button type="submit">Sair</button>
-            </form>
-          {% else %}
-            {% include "pages/links_conta.html" %}
-          {% endif %}
-        </div>
-        <h1>{% if numero_chat_atual %}Chat {{ numero_chat_atual }}{% else %}ChatBot{% endif %}</h1>
-        <img src="{% static 'chatbot/gato.png' %}" alt="Gato laranja deitado no sofá" width="520" height="347" />
-        <section aria-label="Mensagens">
-          {% if mensagens %}
-            <table role="presentation" width="100%">
-              {% for mensagem in mensagens %}
-                <tr>
-                  <td align="{% if mensagem.eh_do_bot %}left{% else %}right{% endif %}">
-                    <strong>{% if mensagem.eh_do_bot %}Bot{% else %}{{ conta.nome }}{% endif %}</strong>
-                    {% timezone "America/Sao_Paulo" %}<time datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'d/m/Y H:i' }}</time>{% endtimezone %}
-                    {{ mensagem.conteudo|linebreaks }}
-                    {% if mensagem.eh_do_bot and mensagem.resposta_rag %}
-                      {% if mensagem.resposta_rag.status == "conflito" %}<p><strong>Conflito entre as fontes.</strong></p>{% endif %}
-                      {% if mensagem.resposta_rag.limite %}<p>{{ mensagem.resposta_rag.limite }}</p>{% endif %}
-                      {% if mensagem.resposta_rag.encaminhar_humano %}<p><strong>Esta dúvida precisa de revisão de um responsável.</strong></p>{% endif %}
-                      {% if mensagem.resposta_rag.data_referencia %}<p><small>Data de referência: {{ mensagem.resposta_rag.data_referencia }}</small></p>{% endif %}
-                      {% if mensagem.resposta_rag.citacoes %}
-                        <details>
-                          <summary>Fontes da resposta</summary>
-                          <ol>
-                            {% for fonte in mensagem.resposta_rag.citacoes %}
-                              <li>
-                                <p><strong>{{ fonte.documento }}</strong> · versão {{ fonte.versao }} · cláusula {{ fonte.clausula }} · página {{ fonte.pagina }}</p>
-                                <p><small>{{ fonte.arquivo }} · Vigência: {{ fonte.vigente_desde }}{% if fonte.vigente_ate %} a {{ fonte.vigente_ate }}{% else %} em diante{% endif %}</small></p>
-                                {% if fonte.errata_origem %}<p><small>Errata de referência: {{ fonte.errata_origem }}</small></p>{% endif %}
-                                <blockquote>{{ fonte.trecho|linebreaksbr }}</blockquote>
-                              </li>
-                            {% endfor %}
-                          </ol>
-                        </details>
-                      {% endif %}
-                    {% endif %}
-                  </td>
-                </tr>
-              {% endfor %}
-            </table>
-          {% endif %}
-        </section>
-        {% if erro %}<p role="alert">{{ erro }}</p>{% endif %}
-        <p id="estado-envio" role="status" aria-live="polite"></p>
-        <form id="enviar-mensagem" method="post">
-          {% csrf_token %}
-          <label for="mensagem">Envie a mensagem</label>
-          <br />
-          <textarea id="mensagem" name="mensagem" rows="3" cols="56" maxlength="{{ limite_mensagem }}"
-                    required{% if not conta %} disabled{% endif %}></textarea>
-          <button type="submit" aria-label="Enviar mensagem"{% if not conta %} disabled{% endif %}>➤</button>
-        </form>
-      </main>
-    </td>
-  </tr>
-  <tr>
-    <td valign="bottom">
-      <footer aria-label="Conta">
-        <img src="{% url 'avatar' %}" alt="" width="40" height="40" />
-        {{ conta.nome|default:"Visitante" }}
-        <button type="button" id="abrir-configuracoes" aria-label="Configurações"
-                aria-haspopup="dialog" aria-controls="configuracoes">⚙</button>
-      </footer>
-    </td>
-  </tr>
-</table>
+<div class="aplicativo" id="aplicativo">
+  {% include "pages/barra_lateral.html" %}
 
-{% include "pages/configuracoes.html" %}
-<script src="{% static 'chatbot/configuracoes.js' %}" defer></script>
-<script src="{% static 'chatbot/chat.js' %}" defer></script>
+  <main class="area-principal" id="area-principal">
+    <header class="cabecalho-principal">
+      {% if configuracoes_abertas %}
+        <a class="voltar-chat"
+           href="{% if chat_id %}{% url 'chat' chat_id %}{% else %}{% url 'index' %}{% endif %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}"
+           data-navegacao-chat>
+          {% include "pages/icone.html" with icone="voltar" only %} Voltar ao chat
+        </a>
+      {% endif %}
+      <div class="acoes-conta">
+        {% if user.is_authenticated %}
+          <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button class="botao {% if configuracoes_abertas %}botao-texto{% else %}botao-primario{% endif %}" type="submit">Sair</button>
+          </form>
+        {% else %}
+          {% include "pages/links_conta.html" %}
+        {% endif %}
+      </div>
+    </header>
+
+    {% if configuracoes_abertas %}
+      {% include "pages/configuracoes.html" %}
+    {% else %}
+      <div class="chat{% if numero_chat_atual %} chat-ativo{% endif %}">
+        <img class="foto-gato" src="{% static 'chatbot/gato.png' %}" alt="Gato laranja deitado no sofá" width="768" height="512" />
+
+        {% if numero_chat_atual %}
+          <h1 class="somente-leitor">Chat {{ numero_chat_atual }}</h1>
+          {% include "pages/mensagens.html" %}
+        {% else %}
+          <h1 class="saudacao">Como posso ajudar?</h1>
+        {% endif %}
+
+        <div class="area-envio">
+          {% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
+          <p id="estado-envio" role="status" aria-live="polite"></p>
+          <form class="compositor" id="enviar-mensagem" method="post">
+            {% csrf_token %}
+            <label class="somente-leitor" for="mensagem">Envie uma mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="1" maxlength="{{ limite_mensagem }}"
+                      placeholder="Envie uma mensagem" required{% if not conta %} disabled{% endif %}></textarea>
+            <button class="botao-primario botao-circular" type="submit" aria-label="Enviar mensagem"{% if not conta %} disabled{% endif %}>
+              {% include "pages/icone.html" with icone="enviar" only %}
+            </button>
+          </form>
+        </div>
+      </div>
+    {% endif %}
+  </main>
+</div>
+
+<dialog class="painel-ajuda" id="painel-ajuda" aria-labelledby="titulo-ajuda">
+  <h2 id="titulo-ajuda">Ajuda</h2>
+  <p>Abra um novo chat para enviar uma pergunta ou use a busca da barra lateral para encontrar uma conversa.</p>
+  <form method="dialog"><button class="botao botao-primario" type="submit">Fechar</button></form>
+</dialog>
+<script src="{% static 'chatbot/interface.js' %}" defer></script>
+{% if not configuracoes_abertas %}
+  <script src="{% static 'chatbot/chat.js' %}" defer></script>
+{% endif %}
 
 {% if not user.is_authenticated %}
-  {% url 'index' as inicio_visitante %}
+  {% if configuracoes_abertas %}
+    {% url 'configuracoes' as inicio_visitante %}
+  {% else %}
+    {% url 'index' as inicio_visitante %}
+  {% endif %}
   {% include "pages/visitante.html" %}
 {% endif %}
 {% endblock %}
