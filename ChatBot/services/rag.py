@@ -1,12 +1,13 @@
 # RAG: Load Documents -> Split -> Embed -> Retrieval -> Prompt -> LLM -> Chain
-# O bloco EXECUCAO esta no final. A conexao dos embeddings ainda esta pendente.
+# O bloco EXECUCAO esta no final. Configure sua chave no arquivo .env.
 
 
 import os
 import hashlib
 import json
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from langchain_core.documents import Document
 from pathlib import Path
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -16,6 +17,8 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableLambda, RunnablePassthrough
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_openrouter import ChatOpenRouter
+from langchain_openai import OpenAIEmbeddings
+from dotenv import load_dotenv
 
 
 #### CONFIG ####
@@ -382,23 +385,20 @@ def encaminhar_humano(motivo, data_referencia, data_evento=None):
 #### EXECUCAO ####
 
 if __name__ == "__main__":
-    # A conexão do modelo de embeddings ainda será configurada na próxima etapa.
-    embeddings = None
-    if embeddings is None:
-        raise SystemExit("Configure o modelo de embeddings antes de executar o RAG.")
-
-    # Informe a data da pergunta; não é necessariamente a data de hoje.
-    data_referencia = input("Data de referência (AAAA-MM-DD): ").strip()
-    date.fromisoformat(data_referencia)
-    data_evento = input("Data do evento relevante (AAAA-MM-DD; vazio para consulta geral): ").strip() or None
-    if data_evento:
-        if date.fromisoformat(data_evento) > date.fromisoformat(data_referencia):
-            raise SystemExit("A data do evento nao pode ser posterior a data de referencia.")
-
-    # LLM pelo OpenRouter; preencha a chave e o modelo escolhido no .env.
-    from dotenv import load_dotenv
+    # API
     load_dotenv(BASE_DIR / ".env")
-    llm = ChatOpenRouter( model=os.environ["OPENROUTER_CHAT_MODEL"], api_key=os.environ["OPENROUTER_API_KEY"], temperature=0, )
+    api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    if not api_key:
+        raise SystemExit("Preencha OPENROUTER_API_KEY no arquivo .env.")
+
+    # Embeddings: Qwen pelo OpenRouter
+    embeddings = OpenAIEmbeddings(model=os.getenv("OPENROUTER_EMBEDDING_MODEL") or "qwen/qwen3-embedding-8b", api_key=api_key, base_url="https://openrouter.ai/api/v1", check_embedding_ctx_length=False, model_kwargs={"encoding_format": "float"}, chunk_size=32, max_retries=1, request_timeout=60)
+
+    # Casos historicos podem receber essa data pela funcao, sem pergunta inicial.
+    data_evento = None
+
+    # LLM: DeepSeek pelo OpenRouter
+    llm = ChatOpenRouter(model=os.getenv("OPENROUTER_CHAT_MODEL") or "deepseek/deepseek-v4.1-flash-1017", api_key=api_key, temperature=0, max_tokens=int(os.getenv("RAG_MAX_ANSWER_TOKENS") or "700"))
 
     # Antes de cada busca, verifica os PDFs e filtra suas versões pela data.
     retriever = RunnableLambda( lambda pergunta: recuperar_trechos(pergunta, embeddings, data_referencia, data_evento) )
@@ -408,4 +408,5 @@ if __name__ == "__main__":
 
     # Question
     pergunta = input("Pergunta: ").strip()
+    data_referencia = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
     print(json.dumps(rag_chain.invoke(pergunta), ensure_ascii=False, indent=2))

@@ -6,8 +6,9 @@ um modelo DeepSeek pelo OpenRouter. Nenhuma chave direta da OpenAI ou do DeepSee
 
 ## O que está pronto e o que falta
 
-**O RAG completo ainda não está conectado aos modelos reais.** O exemplo para em
-`embeddings = None`. Os testes usam embeddings e respostas simulados.
+**As conexões estão configuradas para os modelos escolhidos.** Preencha a chave
+no `.env` antes de executar. Os testes usam transporte e respostas simulados;
+o fluxo com os modelos reais ainda precisa ser avaliado.
 
 | Parte | Estado atual |
 | --- | --- |
@@ -16,18 +17,18 @@ um modelo DeepSeek pelo OpenRouter. Nenhuma chave direta da OpenAI ou do DeepSee
 | Indexação | Salva o Chroma e detecta PDFs novos, alterados ou retirados do manifesto. |
 | Economia | PDFs inalterados não passam por nova extração nem por novos embeddings. |
 | Atualização automática | A verificação está ligada ao retriever, antes da pergunta; não é um monitor em segundo plano. |
-| Busca temporal | Seleciona regras por cláusula, data de referência e data do evento informadas. |
+| Busca temporal | Seleciona regras por cláusula, data automática da mensagem e data do evento opcional. |
 | Fontes | Mantém os metadados na resposta e verifica se as citações existem nos trechos. |
 | Abstenção e conflito | Prompt e retorno estruturado preparados; sem evidência, JSON válido ou citação verificável, indica humano. |
-| Embeddings | Falta escolher o modelo e implementar a conexão pelo OpenRouter. |
-| LLM | Código com ChatOpenRouter escrito; falta executar e avaliar com o DeepSeek escolhido. |
+| Embeddings | Qwen `qwen/qwen3-embedding-8b` configurado pelo OpenRouter. |
+| LLM | DeepSeek `deepseek/deepseek-v4.1-flash-1017` configurado; avaliação real pendente. |
 | Encaminhamento humano | Só retorna `encaminhar_humano: true`; não notifica uma pessoa. |
 | Aplicação | Ainda falta integrar com tela, API, conversas e usuários do Django. |
 
 Ainda falta:
 
-- Escolher e conectar o modelo de embeddings usando a chave do OpenRouter.
-- Confirmar os IDs dos modelos e configurar limites de entrada e saída.
+- Preencher sua chave no `.env` e validar os modelos com chamadas reais.
+- Avaliar os limites de entrada e saída; a saída já está limitada por `RAG_MAX_ANSWER_TOKENS`.
 - Gerar a base real e executar o fluxo inteiro com modelos reais.
 - Avaliar recuperação, interpretação, conflitos, abstenção e citações com o gabarito.
 - Integrar o resultado ao chat e ao atendimento humano.
@@ -36,7 +37,9 @@ Ainda falta:
 
 O código **não cria nem atualiza o manifesto de documentos novos**: ele lê o
 manifesto que acompanha a base. Um PDF não declarado fica fora da busca.
-As datas são entradas explícitas; não são extraídas automaticamente da conversa.
+A data de referência é capturada automaticamente quando a pergunta é recebida,
+no fuso America/Sao_Paulo. A data de um evento específico continua sendo uma
+entrada opcional; ela não é extraída automaticamente do texto da conversa.
 
 Encontrar uma citação literal não prova que a conclusão está correta.
 A decisão semântica de responder, reconhecer conflito ou pedir mais informações
@@ -80,6 +83,7 @@ O comando de instalação inclui **Django** e todos os pacotes declarados em
 | langchain-text-splitters | Divisão dos documentos em trechos |
 | langchain-chroma | Integração com o Chroma; instala também o chromadb |
 | langchain-openrouter | Conexão com a LLM pelo OpenRouter |
+| langchain-openai | Adaptador compatível para embeddings do Qwen via OpenRouter |
 | pypdf | Leitura de PDFs com texto |
 | python-dotenv | Leitura das variáveis do arquivo .env |
 
@@ -122,9 +126,9 @@ Trocar somente o modelo de resposta não exige reindexar.
 
 O recorte atual usa 1.000 caracteres por trecho e sobreposição de 200.
 A busca retorna até seis trechos de regra e acrescenta suas transições.
-O limite de tokens de saída da LLM ainda não foi configurado. As variáveis
-RAG_* do .env.example ainda não são lidas pelo rag.py; hoje o recorte está
-nas constantes do arquivo.
+A saída da LLM usa `RAG_MAX_ANSWER_TOKENS`, com padrão de 700 tokens.
+As demais variáveis RAG_* do .env.example ainda não são lidas pelo rag.py;
+o recorte e a quantidade de trechos permanecem nas constantes e na busca.
 
 ## 2. Base documental e cadastro automático
 
@@ -151,8 +155,9 @@ PDFs inalterados não passam por nova extração nem por novos embeddings.
 Adicionar uma errata não regenera os embeddings dos manuais inalterados:
 as janelas de aplicação por cláusula são calculadas em memória na busca.
 
-`data_referencia` é a data da consulta normativa. Para um caso concreto,
-informe também `data_evento`: conclusão da ordem, comunicação da pendência,
+`data_referencia` é a data de recebimento da pergunta, capturada automaticamente
+no horário de São Paulo. Para um caso concreto, a função de busca aceita
+também `data_evento`: conclusão da ordem, comunicação da pendência,
 recebimento da reclamação, protocolo ou encerramento, conforme a cláusula.
 Sem esse dado, a consulta é geral; o prompt solicita esclarecimento quando o
 caso depende de um evento não informado. Essa interpretação ainda precisa
@@ -172,16 +177,22 @@ alterar o índice. Execute um único processo de atualização por vez.
 
 ## 4. Estado da conexão e resposta
 
-A conexão dos embeddings ainda está pendente: o exemplo contém
-`embeddings = None` e para com uma mensagem até ser configurado.
-A LLM usa `ChatOpenRouter` com as variáveis do `.env`.
-Depois de configurar os embeddings, execute:
+O `.env.example` já contém os IDs do Qwen e do DeepSeek escolhidos.
+Preencha `OPENROUTER_API_KEY` no seu `.env`. A mesma chave é usada nas duas
+chamadas. `OpenAIEmbeddings` funciona como cliente compatível: o endpoint é
+`https://openrouter.ai/api/v1`, e o modelo chamado é o Qwen pelo OpenRouter.
+Não é necessária uma chave direta da OpenAI.
+
+Na primeira pergunta, os PDFs aprovados são indexados e há consumo da API de
+embeddings. As próximas consultas reutilizam os arquivos inalterados. Execute:
 
 ```powershell
 python ChatBot/services/rag.py
 ```
 
-O exemplo pede data de referência, data do evento opcional e pergunta.
+O exemplo pede apenas a pergunta. A data de referência é preenchida
+automaticamente no recebimento da mensagem; a data do evento fica vazia.
+A coleta de datas de casos históricos durante a conversa ainda não foi integrada.
 O retorno contém status, conclusão, limite, fontes, datas e indicação de
 atendimento humano. Essa indicação não envia uma mensagem a uma pessoa.
 Ainda não há interface de chat, API pública ou registro persistente de respostas.

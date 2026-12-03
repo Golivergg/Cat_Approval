@@ -403,3 +403,112 @@ class RespostasTests(TestCase):
         parts = rag.separar_clausulas(docs)
         self.assertEqual([d.metadata["clausula"] for d in parts], ["7.2", "7.2", "7.3"])
         self.assertEqual([d.metadata["pagina"] for d in parts], [1, 2, 2])
+
+
+class ConexaoOpenRouterTests(TestCase):
+    def configuracao(self, nome):
+        import ast
+        arvore = ast.parse(Path(rag.__file__).read_text(encoding="utf-8"))
+        principal = next(node for node in arvore.body if isinstance(node, ast.If))
+        comando = next(node for node in principal.body if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == nome for target in node.targets))
+        return compile(ast.Module(body=[comando], type_ignores=[]), rag.__file__, "exec")
+
+    def test_qwen_envia_textos_e_chave_para_openrouter(self):
+        import httpx
+        import os
+        from langchain_openai import OpenAIEmbeddings
+
+        requests = []
+        def endpoint(request):
+            requests.append(request)
+            body = json.loads(request.content)
+            self.assertEqual(str(request.url), "https://openrouter.ai/api/v1/embeddings")
+            self.assertEqual(request.headers["Authorization"], "Bearer chave-de-teste")
+            self.assertEqual(body["model"], "qwen/qwen3-embedding-8b")
+            self.assertEqual(body["encoding_format"], "float")
+            self.assertTrue(all(isinstance(texto, str) for texto in body["input"]))
+            data = [{"object": "embedding", "index": i, "embedding": [1.0, 0.0]} for i in range(len(body["input"]))]
+            return httpx.Response(200, json={"object": "list", "data": data, "model": body["model"], "usage": {"prompt_tokens": 2, "total_tokens": 2}})
+
+        with httpx.Client(transport=httpx.MockTransport(endpoint)) as client:
+            criar = lambda **kwargs: OpenAIEmbeddings(http_client=client, **kwargs)
+            escopo = {"os": os, "api_key": "chave-de-teste", "OpenAIEmbeddings": criar}
+            with patch.dict(os.environ, {}, clear=True):
+                exec(self.configuracao("embeddings"), escopo)
+            embeddings = escopo["embeddings"]
+            self.assertEqual(embeddings.embed_documents(["Regra de resgate.", "Documento fictício."]), [[1.0, 0.0], [1.0, 0.0]])
+            self.assertEqual(embeddings.embed_query("Qual a regra?"), [1.0, 0.0])
+        self.assertEqual(len(requests), 2)
+
+    def test_deepseek_tem_modelo_escolhido_e_limite_de_saida(self):
+        import os
+        escopo = {"os": os, "api_key": "chave-de-teste", "ChatOpenRouter": rag.ChatOpenRouter}
+        with patch.dict(os.environ, {}, clear=True):
+            exec(self.configuracao("llm"), escopo)
+        llm = escopo["llm"]
+        modelo = getattr(llm, "model_name", None) or getattr(llm, "model", None)
+        self.assertEqual(modelo, "deepseek/deepseek-v4.1-flash-1017")
+        self.assertEqual(llm.max_tokens, 700)
+
+    def test_chave_ausente_interrompe_antes_da_indexacao(self):
+        import ast
+        import os
+        arvore = ast.parse(Path(rag.__file__).read_text(encoding="utf-8"))
+        principal = next(node for node in arvore.body if isinstance(node, ast.If))
+        comandos = []
+        for node in principal.body:
+            if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "data_referencia" for target in node.targets):
+                break
+            comandos.append(node)
+        criar_embeddings = Mock()
+        escopo = {"os": os, "BASE_DIR": rag.BASE_DIR, "load_dotenv": lambda _: None, "OpenAIEmbeddings": criar_embeddings}
+        with patch.dict(os.environ, {}, clear=True), self.assertRaises(SystemExit):
+            exec(compile(ast.Module(body=comandos, type_ignores=[]), rag.__file__, "exec"), escopo)
+        criar_embeddings.assert_not_called()
+
+
+class DataDaMensagemTests(TestCase):
+    def executar(self, instante_utc):
+        import ast
+        import os
+
+        arvore = ast.parse(Path(rag.__file__).read_text(encoding="utf-8"))
+        principal = next(node for node in arvore.body if isinstance(node, ast.If))
+        entradas = Mock(side_effect=["Qual e a regra?"])
+        relogio = Mock()
+
+        def agora(fuso):
+            self.assertEqual(entradas.call_count, 1)
+            self.assertEqual(fuso.key, "America/Sao_Paulo")
+            return instante_utc.astimezone(fuso)
+
+        relogio.now.side_effect = agora
+        self.busca = Mock(return_value=[])
+        escopo = dict(vars(rag))
+        escopo.update({
+            "__name__": "__main__", "input": entradas, "datetime": relogio,
+            "load_dotenv": lambda _: None, "OpenAIEmbeddings": Mock(),
+            "ChatOpenRouter": Mock(), "recuperar_trechos": self.busca,
+            "gerar_resposta": lambda entrada, llm, referencia, evento: {"data_referencia": referencia, "data_evento": evento},
+        })
+        saida = io.StringIO()
+        with patch.dict(os.environ, {"OPENROUTER_API_KEY": "chave-teste"}, clear=True), contextlib.redirect_stdout(saida):
+            exec(compile(ast.Module(body=[principal], type_ignores=[]), rag.__file__, "exec"), escopo)
+        self.assertEqual(entradas.call_count, 1)
+        return json.loads(saida.getvalue())
+
+    def test_usa_data_de_sao_paulo_ao_receber_a_pergunta(self):
+        from datetime import datetime, timezone
+        resultado = self.executar(datetime(2026, 12, 4, 2, 30, tzinfo=timezone.utc))
+        self.assertEqual(resultado["data_referencia"], "2026-12-03")
+
+    def test_mudanca_de_dia_e_calculada_depois_da_digitacao(self):
+        from datetime import datetime, timezone
+        resultado = self.executar(datetime(2026, 12, 4, 3, 5, tzinfo=timezone.utc))
+        self.assertEqual(resultado["data_referencia"], "2026-12-04")
+
+    def test_nao_solicita_nem_presume_a_data_do_evento(self):
+        from datetime import datetime, timezone
+        resultado = self.executar(datetime(2026, 12, 3, 15, tzinfo=timezone.utc))
+        self.assertIsNone(resultado["data_evento"])
+        self.assertIsNone(self.busca.call_args.args[3])
