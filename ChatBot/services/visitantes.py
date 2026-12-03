@@ -4,10 +4,10 @@ from datetime import timedelta
 from threading import Timer
 from uuid import uuid4
 
-from django.db import connection
+from django.db import connection, transaction
 from django.utils import timezone
 
-from ChatBot.models import Usuario, Visitante
+from ChatBot.models import Chat, MensagemChatBot, Usuario, Visitante
 
 
 NOME_VISITANTE = "Visitante"
@@ -33,6 +33,18 @@ def obter_visitante(sessao, aba, agora, *, nova_pagina):
     if criado:
         return visitante
 
+    return _renovar_visitante(visitante, expira_em, nova_pagina=nova_pagina)
+
+
+def visitante_para_autenticacao(sessao, aba):
+    agora = timezone.now()
+    visitante = Visitante.objects.filter(sessao=sessao, aba=aba, expira_em__gt=agora).first()
+    if visitante:
+        return _renovar_visitante(visitante, agora + PRAZO_VISITANTE, nova_pagina=True)
+    return None
+
+
+def _renovar_visitante(visitante, expira_em, *, nova_pagina):
     campos = ["expira_em"]
     visitante.expira_em = expira_em
     if nova_pagina:
@@ -40,6 +52,20 @@ def obter_visitante(sessao, aba, agora, *, nova_pagina):
         campos.append("pagina")
     visitante.save(update_fields=campos)
     return visitante
+
+
+@transaction.atomic
+def transferir_chats(visitante, conta):
+    if visitante is None:
+        return
+
+    visitante = Visitante.objects.select_for_update().filter(pk=visitante.pk).first()
+    if visitante is None:
+        return
+
+    Chat.objects.filter(conta_id=visitante.conta_id).update(conta=conta)
+    MensagemChatBot.objects.filter(conta_id=visitante.conta_id).update(conta=conta)
+    visitante.conta.delete()
 
 
 def atualizar_presenca(sessao, aba, pagina, *, fechando):

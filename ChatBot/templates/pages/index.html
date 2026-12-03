@@ -35,8 +35,7 @@
               <button type="submit">Sair</button>
             </form>
           {% else %}
-            <button type="button" disabled>Entrar</button>
-            <button type="button" disabled>Registrar</button>
+            {% include "pages/links_conta.html" %}
           {% endif %}
         </div>
         <h1>{% if numero_chat_atual %}Chat {{ numero_chat_atual }}{% else %}ChatBot{% endif %}</h1>
@@ -61,7 +60,8 @@
           {% csrf_token %}
           <label for="mensagem">Envie a mensagem</label>
           <br />
-          <textarea id="mensagem" name="mensagem" rows="3" cols="56" required{% if not conta %} disabled{% endif %}></textarea>
+          <textarea id="mensagem" name="mensagem" rows="3" cols="56" maxlength="{{ limite_mensagem }}"
+                    required{% if not conta %} disabled{% endif %}></textarea>
           <button type="submit" aria-label="Enviar mensagem"{% if not conta %} disabled{% endif %}>➤</button>
         </form>
       </main>
@@ -72,17 +72,18 @@
       <footer aria-label="Conta">
         <img src="{% url 'avatar' %}" alt="" width="40" height="40" />
         {{ conta.nome|default:"Visitante" }}
-        <button type="button" aria-label="Configurações" disabled>⚙</button>
+        <button type="button" id="abrir-configuracoes" aria-label="Configurações"
+                aria-haspopup="dialog" aria-controls="configuracoes">⚙</button>
       </footer>
     </td>
   </tr>
 </table>
 
+{% include "pages/configuracoes.html" %}
+<script src="{% static 'chatbot/configuracoes.js' %}" defer></script>
+
 {% if not user.is_authenticated %}
-<script src="{% static 'chatbot/visitante.js' %}" defer
-  data-inicio="{% url 'index' %}"
-  data-atualizar="{% url 'atualizar_visitante' %}"
-  data-aba="{{ visitante.aba }}"
-  data-pagina="{{ visitante.pagina }}"></script>
+  {% url 'index' as inicio_visitante %}
+  {% include "pages/visitante.html" %}
 {% endif %}
 {% endblock %}

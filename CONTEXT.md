@@ -1,0 +1,27 @@
+# Contexto de desenvolvimento do Cat Approval
+
+O Cat Approval é um projeto Django com contas, chats e visitantes temporários. O chat web usa uma resposta provisória. O RAG roda à parte com documentos fictícios. Pagamentos, cupons, planos e login com Google ainda não fazem parte do fluxo web.
+
+## Regras para mudanças
+
+- **Autorização no servidor.** Em cada leitura e alteração, filtre os objetos pela conta autenticada ou pelo vínculo do visitante com a sessão e a aba. Um ID da URL identifica o objeto. A permissão vem da sessão e da propriedade verificada no banco. Aplique a mesma regra a downloads, avatares privados, histórico e transferência de chats.
+- **Privilégios mínimos.** Aceite explicitamente os campos de cada formulário. Cadastro público cria contas comuns. Papéis de funcionário ou administrador são concedidos pelo fluxo administrativo autorizado. Mantenha o painel administrativo atrás das permissões do Django e da proteção de acesso do ambiente.
+- **Credenciais e códigos.** Use autenticação, hash de senha, validação e sessões do Django. O campo legado `Usuario.senha` fica sem uso. Preserve CSRF e o controle de frequência das rotas de autenticação. Para futuros códigos de confirmação ou recuperação, vincule cada código à conta e à finalidade, aplique validade curta e limite de tentativas, e invalide após o uso.
+- **Entradas e saídas.** Valide tipo, tamanho e regras de negócio no servidor. Use o ORM ou consultas parametrizadas. Mantenha o escape dos templates para nomes, mensagens e respostas. Use POST com CSRF para operações que alteram dados.
+- **Chaves e dados.** Injete credenciais pelo ambiente e mantenha-as no servidor. Exclua chaves, cookies, senhas, arquivos locais de configuração, bancos e backups do Git, dos arquivos públicos e dos logs. Se uma credencial for exposta, revogue-a e gere outra. Sirva somente os arquivos públicos de `STATIC_ROOT`. Restrinja acesso ao banco, ao armazenamento de documentos e aos backups.
+- **Compras, Pix, cupons e planos.** Quando houver esses fluxos, calcule preços, descontos e acesso no servidor. Valide quantidades positivas, limites de uso e transições de estado. Confirme pagamentos pelo provedor e confira autenticidade, valor, moeda, pedido e status antes de liberar acesso. Use transações e idempotência para que repetições não dupliquem benefícios.
+- **IA e documentos.** Trate mensagens, fontes e saídas do modelo como dados não confiáveis. Autorize fontes e ações no servidor, valide o formato e as citações, e limite o acesso do modelo ao mínimo necessário. Decisões sobre permissões, pagamentos e outras mudanças de estado pertencem ao código da aplicação.
+
+## Ambiente e revisão
+
+1. Leia este arquivo antes de mudar autenticação, autorização, armazenamento, IA ou regras de negócio. Atualize-o quando uma decisão de segurança mudar.
+2. Em desenvolvimento, use `python manage.py runserver` em `127.0.0.1`. O `manage.py` escolhe o modo local se o ambiente estiver indefinido. Os servidores WSGI e ASGI iniciam em modo de produção por padrão. Configure `DJANGO_SECRET_KEY` no ambiente local caso precise manter as sessões após reiniciar o processo.
+3. Para produção, configure `DJANGO_ENV=production`, `DJANGO_SECRET_KEY` com uma chave aleatória exclusiva de pelo menos 50 caracteres e `DJANGO_ALLOWED_HOSTS` com os domínios exatos, separados por vírgula. O modo de produção desativa o debug e ativa HTTPS e cookies seguros. Se houver proxy, configure a identificação do HTTPS e do IP real apenas a partir de infraestrutura confiável.
+4. Antes de publicar, rode `python manage.py check --deploy` com as configurações reais. Confirme HTTPS no ambiente, configure a proteção do acesso administrativo e da entrada HTTP, revise os alertas de segurança das dependências e verifique que banco, backups e segredos estão fora da área pública. Se a antiga chave fixa do Django tiver sido usada em algum ambiente, substitua-a nesse ambiente.
+5. Antes de integrar mudanças sensíveis, rode `python manage.py check`, `python manage.py test ChatBot.test_seguranca` e os testes dos fluxos afetados. Inclua casos de acesso entre contas, cadastro sem privilégios, CSRF, limites e entradas fora do esperado.
+
+Ative `DJANGO_HSTS_SUBDOMAINS=1` apenas depois de confirmar HTTPS em todos os subdomínios aplicáveis. Use `DJANGO_HSTS_PRELOAD=1` quando o domínio atender aos requisitos de preload.
+
+O cadastro atual usa o e-mail como identificador. Para comprovar a posse do endereço, implemente a confirmação por e-mail antes de usá-lo como prova de identidade ou para recuperação de conta. Antes de habilitar o envio, configure SMTP com STARTTLS por meio de `DJANGO_EMAIL_HOST`, `DJANGO_EMAIL_PORT`, `DJANGO_EMAIL_USER` e `DJANGO_EMAIL_PASSWORD`.
+
+Referências oficiais do [Django](https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/) e da OWASP para [autorização](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [autenticação](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) e [injeção de instruções](https://genai.owasp.org/llm2026/llm012026-prompt-injection/).

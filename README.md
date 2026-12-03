@@ -1,5 +1,7 @@
 # Cat Approval
 
+Para desenvolver ou revisar mudanças, consulte o [contexto e as regras de segurança do projeto](CONTEXT.md).
+
 RAG para consultar documentos FICTÍCIOS de um cenário de compliance.
 O fluxo usa Chroma persistente e está preparado para conectar embeddings e
 um modelo DeepSeek pelo OpenRouter. Nenhuma chave direta da OpenAI ou do DeepSeek é necessária.

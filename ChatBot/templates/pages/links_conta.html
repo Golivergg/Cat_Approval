@@ -1,0 +1,2 @@
+<a href="{% url 'login' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>Entrar</a>
+<a href="{% url 'registro' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>Registrar</a>
