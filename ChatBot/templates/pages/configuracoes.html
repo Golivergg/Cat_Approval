@@ -1,0 +1,37 @@
+<dialog id="configuracoes" aria-labelledby="titulo-configuracoes">
+  <h2 id="titulo-configuracoes">Configurações</h2>
+
+  {% if user.is_authenticated %}
+    <h3>Conta</h3>
+    <dl>
+      {% if conta.nome %}
+        <dt>Nome</dt>
+        <dd>{{ conta.nome }}</dd>
+      {% endif %}
+      <dt>Nome de usuário</dt>
+      <dd>{{ user.get_username }}</dd>
+      {% with email=conta.email|default:user.email %}
+        {% if email %}
+          <dt>E-mail</dt>
+          <dd>{{ email }}</dd>
+        {% endif %}
+      {% endwith %}
+    </dl>
+  {% else %}
+    <p>
+      {% include "pages/links_conta.html" %}
+    </p>
+  {% endif %}
+
+  <p>
+    <label for="idioma">Idioma</label>
+    <select id="idioma">
+      <option value="pt-BR" selected>Português</option>
+      <option value="en" lang="en">English</option>
+    </select>
+  </p>
+
+  <form method="dialog">
+    <button type="submit">Fechar</button>
+  </form>
+</dialog>

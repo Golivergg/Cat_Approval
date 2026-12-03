@@ -51,3 +51,9 @@ class MensagemConversas(models.Model):
 
 class Configuracoes(models.Model):
     conta = models.ForeignKey(Usuario, models.DO_NOTHING)
+
+
+class LimiteAutenticacao(models.Model):
+    chave = models.CharField(max_length=64, primary_key=True)
+    tentativas = models.PositiveIntegerField(default=1)
+    expira_em = models.DateTimeField(db_index=True)

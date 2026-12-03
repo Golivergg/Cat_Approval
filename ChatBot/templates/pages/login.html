@@ -1,0 +1,26 @@
+{% extends "pages/base.html" %}
+
+{% block content %}
+<main>
+  <h1>Entrar</h1>
+  <form id="formulario-conta" method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for campo in form %}
+      <p>
+        {{ campo.label_tag }}
+        {{ campo }}
+      </p>
+      {{ campo.errors }}
+    {% endfor %}
+    <button type="submit">Entrar</button>
+  </form>
+  <p><a href="{% url 'registro' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>Ainda não tenho uma conta</a></p>
+  <button type="button" disabled>Entrar com Google</button>
+</main>
+
+{% if visitante %}
+  {% url 'login' as inicio_visitante %}
+  {% include "pages/visitante.html" %}
+{% endif %}
+{% endblock %}
