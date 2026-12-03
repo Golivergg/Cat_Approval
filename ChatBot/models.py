@@ -40,14 +40,19 @@ class MensagemChatBot(models.Model):
 
 
 class Conversas(models.Model):
-    conta = models.ForeignKey(Usuario, models.DO_NOTHING)
+    conta = models.ForeignKey(Usuario, models.CASCADE)
+    assunto = models.CharField(max_length=120, default='Atendimento')
+
+    class Meta:
+        permissions = [('atender_suporte', 'Pode atender conversas de suporte')]
 
 
 class MensagemConversas(models.Model):
-    conta = models.ForeignKey(Usuario, models.DO_NOTHING)
+    conta = models.ForeignKey(Usuario, models.SET_NULL, null=True)
     conteudo = models.TextField()
-    conversa = models.ForeignKey(Conversas, models.DO_NOTHING)
+    conversa = models.ForeignKey(Conversas, models.CASCADE)
     eh_do_usuario = models.BooleanField()
+    criada_em = models.DateTimeField(default=timezone.now)
 
 
 class Configuracoes(models.Model):

@@ -1,0 +1,8 @@
+<ul class="lista-chats">
+  {% for item in conversas %}
+    <li>
+      <a href="{% url 'conversa_suporte' item.pk %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat
+         {% if item.pk == conversa.pk %}aria-current="page"{% endif %}>{{ item.assunto }}</a>
+    </li>
+  {% endfor %}
+</ul>

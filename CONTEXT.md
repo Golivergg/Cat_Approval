@@ -35,4 +35,10 @@ Referências oficiais do [Django](https://docs.djangoproject.com/en/6.0/howto/de
 - Clientes dos modelos ficam em memória no servidor. Reinicie o processo após alterar chave ou modelo no .env.
 - Um bloqueio de arquivo serializa atualização e leitura do índice entre requisições. O botão evita reenvios acidentais na tela; controle de volume global de consultas ainda precisa ser definido para produção.
 - Falhas de API geram aviso genérico no chat e registro apenas da classe do erro, sem chave, corpo da requisição ou texto privado.
-- A indicação de revisão humana é exibida; ainda não existe envio automático a uma equipe.
+- A resposta com status `abstencao` oferece um link de suporte. O atendimento só é criado quando a pessoa informa o assunto e envia a primeira mensagem.
+
+## Atendimento humano
+
+- O histórico de suporte usa `Conversas` e `MensagemConversas`. Abrir um atendimento não transfere o histórico do bot. As mensagens de suporte não são consultadas pelo RAG.
+- Contas comuns só leem e escrevem nas próprias conversas. Para conceder acesso à caixa de atendimento, um administrador autorizado atribui a permissão **Pode atender conversas de suporte** no painel do Django, diretamente ou por grupo. A permissão concede acesso à caixa de suporte sem exigir acesso ao painel do Django. O cadastro público não concede permissões.
+- Visitantes usam a mesma conta temporária ao navegar entre o bot e o suporte. O histórico de suporte é removido com essa conta ou transferido para a conta autenticada ao entrar ou se cadastrar enquanto a sessão de visitante está válida.

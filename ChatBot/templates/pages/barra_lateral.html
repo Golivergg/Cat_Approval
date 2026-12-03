@@ -1,21 +1,5 @@
 <aside class="barra-lateral" aria-label="Barra lateral">
-  <header class="cabecalho-barra">
-    <a class="marca" href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>FunnyCat bot</a>
-    <div class="ferramentas-barra">
-      <button class="botao-icone ferramenta-secundaria" type="button" id="alternar-busca" aria-label="Buscar chats"
-              title="Buscar chats" aria-controls="busca-chats" aria-expanded="false">
-        {% include "pages/icone.html" with icone="buscar" only %}
-      </button>
-      <button class="botao-icone ferramenta-secundaria" type="button" id="abrir-ajuda" aria-label="Ajuda"
-              title="Ajuda" aria-haspopup="dialog" aria-controls="painel-ajuda">
-        {% include "pages/icone.html" with icone="ajuda" only %}
-      </button>
-      <button class="botao-icone" type="button" id="alternar-barra" aria-label="Recolher barra lateral"
-              title="Recolher barra lateral" aria-controls="conteudo-barra" aria-expanded="true">
-        {% include "pages/icone.html" with icone="barra" only %}
-      </button>
-    </div>
-  </header>
+  {% include "pages/cabecalho_barra.html" %}
 
   <div class="conteudo-barra" id="conteudo-barra">
     <nav class="navegacao-chats" aria-labelledby="titulo-chats">

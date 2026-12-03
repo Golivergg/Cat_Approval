@@ -1,0 +1,20 @@
+<div class="area-envio">
+  {% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
+  {% if atendimento and not conversa %}
+    <div class="campo-assunto">
+      <label for="assunto">Assunto</label>
+      <input class="campo" id="assunto" name="assunto" form="enviar-mensagem"
+             value="{{ assunto }}" maxlength="{{ limite_assunto }}" required{% if not conta %} disabled{% endif %} />
+    </div>
+  {% endif %}
+  <p id="estado-envio" role="status" aria-live="polite"></p>
+  <form class="compositor" id="enviar-mensagem" method="post"{% if atendimento %} data-estado-envio="Enviando ao atendimento…"{% endif %}>
+    {% csrf_token %}
+    <label class="somente-leitor" for="mensagem">Envie uma mensagem</label>
+    <textarea id="mensagem" name="mensagem" rows="1" maxlength="{{ limite_mensagem }}"
+              placeholder="Envie uma mensagem" required{% if not conta %} disabled{% endif %}>{{ conteudo|default:"" }}</textarea>
+    <button class="botao-primario botao-circular" type="submit" aria-label="Enviar mensagem"{% if not conta %} disabled{% endif %}>
+      {% include "pages/icone.html" with icone="enviar" only %}
+    </button>
+  </form>
+</div>

@@ -7,7 +7,7 @@ from uuid import uuid4
 from django.db import connection, transaction
 from django.utils import timezone
 
-from ChatBot.models import Chat, MensagemChatBot, Usuario, Visitante
+from ChatBot.models import Chat, Conversas, MensagemChatBot, MensagemConversas, Usuario, Visitante
 
 
 NOME_VISITANTE = "Visitante"
@@ -65,6 +65,8 @@ def transferir_chats(visitante, conta):
 
     Chat.objects.filter(conta_id=visitante.conta_id).update(conta=conta)
     MensagemChatBot.objects.filter(conta_id=visitante.conta_id).update(conta=conta)
+    Conversas.objects.filter(conta_id=visitante.conta_id).update(conta=conta)
+    MensagemConversas.objects.filter(conta_id=visitante.conta_id).update(conta=conta)
     visitante.conta.delete()
 
 

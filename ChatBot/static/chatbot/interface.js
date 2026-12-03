@@ -47,14 +47,14 @@ function mostrarBusca(aberta) {
   }
 }
 
-alternarBusca.addEventListener("click", () => mostrarBusca(buscaChats.hidden));
-termoBusca.addEventListener("input", filtrarChats);
-termoBusca.addEventListener("keydown", (evento) => {
+alternarBusca?.addEventListener("click", () => mostrarBusca(buscaChats.hidden));
+termoBusca?.addEventListener("input", filtrarChats);
+termoBusca?.addEventListener("keydown", (evento) => {
   if (evento.key === "Escape") mostrarBusca(false);
 });
 
 const ajuda = document.getElementById("painel-ajuda");
-document.getElementById("abrir-ajuda").addEventListener("click", () => ajuda.showModal());
+document.getElementById("abrir-ajuda")?.addEventListener("click", () => ajuda.showModal());
 
 const mensagens = document.getElementById("mensagens");
 if (mensagens) mensagens.scrollTop = mensagens.scrollHeight;

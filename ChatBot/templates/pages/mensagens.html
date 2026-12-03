@@ -11,6 +11,11 @@
             {% if mensagem.resposta_rag.status == "conflito" %}<p><strong>Conflito entre as fontes.</strong></p>{% endif %}
             {% if mensagem.resposta_rag.limite %}<p>{{ mensagem.resposta_rag.limite }}</p>{% endif %}
             {% if mensagem.resposta_rag.encaminhar_humano %}<p><strong>Esta dúvida precisa de revisão de um responsável.</strong></p>{% endif %}
+            {% if mensagem.resposta_rag.status == "abstencao" %}
+              <p>Sinto muito por não conseguir responder.
+                <a href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>Entre em contato com o nosso suporte</a>
+                para tentar sanar suas dúvidas.</p>
+            {% endif %}
             {% if mensagem.resposta_rag.data_referencia %}<p><small>Data de referência: {{ mensagem.resposta_rag.data_referencia }}</small></p>{% endif %}
           {% endif %}
         </div>

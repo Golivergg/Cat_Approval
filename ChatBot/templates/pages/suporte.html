@@ -1,0 +1,95 @@
+{% extends "pages/base.html" %}
+{% load static tz %}
+
+{% block title %}{% if conversa %}{{ conversa.assunto }}{% else %}Suporte{% endif %} · FunnyCat bot{% endblock %}
+
+{% block content %}
+<div class="aplicativo" id="aplicativo">
+  <aside class="barra-lateral" aria-label="Barra lateral">
+    {% include "pages/cabecalho_barra.html" with area_suporte=True %}
+    <div class="conteudo-barra" id="conteudo-barra">
+      <nav class="navegacao-chats" aria-labelledby="titulo-atendimentos">
+        <a class="botao botao-texto voltar-ao-bot" href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>
+          {% include "pages/icone.html" with icone="voltar" only %} Voltar aos chats
+        </a>
+        {% if not atendente %}
+          <a class="botao botao-primario novo-chat" href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>
+            {% include "pages/icone.html" with icone="adicionar" only %} Novo atendimento
+          </a>
+        {% endif %}
+        <h2 id="titulo-atendimentos">Atendimentos</h2>
+        {% if atendente %}
+          {% regroup conversas by conta as grupos %}
+          {% for grupo in grupos %}
+            <div class="grupo-atendimento">
+              <h3>{% if grupo.grouper.usuario_django_id %}{{ grupo.grouper.nome }}{% else %}Visitante anônimo{% endif %}</h3>
+              {% include "pages/lista_suporte.html" with conversas=grupo.list %}
+            </div>
+          {% empty %}
+            <p class="texto-muted">Nenhum atendimento recebido.</p>
+          {% endfor %}
+        {% elif conversas %}
+          {% include "pages/lista_suporte.html" %}
+        {% else %}
+          <p class="texto-muted">Nenhum atendimento ainda.</p>
+        {% endif %}
+      </nav>
+      <footer class="perfil-barra" aria-label="Conta">
+        <img src="{% url 'avatar' %}" alt="" width="40" height="40" />
+        <span>{{ conta.nome|default:"Visitante" }}</span>
+      </footer>
+    </div>
+  </aside>
+
+  <main class="area-principal">
+    <header class="cabecalho-principal">
+      {% if conversa %}
+        <a class="botao botao-texto" href="{{ request.get_full_path }}" data-navegacao-chat>Atualizar conversa</a>
+      {% elif atendente %}
+        <a class="botao botao-texto" href="{% url 'suporte' %}" data-navegacao-chat>Atualizar atendimentos</a>
+      {% endif %}
+      {% if not user.is_authenticated %}
+        <div class="acoes-conta">{% include "pages/links_conta.html" %}</div>
+      {% endif %}
+    </header>
+
+    <div class="chat chat-suporte{% if conversa %} chat-ativo{% endif %}">
+      <img class="foto-chat foto-suporte" src="{% static 'chatbot/suporte.png' %}" alt="Homem falando ao telefone" width="2940" height="1960" />
+      <h1>{% if conversa %}{{ conversa.assunto }}{% elif atendente %}Atendimentos de suporte{% else %}Falar com o suporte{% endif %}</h1>
+      {% if conversa %}
+        <section class="mensagens" id="mensagens" aria-label="Mensagens do atendimento" tabindex="0">
+          {% for mensagem in mensagens %}
+            <article class="mensagem {% if mensagem.eh_do_usuario != atendente %}mensagem-usuario{% else %}mensagem-bot{% endif %}">
+              <div class="corpo-mensagem">
+                <div class="balao-mensagem">
+                  <span class="orelhas-balao" aria-hidden="true"></span>
+                  <strong class="somente-leitor">
+                    {% if mensagem.eh_do_usuario %}
+                      {% if conversa.conta.usuario_django_id %}{{ conversa.conta.nome }}{% else %}Visitante anônimo{% endif %}
+                    {% else %}Suporte{% endif %}
+                  </strong>
+                  {{ mensagem.conteudo|linebreaks }}
+                </div>
+                {% timezone "America/Sao_Paulo" %}
+                  <time class="horario" datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'d/m/Y H:i' }}</time>
+                {% endtimezone %}
+              </div>
+            </article>
+          {% endfor %}
+        </section>
+      {% elif atendente %}
+        <p>Selecione um atendimento na barra lateral para ver as mensagens e responder.</p>
+      {% endif %}
+      {% if not atendente or conversa %}
+        {% include "pages/compositor.html" with atendimento=True %}
+      {% endif %}
+    </div>
+  </main>
+</div>
+<script src="{% static 'chatbot/interface.js' %}" defer></script>
+{% if not atendente or conversa %}<script src="{% static 'chatbot/chat.js' %}" defer></script>{% endif %}
+{% if not user.is_authenticated %}
+  {% url 'suporte' as inicio_visitante %}
+  {% include "pages/visitante.html" %}
+{% endif %}
+{% endblock %}

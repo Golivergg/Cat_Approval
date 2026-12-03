@@ -13,7 +13,7 @@ from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_POST, require_http_methods, require_safe
 
 from .forms import EMAIL_EM_USO, LoginForm, RegistroForm
-from .models import Chat, MensagemChatBot, Usuario
+from .models import Chat, Conversas, MensagemChatBot, MensagemConversas, Usuario
 from .services.avatares import gerar_avatar
 from .services.rag import responder_pergunta
 from .services.visitantes import (
@@ -30,6 +30,7 @@ logger = logging.getLogger(__name__)
 
 SESSAO_VISITANTE = 'chat_visitante'
 LIMITE_MENSAGEM = 8_000
+LIMITE_ASSUNTO = Conversas._meta.get_field('assunto').max_length
 
 
 def _ler_uuid(valor):
@@ -56,6 +57,19 @@ def _visitante_da_autenticacao(request):
     if sessao and aba:
         return visitante_para_autenticacao(sessao, aba)
     return None
+
+
+def _conta_do_chat(request, agora):
+    if request.user.is_authenticated:
+        return _conta_do_usuario(request.user), None
+
+    sessao = request.session.setdefault(SESSAO_VISITANTE, uuid4().hex)
+    aba = _ler_uuid(request.GET.get('aba', ''))
+    if aba is None:
+        return None, None
+
+    visitante = obter_visitante(sessao, aba, agora, nova_pagina=request.method != 'POST')
+    return visitante.conta, visitante
 
 
 @never_cache
@@ -112,23 +126,14 @@ def registrar(request):
 def index(request, chat_id=None, *, configuracoes_abertas=False):
     agora = timezone.now()
     limpar_visitantes_expirados(agora)
-    visitante = None
-
-    if request.user.is_authenticated:
-        conta = _conta_do_usuario(request.user)
-    else:
-        sessao = request.session.setdefault(SESSAO_VISITANTE, uuid4().hex)
-        aba = _ler_uuid(request.GET.get('aba', ''))
-        if aba is None:
-            if request.method == 'POST':
-                return HttpResponseBadRequest()
-            return render(request, 'pages/index.html', {
-                'limite_mensagem': LIMITE_MENSAGEM,
-                'configuracoes_abertas': configuracoes_abertas,
-            })
-
-        visitante = obter_visitante(sessao, aba, agora, nova_pagina=request.method != 'POST')
-        conta = visitante.conta
+    conta, visitante = _conta_do_chat(request, agora)
+    if conta is None:
+        if request.method == 'POST':
+            return HttpResponseBadRequest()
+        return render(request, 'pages/index.html', {
+            'limite_mensagem': LIMITE_MENSAGEM,
+            'configuracoes_abertas': configuracoes_abertas,
+        })
 
     chats = Chat.objects.filter(conta=conta)
     chat = get_object_or_404(chats, pk=chat_id) if chat_id is not None else None
@@ -187,6 +192,63 @@ def _salvar_mensagens(conta, chat, conteudo, resposta, recebida_em):
         chat=chat, conta=conta, conteudo=resposta['conclusao'], eh_do_bot=True, resposta_rag=resposta,
     )
     return chat
+
+
+@never_cache
+@require_http_methods(['GET', 'HEAD', 'POST'])
+def suporte(request, conversa_id=None):
+    agora = timezone.now()
+    limpar_visitantes_expirados(agora)
+    conta, visitante = _conta_do_chat(request, agora)
+    atendente = request.user.has_perm('ChatBot.atender_suporte')
+    contexto = {
+        'conta': conta,
+        'visitante': visitante,
+        'atendente': atendente,
+        'limite_assunto': LIMITE_ASSUNTO,
+        'limite_mensagem': LIMITE_MENSAGEM,
+    }
+    if conta is None:
+        if request.method == 'POST':
+            return HttpResponseBadRequest()
+        return render(request, 'pages/suporte.html', contexto)
+
+    conversas = Conversas.objects.select_related('conta')
+    if atendente:
+        conversas = conversas.order_by('conta__nome', 'conta_id', '-pk')
+    else:
+        conversas = conversas.filter(conta=conta).order_by('-pk')
+
+    conversa = get_object_or_404(conversas, pk=conversa_id) if conversa_id is not None else None
+    assunto = conteudo = erro = ''
+    if request.method == 'POST':
+        if atendente and conversa is None:
+            return HttpResponseBadRequest()
+        conteudo = request.POST.get('mensagem', '').strip()
+        assunto = request.POST.get('assunto', '').strip() if conversa is None else conversa.assunto
+        if conversa is None and not 1 <= len(assunto) <= LIMITE_ASSUNTO:
+            erro = f'Informe um assunto com até {LIMITE_ASSUNTO} caracteres.'
+        elif not 1 <= len(conteudo) <= LIMITE_MENSAGEM:
+            erro = 'Digite uma mensagem com até 8.000 caracteres.'
+        else:
+            with transaction.atomic():
+                if conversa is None:
+                    conversa = Conversas.objects.create(conta=conta, assunto=assunto)
+                MensagemConversas.objects.create(
+                    conversa=conversa, conta=conta, conteudo=conteudo, eh_do_usuario=not atendente,
+                )
+            query = {'aba': visitante.aba} if visitante else None
+            return redirect(reverse('conversa_suporte', args=[conversa.pk], query=query))
+
+    contexto.update({
+        'conversas': conversas,
+        'conversa': conversa,
+        'mensagens': conversa.mensagemconversas_set.select_related('conta').order_by('criada_em', 'pk') if conversa else (),
+        'assunto': assunto,
+        'conteudo': conteudo,
+        'erro': erro,
+    })
+    return render(request, 'pages/suporte.html', contexto, status=400 if erro else 200)
 
 
 @require_POST

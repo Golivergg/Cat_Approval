@@ -29,7 +29,7 @@ formularioChat.addEventListener("submit", (evento) => {
   if (botaoChat.disabled) { evento.preventDefault(); return; }
   botaoChat.disabled = true;
   formularioChat.setAttribute("aria-busy", "true");
-  estadoChat.textContent = "Consultando os documentos...";
+  estadoChat.textContent = formularioChat.dataset.estadoEnvio || "Consultando os documentos...";
   try { sessionStorage.setItem(chaveFocoChat, "1"); } catch {}
 });
 
