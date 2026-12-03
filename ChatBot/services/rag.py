@@ -19,6 +19,8 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_openrouter import ChatOpenRouter
 from langchain_openai import OpenAIEmbeddings
 from dotenv import load_dotenv
+from functools import lru_cache
+from filelock import FileLock
 
 
 #### CONFIG ####
@@ -384,29 +386,30 @@ def encaminhar_humano(motivo, data_referencia, data_evento=None):
 
 #### EXECUCAO ####
 
-if __name__ == "__main__":
-    # API
+@lru_cache(maxsize=1)
+def carregar_modelos():
     load_dotenv(BASE_DIR / ".env")
     api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
     if not api_key:
-        raise SystemExit("Preencha OPENROUTER_API_KEY no arquivo .env.")
-
-    # Embeddings: Qwen pelo OpenRouter
+        raise ValueError("Preencha OPENROUTER_API_KEY no arquivo .env.")
     embeddings = OpenAIEmbeddings(model=os.getenv("OPENROUTER_EMBEDDING_MODEL") or "qwen/qwen3-embedding-8b", api_key=api_key, base_url="https://openrouter.ai/api/v1", check_embedding_ctx_length=False, model_kwargs={"encoding_format": "float"}, chunk_size=32, max_retries=1, request_timeout=60)
+    llm = ChatOpenRouter(model=os.getenv("OPENROUTER_CHAT_MODEL") or "deepseek/deepseek-v4.1-flash-1017", api_key=api_key, temperature=0, max_tokens=int(os.getenv("RAG_MAX_ANSWER_TOKENS") or "700"), timeout=60000, max_retries=1)
+    return embeddings, llm
 
-    # Casos historicos podem receber essa data pela funcao, sem pergunta inicial.
-    data_evento = None
 
-    # LLM: DeepSeek pelo OpenRouter
-    llm = ChatOpenRouter(model=os.getenv("OPENROUTER_CHAT_MODEL") or "deepseek/deepseek-v4.1-flash-1017", api_key=api_key, temperature=0, max_tokens=int(os.getenv("RAG_MAX_ANSWER_TOKENS") or "700"))
+def responder_pergunta(pergunta, recebida_em=None, data_evento=None):
+    if not isinstance(pergunta, str) or not pergunta.strip() or len(pergunta) > 8000:
+        raise ValueError("Envie uma pergunta com ate 8.000 caracteres.")
+    recebida_em = recebida_em or datetime.now(ZoneInfo("America/Sao_Paulo"))
+    data_referencia = recebida_em.astimezone(ZoneInfo("America/Sao_Paulo")).date().isoformat()
+    embeddings, llm = carregar_modelos()
+    PASTA_CHROMA.parent.mkdir(parents=True, exist_ok=True)
+    # Evita atualizar o mesmo indice ao mesmo tempo em requisicoes diferentes.
+    with FileLock(str(PASTA_CHROMA.parent / "rag.lock"), timeout=60):
+        docs = recuperar_trechos(pergunta.strip(), embeddings, data_referencia, data_evento)
+    return gerar_resposta({"docs": docs, "question": pergunta.strip()}, llm, data_referencia, data_evento)
 
-    # Antes de cada busca, verifica os PDFs e filtra suas versões pela data.
-    retriever = RunnableLambda( lambda pergunta: recuperar_trechos(pergunta, embeddings, data_referencia, data_evento) )
 
-    # Chain: mantem pergunta e fontes juntas para conferir as citações.
-    rag_chain = ( {"docs": retriever, "question": RunnablePassthrough()} | RunnableLambda(lambda entrada: gerar_resposta(entrada, llm, data_referencia, data_evento)) )
-
-    # Question
+if __name__ == "__main__":
     pergunta = input("Pergunta: ").strip()
-    data_referencia = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
-    print(json.dumps(rag_chain.invoke(pergunta), ensure_ascii=False, indent=2))
+    print(json.dumps(responder_pergunta(pergunta), ensure_ascii=False, indent=2))

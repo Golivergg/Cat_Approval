@@ -36,6 +36,7 @@ class MensagemChatBot(models.Model):
     chat = models.ForeignKey(Chat, models.CASCADE)
     eh_do_bot = models.BooleanField()
     criada_em = models.DateTimeField(default=timezone.now)
+    resposta_rag = models.JSONField(default=dict, blank=True)
 
 
 class Conversas(models.Model):

@@ -1,5 +1,5 @@
 {% extends "pages/base.html" %}
-{% load static %}
+{% load static tz %}
 
 {% block content %}
 <table role="presentation" cellspacing="16">
@@ -47,8 +47,29 @@
                 <tr>
                   <td align="{% if mensagem.eh_do_bot %}left{% else %}right{% endif %}">
                     <strong>{% if mensagem.eh_do_bot %}Bot{% else %}{{ conta.nome }}{% endif %}</strong>
-                    <time datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'d/m/Y H:i' }}</time>
+                    {% timezone "America/Sao_Paulo" %}<time datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'d/m/Y H:i' }}</time>{% endtimezone %}
                     {{ mensagem.conteudo|linebreaks }}
+                    {% if mensagem.eh_do_bot and mensagem.resposta_rag %}
+                      {% if mensagem.resposta_rag.status == "conflito" %}<p><strong>Conflito entre as fontes.</strong></p>{% endif %}
+                      {% if mensagem.resposta_rag.limite %}<p>{{ mensagem.resposta_rag.limite }}</p>{% endif %}
+                      {% if mensagem.resposta_rag.encaminhar_humano %}<p><strong>Esta dúvida precisa de revisão de um responsável.</strong></p>{% endif %}
+                      {% if mensagem.resposta_rag.data_referencia %}<p><small>Data de referência: {{ mensagem.resposta_rag.data_referencia }}</small></p>{% endif %}
+                      {% if mensagem.resposta_rag.citacoes %}
+                        <details>
+                          <summary>Fontes da resposta</summary>
+                          <ol>
+                            {% for fonte in mensagem.resposta_rag.citacoes %}
+                              <li>
+                                <p><strong>{{ fonte.documento }}</strong> · versão {{ fonte.versao }} · cláusula {{ fonte.clausula }} · página {{ fonte.pagina }}</p>
+                                <p><small>{{ fonte.arquivo }} · Vigência: {{ fonte.vigente_desde }}{% if fonte.vigente_ate %} a {{ fonte.vigente_ate }}{% else %} em diante{% endif %}</small></p>
+                                {% if fonte.errata_origem %}<p><small>Errata de referência: {{ fonte.errata_origem }}</small></p>{% endif %}
+                                <blockquote>{{ fonte.trecho|linebreaksbr }}</blockquote>
+                              </li>
+                            {% endfor %}
+                          </ol>
+                        </details>
+                      {% endif %}
+                    {% endif %}
                   </td>
                 </tr>
               {% endfor %}
@@ -56,6 +77,7 @@
           {% endif %}
         </section>
         {% if erro %}<p role="alert">{{ erro }}</p>{% endif %}
+        <p id="estado-envio" role="status" aria-live="polite"></p>
         <form id="enviar-mensagem" method="post">
           {% csrf_token %}
           <label for="mensagem">Envie a mensagem</label>
@@ -81,6 +103,7 @@
 
 {% include "pages/configuracoes.html" %}
 <script src="{% static 'chatbot/configuracoes.js' %}" defer></script>
+<script src="{% static 'chatbot/chat.js' %}" defer></script>
 
 {% if not user.is_authenticated %}
   {% url 'index' as inicio_visitante %}

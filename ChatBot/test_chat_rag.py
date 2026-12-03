@@ -1,0 +1,152 @@
+"""Integracao do chat Django com o RAG, sem chamadas externas."""
+
+from datetime import UTC, datetime
+from unittest.mock import patch
+from uuid import uuid4
+
+from django.contrib.auth import get_user_model
+from django.db import connection
+from django.test import Client, TestCase
+from django.urls import reverse
+
+from .models import Chat, MensagemChatBot, Usuario
+
+
+class ChatRagTests(TestCase):
+    def setUp(self):
+        self.usuario = get_user_model().objects.create_user(username="ana")
+        self.conta = Usuario.objects.create(usuario_django=self.usuario, nome="Ana")
+        self.client.force_login(self.usuario)
+        self.resposta = {
+            "status": "respondido",
+            "conclusao": "O pedido de resgate exige 30 dias.",
+            "limite": "Consulta geral; o pagamento nao tem prazo definido nesta base.",
+            "encaminhar_humano": False,
+            "data_referencia": "2026-12-03",
+            "data_evento": None,
+            "citacoes": [{
+                "documento": "Manual CAT ECONOMY", "document_id": "CAT-MAN-001",
+                "versao": "2.5", "clausula": "7.2", "pagina": 30,
+                "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+                "vigente_desde": "2026-11-20", "vigente_ate": "",
+                "errata_origem": "", "trecho": "O prazo minimo para solicitar resgate e de 30 dias.",
+            }],
+        }
+        simulacao = patch("ChatBot.views.responder_pergunta", return_value=self.resposta)
+        self.rag = simulacao.start()
+        self.addCleanup(simulacao.stop)
+
+    def enviar(self, texto="Qual e o prazo para resgate?"):
+        return self.client.post(reverse("index"), {"mensagem": texto}, follow=True)
+
+    def test_pergunta_e_resposta_aparecem_na_tela_e_ficam_salvas(self):
+        response = self.enviar()
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Qual e o prazo para resgate?")
+        self.assertContains(response, self.resposta["conclusao"])
+        self.assertContains(response, "Fontes da resposta")
+        self.assertContains(response, "Manual CAT ECONOMY")
+        self.assertContains(response, "7.2")
+        self.assertNotContains(response, "Espereeeee")
+        mensagens = MensagemChatBot.objects.filter(conta=self.conta).order_by("pk")
+        self.assertEqual(mensagens.count(), 2)
+        self.assertFalse(mensagens[0].eh_do_bot)
+        self.assertEqual(mensagens[0].resposta_rag, {})
+        self.assertTrue(mensagens[1].eh_do_bot)
+        self.assertEqual(mensagens[1].resposta_rag, self.resposta)
+
+    def test_fontes_continuam_no_historico_depois_de_recarregar(self):
+        self.enviar()
+        chat = Chat.objects.get(conta=self.conta)
+        self.rag.reset_mock()
+        response = self.client.get(reverse("chat", args=[chat.pk]))
+        self.assertContains(response, self.resposta["citacoes"][0]["trecho"])
+        self.rag.assert_not_called()
+
+    def test_data_recebida_e_enviada_ao_rag_e_salva_na_pergunta(self):
+        agora = datetime(2026, 12, 4, 2, 30, tzinfo=UTC)
+        with patch("ChatBot.views.timezone.now", return_value=agora):
+            self.enviar()
+        self.assertEqual(self.rag.call_args.kwargs["recebida_em"], agora)
+        pergunta = MensagemChatBot.objects.get(conta=self.conta, eh_do_bot=False)
+        self.assertEqual(pergunta.criada_em, agora)
+
+    def test_consulta_nao_abre_transacao_de_escrita_ao_chamar_api(self):
+        profundidade = len(connection.atomic_blocks)
+        def responder(*args, **kwargs):
+            self.assertEqual(len(connection.atomic_blocks), profundidade)
+            return self.resposta
+        self.rag.side_effect = responder
+        self.enviar()
+
+    def test_conflito_e_revisao_humana_sao_mostrados_sem_promessa_de_envio(self):
+        self.resposta.update(status="conflito", conclusao="As fontes divergem.", encaminhar_humano=True)
+        response = self.enviar()
+        self.assertContains(response, "Conflito entre as fontes")
+        self.assertContains(response, "revisão de um responsável")
+        self.assertNotContains(response, "atendimento foi acionado")
+
+    def test_abstencao_nao_inventa_fontes(self):
+        self.resposta.update(status="abstencao", conclusao="A base nao informa como declarar IR.", citacoes=[], encaminhar_humano=True)
+        response = self.enviar("Como declaro IR?")
+        self.assertContains(response, "A base nao informa")
+        self.assertContains(response, "revisão de um responsável")
+        self.assertNotContains(response, "Fontes da resposta")
+
+    def test_falha_da_api_nao_expoe_credenciais_e_preserva_a_pergunta(self):
+        segredo = "chave-privada-simulada"
+        self.rag.side_effect = RuntimeError(segredo)
+        with self.assertLogs("ChatBot.views", level="WARNING") as logs:
+            response = self.enviar()
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Tente novamente")
+        self.assertNotContains(response, segredo)
+        self.assertNotIn(segredo, "\n".join(logs.output))
+        self.assertEqual(MensagemChatBot.objects.filter(conta=self.conta).count(), 2)
+        bot = MensagemChatBot.objects.get(conta=self.conta, eh_do_bot=True)
+        self.assertEqual(bot.resposta_rag["status"], "erro")
+
+    def test_saida_do_modelo_e_citacoes_sao_escapadas_no_html(self):
+        self.resposta["conclusao"] = "<script>alert(1)</script>"
+        self.resposta["citacoes"][0]["trecho"] = "<img src=x onerror=alert(1)>"
+        response = self.enviar()
+        self.assertContains(response, "&lt;script&gt;")
+        self.assertContains(response, "&lt;img")
+        self.assertNotContains(response, "<script>alert(1)</script>")
+        self.assertNotContains(response, "<img src=x")
+
+    def test_mensagem_vazia_ou_longa_nao_chama_rag(self):
+        for texto in (" ", "a" * 8001):
+            response = self.client.post(reverse("index"), {"mensagem": texto})
+            self.assertEqual(response.status_code, 400)
+        self.rag.assert_not_called()
+        self.assertFalse(Chat.objects.filter(conta=self.conta).exists())
+
+    def test_outra_conta_nao_pode_chamar_rag_no_chat_alheio(self):
+        chat = Chat.objects.create(conta=self.conta)
+        outro = get_user_model().objects.create_user(username="outro")
+        self.client.force_login(outro)
+        response = self.client.post(reverse("chat", args=[chat.pk]), {"mensagem": "Pergunta"})
+        self.assertEqual(response.status_code, 404)
+        self.rag.assert_not_called()
+        self.assertFalse(MensagemChatBot.objects.filter(chat=chat).exists())
+
+    def test_visitante_recebe_resposta_somente_no_seu_chat(self):
+        cliente = Client()
+        aba = uuid4()
+        inicio = reverse("index") + f"?aba={aba}"
+        cliente.get(inicio)
+        response = cliente.post(inicio, {"mensagem": "Pergunta de visitante"}, follow=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.resposta["conclusao"])
+        chat = Chat.objects.exclude(conta=self.conta).get()
+        self.assertEqual(chat.mensagemchatbot_set.count(), 2)
+        outro_cliente = Client()
+        url = reverse("chat", args=[chat.pk]) + f"?aba={aba}"
+        self.assertEqual(outro_cliente.get(url).status_code, 404)
+
+    def test_campos_rag_enviados_pelo_usuario_sao_ignorados(self):
+        response = self.client.post(reverse("index"), {"mensagem": "Pergunta", "eh_do_bot": True, "resposta_rag": '{"status":"respondido","citacoes":["falsa"]}'}, follow=True)
+        self.assertEqual(response.status_code, 200)
+        bot = MensagemChatBot.objects.get(conta=self.conta, eh_do_bot=True)
+        self.assertEqual(bot.resposta_rag, self.resposta)

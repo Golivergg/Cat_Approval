@@ -25,7 +25,7 @@ o fluxo com os modelos reais ainda precisa ser avaliado.
 | Embeddings | Qwen `qwen/qwen3-embedding-8b` configurado pelo OpenRouter. |
 | LLM | DeepSeek `deepseek/deepseek-v4.1-flash-1017` configurado; avaliação real pendente. |
 | Encaminhamento humano | Só retorna `encaminhar_humano: true`; não notifica uma pessoa. |
-| Aplicação | Ainda falta integrar com tela, API, conversas e usuários do Django. |
+| Aplicação | Formulário do Django integrado; respostas e fontes salvas no histórico da conta ou visitante. |
 
 Ainda falta:
 
@@ -33,9 +33,9 @@ Ainda falta:
 - Avaliar os limites de entrada e saída; a saída já está limitada por `RAG_MAX_ANSWER_TOKENS`.
 - Gerar a base real e executar o fluxo inteiro com modelos reais.
 - Avaliar recuperação, interpretação, conflitos, abstenção e citações com o gabarito.
-- Integrar o resultado ao chat e ao atendimento humano.
-- Implementar registros persistentes das respostas e, para uma API pública,
-  autenticação, limites de requisição e demais controles necessários.
+- Implementar o encaminhamento efetivo para uma equipe humana; a indicação já aparece no chat.
+- Definir controle global de volume das consultas, métricas e alertas para produção.
+  Autorização de chats, CSRF e limite de tamanho continuam aplicados no Django.
 
 O código **não cria nem atualiza o manifesto de documentos novos**: ele lê o
 manifesto que acompanha a base. Um PDF não declarado fica fora da busca.
@@ -57,6 +57,8 @@ A lógica continua em um único arquivo: `ChatBot/services/rag.py`.
 - `recuperar_trechos`: seleciona a regra por cláusula e data antes da busca.
 - `dados_fonte`: monta em um só lugar os dados da fonte usados no contexto e na resposta.
 - `gerar_resposta` e `validar_resposta`: mantêm fontes e verificam as citações.
+- `responder_pergunta`: entrada compartilhada pelo chat Django e pelo terminal.
+- `carregar_modelos`: configura e reutiliza os clientes dos modelos no servidor.
 
 `ChatBot/tests.py` usa os PDFs reais e modelos simulados, sem chamadas pagas.
 
@@ -86,6 +88,7 @@ O comando de instalação inclui **Django** e todos os pacotes declarados em
 | langchain-chroma | Integração com o Chroma; instala também o chromadb |
 | langchain-openrouter | Conexão com a LLM pelo OpenRouter |
 | langchain-openai | Adaptador compatível para embeddings do Qwen via OpenRouter |
+| filelock | Evita atualizações simultâneas do mesmo índice |
 | pypdf | Leitura de PDFs com texto |
 | python-dotenv | Leitura das variáveis do arquivo .env |
 
@@ -197,7 +200,32 @@ automaticamente no recebimento da mensagem; a data do evento fica vazia.
 A coleta de datas de casos históricos durante a conversa ainda não foi integrada.
 O retorno contém status, conclusão, limite, fontes, datas e indicação de
 atendimento humano. Essa indicação não envia uma mensagem a uma pessoa.
-Ainda não há interface de chat, API pública ou registro persistente de respostas.
+O chat Django está integrado e salva as respostas com fontes. Ainda não há
+uma API REST independente nem encaminhamento automático a uma equipe.
+
+## 5. Usar pela aplicação Django
+
+Com a chave no .env e o ambiente ativado:
+
+```powershell
+python manage.py migrate
+python manage.py runserver 127.0.0.1:8000
+```
+
+Abra http://127.0.0.1:8000/ e envie uma mensagem no formulário existente.
+A tela aguarda o RAG e mostra conclusão, limite da informação, data de referência,
+fontes e indicação de revisão humana. A primeira consulta pode demorar mais para
+indexar a base. O envio é síncrono, sem streaming.
+
+As fontes ficam em uma área expansível da mensagem. A resposta e seus metadados
+são salvos em MensagemChatBot.resposta_rag e continuam disponíveis ao recarregar
+o chat. Visitantes mantêm as regras anteriores de sessão, aba e expiração.
+O histórico é exibido, mas somente a pergunta atual é enviada ao RAG; memória
+de conversa e coleta de datas em mensagens seguintes ainda não foram implementadas.
+
+A chave fica no servidor. Alterações no .env exigem reiniciar o Django para
+recriar os clientes dos modelos. Falhas do serviço exibem uma mensagem genérica
+e permitem tentar novamente sem mostrar detalhes internos ou credenciais.
 
 ## Custos e limites atuais
 
@@ -220,7 +248,7 @@ custo e não substituem essa avaliação.
 
 ```powershell
 python manage.py check
-python -m unittest ChatBot.tests -v
+python manage.py test ChatBot.tests ChatBot.test_chat_rag ChatBot.test_seguranca
 ```
 
 Os testes cobrem persistência, reindexação, remoção, vigência, citações e contrato
@@ -229,8 +257,8 @@ de resposta usando embeddings e respostas simulados, sem consumir saldo.
 Quando os documentos e os modelos forem escolhidos, falta executar uma avaliação
 real com o gabarito do time: recuperação e resposta separadas, acertos e abstenções
 com numerador e denominador, conflitos e ataques, incluindo perguntas reservadas
-para a avaliação final. Interface, segurança de API pública e alertas de incidente
-também são etapas futuras; esta implementação é a base de indexação e consulta.
+para a avaliação final. Segurança de implantação pública, controle global de
+volume e alertas de incidente também precisam de avaliação antes de produção.
 
 Referências:
 - [Notebook usado como base](https://github.com/langchain-ai/rag-from-scratch/blob/main/rag_from_scratch_1_to_4.ipynb)

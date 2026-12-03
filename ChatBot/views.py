@@ -1,3 +1,4 @@
+import logging
 from uuid import UUID, uuid4
 
 from django.contrib.auth import get_user_model, login
@@ -14,6 +15,7 @@ from django.views.decorators.http import require_POST, require_http_methods
 from .forms import EMAIL_EM_USO, LoginForm, RegistroForm
 from .models import Chat, MensagemChatBot, Usuario
 from .services.avatares import gerar_avatar
+from .services.rag import responder_pergunta
 from .services.visitantes import (
     NOME_VISITANTE,
     atualizar_presenca,
@@ -23,6 +25,8 @@ from .services.visitantes import (
     visitante_para_autenticacao,
 )
 
+
+logger = logging.getLogger(__name__)
 
 SESSAO_VISITANTE = 'chat_visitante'
 LIMITE_MENSAGEM = 8_000
@@ -134,7 +138,13 @@ def index(request, chat_id=None):
         elif len(conteudo) > LIMITE_MENSAGEM:
             erro = 'A mensagem deve ter até 8.000 caracteres.'
         else:
-            chat = _salvar_mensagens(conta, chat, conteudo)
+            # A API e consultada fora da transacao que grava as mensagens.
+            try:
+                resposta = responder_pergunta(conteudo, recebida_em=agora)
+            except Exception as falha:
+                logger.warning("Consulta RAG indisponivel (%s).", type(falha).__name__)
+                resposta = {"status": "erro", "conclusao": "Não consegui consultar os documentos agora. Tente novamente em instantes.", "limite": "Nenhuma regra foi confirmada nesta tentativa.", "citacoes": [], "encaminhar_humano": False}
+            chat = _salvar_mensagens(conta, chat, conteudo, resposta, agora)
             query = {'aba': visitante.aba} if visitante else None
             return redirect(reverse('chat', args=[chat.pk], query=query))
 
@@ -158,14 +168,14 @@ def index(request, chat_id=None):
 
 
 @transaction.atomic
-def _salvar_mensagens(conta, chat, conteudo):
+def _salvar_mensagens(conta, chat, conteudo, resposta, recebida_em):
     if chat is None:
         chat = Chat.objects.create(conta=conta)
     MensagemChatBot.objects.create(
-        chat=chat, conta=conta, conteudo=conteudo, eh_do_bot=False,
+        chat=chat, conta=conta, conteudo=conteudo, eh_do_bot=False, criada_em=recebida_em,
     )
     MensagemChatBot.objects.create(
-        chat=chat, conta=conta, conteudo='Espereeeee', eh_do_bot=True,
+        chat=chat, conta=conta, conteudo=resposta['conclusao'], eh_do_bot=True, resposta_rag=resposta,
     )
     return chat
 

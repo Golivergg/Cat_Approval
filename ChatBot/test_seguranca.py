@@ -11,6 +11,11 @@ from .views import LIMITE_MENSAGEM
 
 
 class SegurancaTest(TestCase):
+    def setUp(self):
+        simulacao = patch("ChatBot.views.responder_pergunta", return_value={"status": "abstencao", "conclusao": "Resposta de teste.", "limite": "", "citacoes": [], "encaminhar_humano": True})
+        self.rag = simulacao.start()
+        self.addCleanup(simulacao.stop)
+
     def test_cadastro_publico_cria_conta_sem_privilegios(self):
         senha = 'Cadastro-teste-51!'
         resposta = self.client.post(reverse('registro'), {

@@ -1,6 +1,6 @@
 # Contexto de desenvolvimento do Cat Approval
 
-O Cat Approval é um projeto Django com contas, chats e visitantes temporários. O chat web usa uma resposta provisória. O RAG roda à parte com documentos fictícios. Pagamentos, cupons, planos e login com Google ainda não fazem parte do fluxo web.
+O Cat Approval é um projeto Django com contas, chats e visitantes temporários. O chat web consulta o RAG no servidor e salva a resposta com suas fontes. O mesmo RAG pode ser executado no terminal com documentos fictícios. Pagamentos, cupons, planos e login com Google ainda não fazem parte do fluxo web.
 
 ## Regras para mudanças
 
@@ -25,3 +25,14 @@ Ative `DJANGO_HSTS_SUBDOMAINS=1` apenas depois de confirmar HTTPS em todos os su
 O cadastro atual usa o e-mail como identificador. Para comprovar a posse do endereço, implemente a confirmação por e-mail antes de usá-lo como prova de identidade ou para recuperação de conta. Antes de habilitar o envio, configure SMTP com STARTTLS por meio de `DJANGO_EMAIL_HOST`, `DJANGO_EMAIL_PORT`, `DJANGO_EMAIL_USER` e `DJANGO_EMAIL_PASSWORD`.
 
 Referências oficiais do [Django](https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/) e da OWASP para [autorização](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [autenticação](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) e [injeção de instruções](https://genai.owasp.org/llm2026/llm012026-prompt-injection/).
+
+## Integração do RAG com o chat
+
+- O POST do chat valida a mensagem e a propriedade do chat antes de consultar o RAG.
+- A consulta usa apenas a pergunta atual e a base fictícia autorizada; o histórico não é enviado ao modelo.
+- A API é consultada fora da transação de gravação. Pergunta, resposta e metadados são salvos juntos depois.
+- Os metadados ficam em MensagemChatBot.resposta_rag. A tela preserva o escape de texto e citações e não publica os PDFs.
+- Clientes dos modelos ficam em memória no servidor. Reinicie o processo após alterar chave ou modelo no .env.
+- Um bloqueio de arquivo serializa atualização e leitura do índice entre requisições. O botão evita reenvios acidentais na tela; controle de volume global de consultas ainda precisa ser definido para produção.
+- Falhas de API geram aviso genérico no chat e registro apenas da classe do erro, sem chave, corpo da requisição ou texto privado.
+- A indicação de revisão humana é exibida; ainda não existe envio automático a uma equipe.

@@ -409,7 +409,7 @@ class ConexaoOpenRouterTests(TestCase):
     def configuracao(self, nome):
         import ast
         arvore = ast.parse(Path(rag.__file__).read_text(encoding="utf-8"))
-        principal = next(node for node in arvore.body if isinstance(node, ast.If))
+        principal = next(node for node in arvore.body if isinstance(node, ast.FunctionDef) and node.name == "carregar_modelos")
         comando = next(node for node in principal.body if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == nome for target in node.targets))
         return compile(ast.Module(body=[comando], type_ignores=[]), rag.__file__, "exec")
 
@@ -451,27 +451,18 @@ class ConexaoOpenRouterTests(TestCase):
         self.assertEqual(llm.max_tokens, 700)
 
     def test_chave_ausente_interrompe_antes_da_indexacao(self):
-        import ast
         import os
-        arvore = ast.parse(Path(rag.__file__).read_text(encoding="utf-8"))
-        principal = next(node for node in arvore.body if isinstance(node, ast.If))
-        comandos = []
-        for node in principal.body:
-            if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "data_referencia" for target in node.targets):
-                break
-            comandos.append(node)
-        criar_embeddings = Mock()
-        escopo = {"os": os, "BASE_DIR": rag.BASE_DIR, "load_dotenv": lambda _: None, "OpenAIEmbeddings": criar_embeddings}
-        with patch.dict(os.environ, {}, clear=True), self.assertRaises(SystemExit):
-            exec(compile(ast.Module(body=comandos, type_ignores=[]), rag.__file__, "exec"), escopo)
-        criar_embeddings.assert_not_called()
+        rag.carregar_modelos.cache_clear()
+        with patch.dict(os.environ, {}, clear=True), patch.object(rag, "load_dotenv"), patch.object(rag, "OpenAIEmbeddings") as criar:
+            with self.assertRaises(ValueError):
+                rag.carregar_modelos()
+        criar.assert_not_called()
+        rag.carregar_modelos.cache_clear()
 
 
 class DataDaMensagemTests(TestCase):
     def executar(self, instante_utc):
         import ast
-        import os
-
         arvore = ast.parse(Path(rag.__file__).read_text(encoding="utf-8"))
         principal = next(node for node in arvore.body if isinstance(node, ast.If))
         entradas = Mock(side_effect=["Qual e a regra?"])
@@ -484,15 +475,10 @@ class DataDaMensagemTests(TestCase):
 
         relogio.now.side_effect = agora
         self.busca = Mock(return_value=[])
-        escopo = dict(vars(rag))
-        escopo.update({
-            "__name__": "__main__", "input": entradas, "datetime": relogio,
-            "load_dotenv": lambda _: None, "OpenAIEmbeddings": Mock(),
-            "ChatOpenRouter": Mock(), "recuperar_trechos": self.busca,
-            "gerar_resposta": lambda entrada, llm, referencia, evento: {"data_referencia": referencia, "data_evento": evento},
-        })
         saida = io.StringIO()
-        with patch.dict(os.environ, {"OPENROUTER_API_KEY": "chave-teste"}, clear=True), contextlib.redirect_stdout(saida):
+        with tempfile.TemporaryDirectory() as directory, patch.object(rag, "PASTA_CHROMA", Path(directory) / "chroma"), patch.object(rag, "datetime", relogio), patch.object(rag, "carregar_modelos", return_value=(object(), object())), patch.object(rag, "recuperar_trechos", self.busca), patch.object(rag, "gerar_resposta", side_effect=lambda entrada, llm, referencia, evento: {"data_referencia": referencia, "data_evento": evento}), contextlib.redirect_stdout(saida):
+            escopo = dict(vars(rag))
+            escopo.update({"__name__": "__main__", "input": entradas})
             exec(compile(ast.Module(body=[principal], type_ignores=[]), rag.__file__, "exec"), escopo)
         self.assertEqual(entradas.call_count, 1)
         return json.loads(saida.getvalue())
@@ -512,3 +498,19 @@ class DataDaMensagemTests(TestCase):
         resultado = self.executar(datetime(2026, 12, 3, 15, tzinfo=timezone.utc))
         self.assertIsNone(resultado["data_evento"])
         self.assertIsNone(self.busca.call_args.args[3])
+
+
+class EntradaRagTests(TestCase):
+    def test_entrada_invalida_nao_carrega_modelos(self):
+        with patch.object(rag, "carregar_modelos") as carregar:
+            for pergunta in (None, "", "  ", "a" * 8001):
+                with self.assertRaises(ValueError):
+                    rag.responder_pergunta(pergunta)
+        carregar.assert_not_called()
+
+    def test_data_recebida_do_django_e_convertida_para_sao_paulo(self):
+        from datetime import datetime, timezone
+        recebida = datetime(2026, 12, 4, 2, 30, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as directory, patch.object(rag, "PASTA_CHROMA", Path(directory) / "chroma"), patch.object(rag, "carregar_modelos", return_value=(object(), object())), patch.object(rag, "recuperar_trechos", return_value=[]) as buscar, patch.object(rag, "gerar_resposta", return_value={"status": "abstencao"}):
+            rag.responder_pergunta("Pergunta", recebida_em=recebida)
+        self.assertEqual(buscar.call_args.args[2], "2026-12-03")
