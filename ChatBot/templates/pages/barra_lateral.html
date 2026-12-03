@@ -19,7 +19,7 @@
 
   <div class="conteudo-barra" id="conteudo-barra">
     <nav class="navegacao-chats" aria-labelledby="titulo-chats">
-      <a class="botao botao-contorno novo-chat" href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" rel="noopener">
+      <a class="botao botao-primario novo-chat" href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" rel="noopener">
         {% include "pages/icone.html" with icone="adicionar" only %} Novo chat
       </a>
       <div id="busca-chats" hidden>

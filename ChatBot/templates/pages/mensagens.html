@@ -2,11 +2,9 @@
 <section class="mensagens" id="mensagens" aria-label="Mensagens" tabindex="0">
   {% for mensagem in mensagens %}
     <article class="mensagem {% if mensagem.eh_do_bot %}mensagem-bot{% else %}mensagem-usuario{% endif %}">
-      {% if mensagem.eh_do_bot %}
-        <span class="icone-bot">{% include "pages/icone.html" with icone="gato" only %}</span>
-      {% endif %}
       <div class="corpo-mensagem">
         <div class="balao-mensagem">
+          <span class="orelhas-balao" aria-hidden="true"></span>
           <strong class="somente-leitor">{% if mensagem.eh_do_bot %}Bot{% else %}{{ conta.nome }}{% endif %}</strong>
           {{ mensagem.conteudo|linebreaks }}
           {% if mensagem.eh_do_bot and mensagem.resposta_rag %}
@@ -14,26 +12,26 @@
             {% if mensagem.resposta_rag.limite %}<p>{{ mensagem.resposta_rag.limite }}</p>{% endif %}
             {% if mensagem.resposta_rag.encaminhar_humano %}<p><strong>Esta dúvida precisa de revisão de um responsável.</strong></p>{% endif %}
             {% if mensagem.resposta_rag.data_referencia %}<p><small>Data de referência: {{ mensagem.resposta_rag.data_referencia }}</small></p>{% endif %}
-            {% if mensagem.resposta_rag.citacoes %}
-              <details class="fontes-mensagem">
-                <summary>Fontes da resposta</summary>
-                <ol>
-                  {% for fonte in mensagem.resposta_rag.citacoes %}
-                    <li>
-                      <p><strong>{{ fonte.documento }}</strong> · versão {{ fonte.versao }} · cláusula {{ fonte.clausula }} · página {{ fonte.pagina }}</p>
-                      <p><small>{{ fonte.arquivo }} · Vigência: {{ fonte.vigente_desde }}{% if fonte.vigente_ate %} a {{ fonte.vigente_ate }}{% else %} em diante{% endif %}</small></p>
-                      {% if fonte.errata_origem %}<p><small>Errata de referência: {{ fonte.errata_origem }}</small></p>{% endif %}
-                      <blockquote>{{ fonte.trecho|linebreaksbr }}</blockquote>
-                    </li>
-                  {% endfor %}
-                </ol>
-              </details>
-            {% endif %}
           {% endif %}
         </div>
         {% timezone "America/Sao_Paulo" %}
           <time class="horario" datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'d/m/Y H:i' }}</time>
         {% endtimezone %}
+        {% if mensagem.eh_do_bot and mensagem.resposta_rag.citacoes %}
+          <details class="fontes-mensagem">
+            <summary>Fontes da resposta</summary>
+            <ol>
+              {% for fonte in mensagem.resposta_rag.citacoes %}
+                <li>
+                  <p><strong>{{ fonte.documento }}</strong> · versão {{ fonte.versao }} · cláusula {{ fonte.clausula }} · página {{ fonte.pagina }}</p>
+                  <p><small>{{ fonte.arquivo }} · Vigência: {{ fonte.vigente_desde }}{% if fonte.vigente_ate %} a {{ fonte.vigente_ate }}{% else %} em diante{% endif %}</small></p>
+                  {% if fonte.errata_origem %}<p><small>Errata de referência: {{ fonte.errata_origem }}</small></p>{% endif %}
+                  <blockquote>{{ fonte.trecho|linebreaksbr }}</blockquote>
+                </li>
+              {% endfor %}
+            </ol>
+          </details>
+        {% endif %}
       </div>
     </article>
   {% endfor %}
