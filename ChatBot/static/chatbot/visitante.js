@@ -48,6 +48,9 @@ if (scriptVisitante.dataset.aba !== aba) {
       navegandoNoChat = true;
     }
   });
+  document.addEventListener("navegacao-chat", () => {
+    navegandoNoChat = true;
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
       renovarAba();

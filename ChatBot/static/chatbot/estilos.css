@@ -281,14 +281,20 @@ button:disabled { cursor: not-allowed; }
   border-radius: .5rem;
   flex: none;
 }
-.foto-gato {
+.mascote-chat {
+  display: grid;
+  flex: none;
   align-self: center;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: min(40dvh, 26rem);
-  object-fit: contain;
+  width: min(100%, 40dvh, 26rem);
 }
+.mascote-chat > * {
+  display: block;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+}
+.mascote-chat canvas, .mascote-chat[data-animacao] img { visibility: hidden; }
+.mascote-chat[data-animacao] canvas { visibility: visible; }
 .foto-suporte {
   width: 100%;
   height: clamp(8rem, 36dvh, 24rem);
@@ -593,6 +599,7 @@ button:disabled { cursor: not-allowed; }
 }
 @media (max-height: 540px) {
   .foto-chat { max-height: 32dvh; }
+  .mascote-chat { width: min(100%, 32dvh); }
 }
 
 .mensagens[hidden] { display: none; }

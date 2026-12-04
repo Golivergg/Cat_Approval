@@ -137,6 +137,7 @@ formularioChat.addEventListener("submit", async (evento) => {
   campoMensagem.readOnly = true;
   formularioChat.setAttribute("aria-busy", "true");
   estadoChat.textContent = formularioChat.dataset.estadoEnvio;
+  if (!atendimento) window.mascoteChat?.pensar();
   try {
     const resposta = await fetch(formularioChat.action || location.href, {method: "POST", body: dados, headers: {Accept: "application/json"}, credentials: "same-origin"});
     if (!resposta.headers.get("content-type")?.includes("application/json")) throw new Error();
@@ -173,6 +174,7 @@ formularioChat.addEventListener("submit", async (evento) => {
       ajustarAlturaMensagem();
     } else {
       atualizarConversa(retorno);
+      window.mascoteChat?.responder();
     }
     estadoChat.textContent = "";
   } catch {
@@ -180,6 +182,7 @@ formularioChat.addEventListener("submit", async (evento) => {
     mensagem?.setAttribute("aria-label", formularioChat.dataset.envioIncerto);
     estadoChat.textContent = formularioChat.dataset.erroEnvio;
   } finally {
+    if (!atendimento) window.mascoteChat?.pararDePensar();
     campoMensagem.readOnly = false;
     botaoChat.disabled = campoMensagem.disabled || Date.now() < bloqueioChatAte;
     formularioChat.removeAttribute("aria-busy");

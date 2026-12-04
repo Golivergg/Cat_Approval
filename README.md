@@ -32,7 +32,7 @@ O agente pode realizar uma segunda busca dirigida. O servidor limita fontes, dat
 
 São **20 PDFs oficiais, 228 páginas**, com manuais, erratas e complementos. O índice persistente reaproveita embeddings de documentos inalterados e sincroniza novas fontes, alterações e retiradas. Gabaritos e relatórios ficam fora da base consultada.
 
-A interface oferece memória por chat, título automático, mensagens exibidas no envio, fontes recolhíveis, suporte humano, idiomas e temas. Microanimações de interface estão implementadas; a integração das animações do mascote ainda é melhoria pendente.
+A interface oferece memória por chat, título automático, mensagens exibidas no envio, fontes recolhíveis, suporte humano, idiomas e temas. O mascote lê enquanto o bot prepara a resposta, carimba e passa o papel ao responder e sai de cena ao abrir o suporte pelo chat. Os quadros originais e o [site de demonstração](animacoes-miau/site/index.html) ficam na pasta `animacoes-miau`.
 
 ## Executar localmente
 

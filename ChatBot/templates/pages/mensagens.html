@@ -17,7 +17,7 @@
             {% if mensagem.resposta_rag.encaminhar_humano %}<p><strong>{% translate "Esta dúvida precisa de revisão de um responsável." %}</strong></p>{% endif %}
             {% if mensagem.resposta_rag.status == "abstencao" %}
               <p>{% translate "Sinto muito por não conseguir responder." %}
-                <a href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>{% translate "Entre em contato com o nosso suporte" %}</a>
+                <a data-transferencia-suporte href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>{% translate "Entre em contato com o nosso suporte" %}</a>
                 {% translate "para tentar sanar suas dúvidas." %}</p>
             {% endif %}
           {% endif %}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3eb">
+  <title>Miau &amp; Papel</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="wordmark">
+        <span class="avatar brand-avatar" aria-hidden="true"></span>
+        <span>Miau <em>&amp;</em> Papel</span>
+      </div>
+      <span class="mode-label"><span class="dot" aria-hidden="true"></span> Laboratório de animações</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>O balcão do Miau<span>.</span></h1>
+      <p>Mova o mouse e veja quem está à mesa acompanhar o cursor.</p>
+    </div>
+
+    <section class="workbench" aria-label="Palco de animações">
+      <div class="stage">
+        <div class="backdrop" aria-hidden="true"><span></span></div>
+        <div class="character">
+          <canvas id="scene" width="512" height="512" role="img" aria-label="Gato laranja de terno atrás de uma mesa de madeira">
+            Gato laranja de terno atrás de uma mesa de madeira.
+          </canvas>
+          <div class="chat-bubble" id="chat-bubble" hidden aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="scene-state" role="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="scene-state">Carregando…</span>
+        </div>
+        <div class="paper-count" role="status">
+          <span class="paper-icon" aria-hidden="true"></span>
+          <span id="paper-count">0 folhas na pilha</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <h2>Animações</h2>
+        <p class="controls-caption">Clique ou use os atalhos.</p>
+        <div class="actions">
+          <button type="button" class="action" data-action="stamp" aria-keyshortcuts="C"><kbd>C</kbd><span>Carimbar</span><i aria-hidden="true"></i></button>
+          <button type="button" class="action" data-action="pass" aria-keyshortcuts="P"><kbd>P</kbd><span>Passar papel</span><i aria-hidden="true"></i></button>
+          <button type="button" class="action" data-action="read" aria-keyshortcuts="L"><kbd>L</kbd><span>Ler em loop</span><i aria-hidden="true"></i></button>
+          <button type="button" class="action" data-action="leave" aria-keyshortcuts="S"><kbd>S</kbd><span id="leave-label">Sair da mesa</span><i aria-hidden="true"></i></button>
+          <button type="button" class="action mood-action" data-action="mood" aria-keyshortcuts="R" aria-pressed="false"><kbd>R</kbd><span>Olhar bravo</span><i aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat" aria-labelledby="chat-title">
+      <header class="chat-header">
+        <span class="avatar" aria-hidden="true"></span>
+        <h2 id="chat-title">Conversa com o Miau</h2>
+        <span class="chat-mode" id="chat-mode" role="status">Respostas simuladas</span>
+      </header>
+      <div class="messages" id="messages" role="log" aria-label="Mensagens" tabindex="0">
+        <div class="message">
+          <span class="sender">Miau</span>
+          <p>Olá! Quer conversar ou me ver em ação?</p>
+        </div>
+      </div>
+      <form class="composer" id="composer">
+        <label class="visually-hidden" for="chat-input">Mensagem</label>
+        <input id="chat-input" name="message" type="text" autocomplete="off" maxlength="1000" placeholder="Escreva uma mensagem…">
+        <button type="submit">Enviar <span aria-hidden="true">↑</span></button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

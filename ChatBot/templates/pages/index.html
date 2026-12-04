@@ -28,7 +28,10 @@
       {% include "pages/configuracoes.html" %}
     {% else %}
       <div class="chat{% if numero_chat_atual %} chat-ativo{% endif %}">
-        <img class="foto-chat foto-gato" src="{% static 'chatbot/gato.png' %}" alt="{% translate 'Gato laranja deitado no sofá' %}" width="768" height="512" />
+        <div class="mascote-chat" id="mascote-chat" data-sprites="{% static 'chatbot/mascote/animacoes.webp' %}" aria-hidden="true">
+          <img src="{% static 'chatbot/mascote/repouso.webp' %}" alt="" width="512" height="512" />
+          <canvas width="512" height="512"></canvas>
+        </div>
 
         {% if numero_chat_atual %}
           <h1 class="somente-leitor">{{ titulo_chat_atual }}</h1>
@@ -46,11 +49,12 @@
 <dialog class="painel-ajuda" id="painel-ajuda" aria-labelledby="titulo-ajuda">
   <h2 id="titulo-ajuda">{% translate "Ajuda" %}</h2>
   <p>{% translate "Abra um novo chat para enviar uma pergunta ou use a busca da barra lateral para encontrar uma conversa." %}</p>
-  <p><a href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>{% translate "Falar com o suporte" %}</a></p>
+  <p><a data-transferencia-suporte href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>{% translate "Falar com o suporte" %}</a></p>
   <form method="dialog"><button class="botao botao-primario" type="submit">{% translate "Fechar" %}</button></form>
 </dialog>
 <script src="{% static 'chatbot/interface.js' %}" defer></script>
 {% if not configuracoes_abertas %}
+  <script src="{% static 'chatbot/mascote.js' %}" defer></script>
   <script src="{% static 'chatbot/chat.js' %}" defer></script>
 {% endif %}
 
