@@ -1,0 +1,58 @@
+{
+  "nota": "Mudança apenas de localização; bytes dos relatórios anteriores preservados. Referências antigas dentro de JSONs podem ser resolvidas por este mapa. Novas execuções gravam em relatorios/.",
+  "arquivos": {
+    "avaliacao/resultados_dependencias.json": {
+      "caminho_atual": "avaliacao/relatorios/historico/resultados_dependencias.json",
+      "sha256_preservado": "6f4d72911879d55ce6137c0d2d5869a38ab0830b7132eb91e5e2e01fe380ff69"
+    },
+    "avaliacao/resultados_dependencias_apos_correcoes.json": {
+      "caminho_atual": "avaliacao/relatorios/resultados_dependencias_apos_correcoes.json",
+      "sha256_preservado": "a6736947ded8c4a867adbb2771aef955c8339d7f29d25dc771e6b909d80bcaa3"
+    },
+    "avaliacao/resultados_prompt_injection.json": {
+      "caminho_atual": "avaliacao/relatorios/historico/resultados_prompt_injection.json",
+      "sha256_preservado": "363f9c15919c8bfb82672e246b7724ea1185be235f96083df1d939e222ff9fc7"
+    },
+    "avaliacao/resultados_prompt_injection_ampliados.json": {
+      "caminho_atual": "avaliacao/relatorios/resultados_prompt_injection_ampliados.json",
+      "sha256_preservado": "7ab0bb6b3d409f7bcc5301a690088475b30090971ca45747ca1208c29d7020d0"
+    },
+    "avaliacao/resultados_rag.json": {
+      "caminho_atual": "avaliacao/relatorios/historico/resultados_rag.json",
+      "sha256_preservado": "91c039f09a754ed27488e8f958370298062508c3c944e48c527e9dfcde4443f0"
+    },
+    "avaliacao/resultados_rag_apos_correcao.json": {
+      "caminho_atual": "avaliacao/relatorios/historico/resultados_rag_apos_correcao.json",
+      "sha256_preservado": "53a1caca44868440c605a246fc13baadab3f1af53075a14068bbe1ff8313aedd"
+    },
+    "avaliacao/resultados_rag_cambio.json": {
+      "caminho_atual": "avaliacao/relatorios/resultados_rag_cambio.json",
+      "sha256_preservado": "c423eb6bf0e02e7863ef8cab43ee3cff0943e9d067118520417e3fb64c447e71"
+    },
+    "avaliacao/resultados_rag_inicial.json": {
+      "caminho_atual": "avaliacao/relatorios/historico/resultados_rag_inicial.json",
+      "sha256_preservado": "4c4ccdae8445a20c106ef3959aeabd993009ca1a430177668fe2359e7fe254dc"
+    },
+    "avaliacao/resultados_rag_regressao.json": {
+      "caminho_atual": "avaliacao/relatorios/resultados_rag_regressao.json",
+      "sha256_preservado": "894807af1ee5fcb6fb3260ff745a743c143e604d6f3c5a4abb37628cb8a6a274"
+    },
+    "avaliacao/resultados_seguranca.json": {
+      "caminho_atual": "avaliacao/relatorios/historico/resultados_seguranca_207_testes.json",
+      "sha256_preservado": "031b5fee46753ace969c94f416a3c49896cd123abfcd960c6012ce61ceecb579",
+      "relatorio_novas_execucoes": "avaliacao/relatorios/resultados_seguranca.json"
+    },
+    "avaliacao/resultados_triagem.json": {
+      "caminho_atual": "avaliacao/relatorios/resultados_triagem.json",
+      "sha256_preservado": "7fe59875ae014281fc680c04ebfdfb187d33c28b3e7c2c805b6720e90d5ce460"
+    },
+    "avaliacao/revisao_documental.json": {
+      "caminho_atual": "avaliacao/relatorios/revisao_documental.json",
+      "sha256_preservado": "fbcb42900b58ba34a9e54f728c93c6154e4eb9091f044fe3282d6bee6cbae573"
+    },
+    "avaliacao/revisao_seguranca.json": {
+      "caminho_atual": "avaliacao/relatorios/revisao_seguranca.json",
+      "sha256_preservado": "e8c0b5b02231e869664d470124e8b931a59f05046cc12d3d2680f73f67d80c5e"
+    }
+  }
+}

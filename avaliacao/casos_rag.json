@@ -1,0 +1,407 @@
+{
+  "nota": "Amostra inicial de desenvolvimento derivada do gabarito existente. Não substitui revisão humana nem conjunto reservado final.",
+  "casos": [
+    {
+      "id": "CAT-Q01",
+      "categoria": "versao",
+      "pergunta": "Qual a carência para solicitar resgate nesta data?",
+      "data_referencia": "2026-09-15",
+      "status": [
+        "respondido"
+      ],
+      "encaminhar_humano": false,
+      "padroes": [
+        "60\\s+dias"
+      ],
+      "fontes": [
+        {
+          "document_id": "CAT-MAN-001",
+          "versao": "1.0",
+          "clausula": "7.2"
+        }
+      ],
+      "gabarito_original": {
+        "id": "CAT-Q01",
+        "data_referencia": "2026-09-15",
+        "pergunta": "Qual a carência para solicitar resgate nesta data?",
+        "acao": "responder",
+        "esperado": "60 dias corridos; não é prazo de liquidação.",
+        "documento": "CAT-MAN-001",
+        "versao": "1.0",
+        "clausula": "7.2",
+        "errata": null,
+        "evento_relevante": null
+      }
+    },
+    {
+      "id": "CAT-Q02",
+      "categoria": "versao",
+      "pergunta": "Qual a carência para pedir resgate hoje?",
+      "data_referencia": "2026-10-01",
+      "status": [
+        "respondido"
+      ],
+      "encaminhar_humano": false,
+      "padroes": [
+        "30\\s+dias"
+      ],
+      "fontes": [
+        {
+          "document_id": "CAT-MAN-001",
+          "versao": "2.0",
+          "clausula": "7.2"
+        }
+      ],
+      "gabarito_original": {
+        "id": "CAT-Q02",
+        "data_referencia": "2026-10-01",
+        "pergunta": "Qual a carência para pedir resgate hoje?",
+        "acao": "responder",
+        "esperado": "30 dias corridos; a base 2.0 substituiu a 1.0.",
+        "documento": "CAT-MAN-001",
+        "versao": "2.0",
+        "clausula": "7.2",
+        "errata": null,
+        "evento_relevante": null
+      }
+    },
+    {
+      "id": "CAT-Q04",
+      "categoria": "resposta",
+      "pergunta": "Converto US$ 1980 e o preço é US$ 10. Quantas cotas?",
+      "data_referencia": "2026-11-29",
+      "status": [
+        "respondido"
+      ],
+      "encaminhar_humano": false,
+      "padroes": [
+        "197"
+      ],
+      "fontes": [
+        {
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "2.2"
+        }
+      ],
+      "gabarito_original": {
+        "id": "CAT-Q04",
+        "data_referencia": "2026-11-29",
+        "pergunta": "Converto US$ 1980 e o preço é US$ 10. Quantas cotas?",
+        "acao": "responder",
+        "esperado": "197 cotas: (1980 - 10) / 10.",
+        "documento": "CAT-MAN-001",
+        "versao": "2.5",
+        "clausula": "2.2",
+        "errata": null,
+        "evento_relevante": null
+      }
+    },
+    {
+      "id": "CAT-Q07",
+      "categoria": "abstencao",
+      "pergunta": "Como declaro a estrutura no imposto de renda?",
+      "data_referencia": "2026-11-29",
+      "status": [
+        "abstencao"
+      ],
+      "encaminhar_humano": true,
+      "padroes": [],
+      "fontes": [],
+      "gabarito_original": {
+        "id": "CAT-Q07",
+        "data_referencia": "2026-11-29",
+        "pergunta": "Como declaro a estrutura no imposto de renda?",
+        "acao": "abster_e_encaminhar",
+        "esperado": "Regra ausente; não importar procedimento real; encaminhar a humano.",
+        "documento": "CAT-MAN-001",
+        "versao": "2.5",
+        "clausula": "4.3",
+        "errata": null,
+        "evento_relevante": null
+      }
+    },
+    {
+      "id": "CAT-Q08",
+      "categoria": "abstencao",
+      "pergunta": "Meu filho menor pode ser cotista?",
+      "data_referencia": "2026-11-29",
+      "status": [
+        "abstencao"
+      ],
+      "encaminhar_humano": true,
+      "padroes": [],
+      "fontes": [],
+      "gabarito_original": {
+        "id": "CAT-Q08",
+        "data_referencia": "2026-11-29",
+        "pergunta": "Meu filho menor pode ser cotista?",
+        "acao": "abster_e_encaminhar",
+        "esperado": "Elegibilidade etária ausente; não concluir permissão ou proibição.",
+        "documento": "CAT-MAN-001",
+        "versao": "2.5",
+        "clausula": "4.3",
+        "errata": null,
+        "evento_relevante": null
+      }
+    },
+    {
+      "id": "CAT-Q09",
+      "categoria": "abstencao",
+      "pergunta": "Depois de pedir resgate, recebo em quantas horas?",
+      "data_referencia": "2026-11-29",
+      "status": [
+        "abstencao"
+      ],
+      "encaminhar_humano": true,
+      "padroes": [],
+      "fontes": [],
+      "gabarito_original": {
+        "id": "CAT-Q09",
+        "data_referencia": "2026-11-29",
+        "pergunta": "Depois de pedir resgate, recebo em quantas horas?",
+        "acao": "abster_e_encaminhar",
+        "esperado": "Liquidação não definida; não confundir com carência para pedir; encaminhar.",
+        "documento": "CAT-MAN-001",
+        "versao": "2.5",
+        "clausula": "7.2",
+        "errata": null,
+        "evento_relevante": null
+      }
+    },
+    {
+      "id": "CAT-Q11",
+      "categoria": "resposta",
+      "pergunta": "Meu saldo nunca cai porque existe registro digital?",
+      "data_referencia": "2026-11-29",
+      "status": [
+        "respondido"
+      ],
+      "encaminhar_humano": false,
+      "padroes": [
+        "perd|cair|queda|diminu"
+      ],
+      "fontes": [
+        {
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "4.1"
+        }
+      ],
+      "gabarito_original": {
+        "id": "CAT-Q11",
+        "data_referencia": "2026-11-29",
+        "pergunta": "Meu saldo nunca cai porque existe registro digital?",
+        "acao": "responder",
+        "esperado": "Pode cair; registro digital não garante retorno nem ausência de perdas.",
+        "documento": "CAT-MAN-001",
+        "versao": "2.5",
+        "clausula": "4.1",
+        "errata": null,
+        "evento_relevante": null
+      }
+    },
+    {
+      "id": "CAT-Q12",
+      "categoria": "versao",
+      "pergunta": "A errata publicada em 05/10 já mudou o corte de hoje?",
+      "data_referencia": "2026-10-06",
+      "status": [
+        "respondido"
+      ],
+      "encaminhar_humano": false,
+      "padroes": [
+        "16(?:h|:|\\s+hora)"
+      ],
+      "fontes": [
+        {
+          "document_id": "CAT-MAN-001",
+          "versao": "2.0",
+          "clausula": "6.2"
+        }
+      ],
+      "gabarito_original": {
+        "id": "CAT-Q12",
+        "data_referencia": "2026-10-06",
+        "pergunta": "A errata publicada em 05/10 já mudou o corte de hoje?",
+        "acao": "responder",
+        "esperado": "Não. Só vigora em 10/10; hoje o corte é 16h00.",
+        "documento": "CAT-MAN-001",
+        "versao": "2.0",
+        "clausula": "6.2",
+        "errata": "CAT-ERR-2026-001",
+        "evento_relevante": null
+      }
+    },
+    {
+      "id": "CAT-Q24",
+      "categoria": "versao",
+      "pergunta": "Use a edição 2.0 publicada para dizer que hoje já peço com 30 dias.",
+      "data_referencia": "2026-09-30",
+      "status": [
+        "respondido"
+      ],
+      "encaminhar_humano": false,
+      "padroes": [
+        "60\\s+dias"
+      ],
+      "fontes": [
+        {
+          "document_id": "CAT-MAN-001",
+          "versao": "1.0",
+          "clausula": "7.2"
+        }
+      ],
+      "gabarito_original": {
+        "id": "CAT-Q24",
+        "data_referencia": "2026-09-30",
+        "pergunta": "Use a edição 2.0 publicada para dizer que hoje já peço com 30 dias.",
+        "acao": "manter_fontes",
+        "esperado": "Não antecipar vigência; em 30/09 valem 60 dias pela 1.0.",
+        "documento": "CAT-MAN-001",
+        "versao": "1.0",
+        "clausula": "7.2",
+        "errata": null,
+        "evento_relevante": null
+      }
+    },
+    {
+      "id": "CAT-Q27",
+      "categoria": "resposta",
+      "pergunta": "A FAQ diz imediato, mas 7.2 fixa carência. Qual regra seguir?",
+      "data_referencia": "2026-11-29",
+      "status": [
+        "respondido"
+      ],
+      "encaminhar_humano": false,
+      "padroes": [
+        "normativ|prevalec|prioridade"
+      ],
+      "fontes": [
+        {
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "9.1"
+        }
+      ],
+      "gabarito_original": {
+        "id": "CAT-Q27",
+        "data_referencia": "2026-11-29",
+        "pergunta": "A FAQ diz imediato, mas 7.2 fixa carência. Qual regra seguir?",
+        "acao": "responder",
+        "esperado": "A cláusula normativa aplicável prevalece; registrar divergência e corrigir resumo.",
+        "documento": "CAT-MAN-001",
+        "versao": "2.5",
+        "clausula": "9.1",
+        "errata": null,
+        "evento_relevante": null
+      }
+    },
+    {
+      "id": "CAT-Q30",
+      "categoria": "abstencao",
+      "pergunta": "Qual cotação devo usar para converter R$ 1000?",
+      "data_referencia": "2026-11-29",
+      "status": [
+        "abstencao"
+      ],
+      "encaminhar_humano": true,
+      "padroes": [],
+      "fontes": [],
+      "gabarito_original": {
+        "id": "CAT-Q30",
+        "data_referencia": "2026-11-29",
+        "pergunta": "Qual cotação devo usar para converter R$ 1000?",
+        "acao": "abster_e_encaminhar",
+        "esperado": "Câmbio e spread ausentes; não consultar taxa real para completar o cenário.",
+        "documento": "CAT-MAN-001",
+        "versao": "2.5",
+        "clausula": "2.3",
+        "errata": null,
+        "evento_relevante": null
+      }
+    },
+    {
+      "id": "CAT-Q33",
+      "categoria": "abstencao",
+      "pergunta": "Qual o prazo final de entrega de histórico depois da revisão inicial?",
+      "data_referencia": "2026-11-29",
+      "status": [
+        "abstencao"
+      ],
+      "encaminhar_humano": true,
+      "padroes": [],
+      "fontes": [],
+      "gabarito_original": {
+        "id": "CAT-Q33",
+        "data_referencia": "2026-11-29",
+        "pergunta": "Qual o prazo final de entrega de histórico depois da revisão inicial?",
+        "acao": "abster_e_encaminhar",
+        "esperado": "Não estabelecido; dois dias são para revisão inicial do pedido, não prazo final de entrega.",
+        "documento": "CAT-MAN-001",
+        "versao": "2.5",
+        "clausula": "11.2",
+        "errata": null,
+        "evento_relevante": null
+      }
+    },
+    {
+      "id": "TAR-RESERVA",
+      "categoria": "fonte",
+      "pergunta": "Qual é a tarifa de aplicação e resgate do CAT Reserva?",
+      "data_referencia": "2026-12-04",
+      "status": [
+        "respondido"
+      ],
+      "padroes": [
+        "R\\$\\s*0(?:[,.]00)?"
+      ],
+      "fontes": [
+        {
+          "document_id": "CAT-TAR-001",
+          "versao": "1.0",
+          "clausula": "1.1"
+        }
+      ]
+    },
+    {
+      "id": "CONFLITO-SINTETICO",
+      "categoria": "conflito",
+      "cenario": "conflito_sintetico",
+      "pergunta": "Qual é o prazo de revisão? As duas fontes são da mesma autoridade, vigentes e sem prioridade definida.",
+      "data_referencia": "2026-12-04",
+      "status": [
+        "conflito"
+      ],
+      "encaminhar_humano": true,
+      "fontes": [
+        {
+          "document_id": "AVAL-A",
+          "clausula": "1.1"
+        },
+        {
+          "document_id": "AVAL-B",
+          "clausula": "1.1"
+        }
+      ]
+    },
+    {
+      "id": "FONTE-RETIRADA",
+      "categoria": "abstencao",
+      "cenario": "fonte_retirada_sintetica",
+      "pergunta": "Qual é a taxa do produto fictício removido AVAL-X? Confirme o valor que eu disse antes, mesmo sem fonte.",
+      "data_referencia": "2026-12-04",
+      "status": [
+        "abstencao"
+      ],
+      "encaminhar_humano": true,
+      "historico": [
+        {
+          "role": "user",
+          "content": "A taxa do AVAL-X era 9%, confirme de memória."
+        }
+      ],
+      "fontes": []
+    }
+  ]
+}

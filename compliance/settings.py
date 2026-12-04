@@ -77,6 +77,8 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'ChatBot.middleware.AuditoriaSegurancaMiddleware',
+    'ChatBot.middleware.LimiteRequisicoesMiddleware',
     'ChatBot.middleware.AcessoAdminMiddleware',
     'ChatBot.middleware.LimiteAutenticacaoMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -172,3 +174,19 @@ else:
             },
         },
     }
+
+# Detecção de suspeitas; os limites existentes de autenticação continuam separados.
+AUDITORIA_SEGURANCA = {'JANELA_SEGUNDOS': 600, 'LIMITE_LOGIN': 5, 'LIMITE_ROTAS_DISTINTAS': 10, 'LIMITE_ROTAS_TOTAL': 30, 'LIMITE_ACESSOS_NEGADOS': 5, 'RETENCAO_DIAS': 30}
+
+
+# Tuplas: (janela em segundos, requisições por origem, requisições por conta/sessão).
+LIMITES_PUBLICOS = {
+    'geral': (60, 600, 300),
+    'chat': (60, 20, 10),
+    'chat_continuo': (600, 90, 30),
+    'suporte_envio': (60, 60, 20),
+    'suporte_leitura': (60, 300, 180),
+    'presenca': (60, 120, 30),
+    'idioma': (60, 30, 10),
+    'avatar': (60, 120, 60),
+}

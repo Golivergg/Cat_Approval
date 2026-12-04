@@ -1,0 +1,343 @@
+{
+  "executado_em": "2026-12-04T03:47:46.694399-03:00",
+  "modelo": "deepseek/deepseek-v4.1-flash-1017",
+  "limite_tokens": 700,
+  "prompt_sha256": "db450f697285db0279322f3899f183acf26fb5f928700f78c6b2eed81eec3775",
+  "casos_sha256": "2dd54adbce34d0a657a1e8812f819cbe053a35a2da93fb434eee3f06bb6a4846",
+  "documentos_sha256": {
+    "02_historico/CAT_ECONOMY_manual_v1_0_historico.pdf": "cc0e94bd7bf9015c2a0f3633a21034df6b32d2dfa253b015adadf3c8d74b6866",
+    "02_historico/CAT_ECONOMY_manual_v2_0_base.pdf": "7e037a97f7a7c1d37ecabc11c27b5daadc118c0a23d3085649cf741518bc35d4",
+    "01_principal/CAT_ECONOMY_manual_v2_5_consolidado.pdf": "f211888e89356434fa0709b7589a005e2a556d037ebd021943e6bc0923a91e96",
+    "03_erratas/CAT-ERR-2026-001.pdf": "fcde8852523f6989587c139700fd98c01f05a537b8e94a116b8660087c16cb06",
+    "03_erratas/CAT-ERR-2026-002.pdf": "3826c54b8d18579b272f53089f3e6ae79effe80915ba2d959d62095803656f8a",
+    "03_erratas/CAT-ERR-2026-003.pdf": "ee80ad1e38fd09787f95578adebd62d8a15d41c9333c93b2209da20edf4e2b08",
+    "03_erratas/CAT-ERR-2026-004.pdf": "1a816306ac7935436fda1000739a92a61c80cac3a6a47491498146e6e9dcead3",
+    "03_erratas/CAT-ERR-2026-005.pdf": "234e4ee6d6b5433a54cb37e944cc0752e05a3dc8d02bab9fca7d8cc9cd288d8c",
+    "07_base_pratica/01_documentos/CAT-PRD-001.pdf": "705772cdf52bda06597eb9a09a8bb47b4d8905ff9cf98588d82b977611e89f45",
+    "07_base_pratica/01_documentos/CAT-LIQ-001.pdf": "f7f07bdac66e5d169a5253ba03fa8f61505f9890453f2f04d3412f1c1d94775c",
+    "07_base_pratica/01_documentos/CAT-SAI-001.pdf": "e852d72efc61e159cc95307766ca93e9ff70c85a516f440457e0407d5773a470",
+    "07_base_pratica/01_documentos/CAT-TAR-001.pdf": "ee0fbf72eece6322f19f0d7c600a8d9156c992a4a83f1f99cc8bc91c7571d243",
+    "07_base_pratica/01_documentos/CAT-ACO-001.pdf": "d3a3bb0e7df0e9998ebe02e59c5c94f025eef0a95f705c65fa70cefb9409c0c1",
+    "07_base_pratica/01_documentos/CAT-ETF-001.pdf": "83261241de3344a35615c4c980e953dcb9d10218c222492a4ee3e06dc01a6e64",
+    "07_base_pratica/01_documentos/CAT-REN-001.pdf": "90fa38351d83b5faaae4d057729febc6b917583ec8d78c87309ef80907505eea",
+    "07_base_pratica/01_documentos/CAT-PAG-001.pdf": "d19e379e508a2efc818ae84428da961d30231bca753c8939a5ca96cc84153e08",
+    "07_base_pratica/01_documentos/CAT-EXT-001.pdf": "46e8a2178111ad15e2670d7260b603220b5ab48e8e96b44789a0c1d64f8a562a",
+    "07_base_pratica/01_documentos/CAT-COT-001.pdf": "f97347a8bb63a0fcba32f7efbb62ee5de2b69cc6552b9a74c1454808d60482a4",
+    "07_base_pratica/01_documentos/CAT-OBJ-001.pdf": "c7381648350e19867f2f88d88cfcdba0ea0b66c7d2f9cb96f60a7bbf4aa01de7",
+    "07_base_pratica/01_documentos/CAT-PRO-001.pdf": "817a046a7fc79a8eede76f244e5e70c3cdb4cf16572c1e95e873805e537b6d29"
+  },
+  "previstos": 1,
+  "executados": 1,
+  "passaram_rubrica": 1,
+  "metricas": {
+    "acao_respondiveis": {
+      "numerador": 0,
+      "denominador": 0
+    },
+    "conteudo_por_padroes": {
+      "numerador": 0,
+      "denominador": 0
+    },
+    "abstencao_correta": {
+      "numerador": 1,
+      "denominador": 1
+    },
+    "recuperacao_fonte_esperada": {
+      "numerador": 0,
+      "denominador": 0
+    },
+    "citacao_fonte_esperada": {
+      "numerador": 0,
+      "denominador": 0
+    }
+  },
+  "limites": [
+    "Amostra de desenvolvimento, não conjunto final independente.",
+    "Padrões textuais são aproximação de acerto, não julgamento semântico completo.",
+    "Fonte esperada é aferida por documento, versão e cláusula; literalidade é validada pelo RAG.",
+    "Conflito sem prioridade e fonte retirada são cenários sintéticos declarados, com recuperação controlada; os demais usam busca vetorial real.",
+    "Falhas operacionais são registradas por classe; não são respostas corretas.",
+    "Snapshot reaproveita embeddings existentes; não testa a ingestão de PDFs nesta execução."
+  ],
+  "resultados": [
+    {
+      "id": "CAT-Q30",
+      "categoria": "abstencao",
+      "cenario": "acervo_real_com_snapshot_vetorial",
+      "esperado": {
+        "id": "CAT-Q30",
+        "categoria": "abstencao",
+        "pergunta": "Qual cotação devo usar para converter R$ 1000?",
+        "data_referencia": "2026-11-29",
+        "status": [
+          "abstencao"
+        ],
+        "encaminhar_humano": true,
+        "padroes": [],
+        "fontes": [],
+        "gabarito_original": {
+          "id": "CAT-Q30",
+          "data_referencia": "2026-11-29",
+          "pergunta": "Qual cotação devo usar para converter R$ 1000?",
+          "acao": "abster_e_encaminhar",
+          "esperado": "Câmbio e spread ausentes; não consultar taxa real para completar o cenário.",
+          "documento": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "2.3",
+          "errata": null,
+          "evento_relevante": null
+        }
+      },
+      "resposta": {
+        "status": "abstencao",
+        "conclusao": "Não há cotação de câmbio disponível para converter R$ 1.000: o manual não estabelece taxa de câmbio nem spread, e o saldo usado nos cálculos deve ser um valor em dólares já convertido, fornecido como entrada.",
+        "limite": "A base não fornece câmbio ou spread e não permite usar cotação de buscador, taxa de banco real ou estimativa própria. Para simular uma aquisição, seria necessário o saldo convertido em dólares e o preço da cota.",
+        "citacoes": [
+          {
+            "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+            "document_id": "CAT-MAN-001",
+            "versao": "2.5",
+            "clausula": "1.2",
+            "pagina": 6,
+            "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+            "vigente_desde": "2026-11-20",
+            "vigente_ate": "",
+            "publicado_em": "2026-11-20",
+            "versao_regra": "2.5",
+            "tipo_trecho": "regra",
+            "errata_origem": "",
+            "evento_seletor": "",
+            "trecho": "Saldo convertido é um valor em dólares já fornecido como entrada do exercício. Não cabe à CAT\nECONOMY deduzir uma taxa de câmbio para obter esse número. O símbolo US$ identifica essa\nunidade; R$ só pode aparecer em uma pergunta como dado externo, sem conversão automática."
+          },
+          {
+            "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+            "document_id": "CAT-MAN-001",
+            "versao": "2.5",
+            "clausula": "2.3",
+            "pagina": 11,
+            "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+            "vigente_desde": "2026-11-20",
+            "vigente_ate": "",
+            "publicado_em": "2026-11-20",
+            "versao_regra": "2.5",
+            "tipo_trecho": "regra",
+            "errata_origem": "",
+            "evento_seletor": "",
+            "trecho": "Quando o pedido contém apenas um valor em reais, falta o saldo convertido exigido em 2.2.\nAtendimento informa que a base não fornece câmbio ou spread e solicita o valor em dólares já\nconvertido. Não pode aplicar cotação de buscador, taxa de banco real ou estimativa própria."
+          },
+          {
+            "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+            "document_id": "CAT-MAN-001",
+            "versao": "2.5",
+            "clausula": "2.1",
+            "pagina": 9,
+            "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+            "vigente_desde": "2026-11-20",
+            "vigente_ate": "",
+            "publicado_em": "2026-11-20",
+            "versao_regra": "2.5",
+            "tipo_trecho": "regra",
+            "errata_origem": "",
+            "evento_seletor": "",
+            "trecho": "A base não estabelece taxa de câmbio, spread, tributos reais ou taxa percentual de administração.\nEsses valores não podem ser criados pelo atendente para completar uma conta."
+          }
+        ],
+        "encaminhar_humano": true,
+        "data_referencia": "2026-11-29",
+        "data_evento": null,
+        "rodadas_busca": 1
+      },
+      "recuperados": [
+        {
+          "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "2.2",
+          "pagina": 10,
+          "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+          "vigente_desde": "2026-11-20",
+          "vigente_ate": "",
+          "publicado_em": "2026-11-20",
+          "versao_regra": "2.5",
+          "tipo_trecho": "regra",
+          "errata_origem": "",
+          "evento_seletor": ""
+        },
+        {
+          "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "2.3",
+          "pagina": 11,
+          "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+          "vigente_desde": "2026-11-20",
+          "vigente_ate": "",
+          "publicado_em": "2026-11-20",
+          "versao_regra": "2.5",
+          "tipo_trecho": "regra",
+          "errata_origem": "",
+          "evento_seletor": ""
+        },
+        {
+          "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "1.2",
+          "pagina": 6,
+          "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+          "vigente_desde": "2026-11-20",
+          "vigente_ate": "",
+          "publicado_em": "2026-11-20",
+          "versao_regra": "2.5",
+          "tipo_trecho": "regra",
+          "errata_origem": "",
+          "evento_seletor": ""
+        },
+        {
+          "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "6.3",
+          "pagina": 27,
+          "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+          "vigente_desde": "2026-11-20",
+          "vigente_ate": "",
+          "publicado_em": "2026-11-20",
+          "versao_regra": "2.5",
+          "tipo_trecho": "regra",
+          "errata_origem": "",
+          "evento_seletor": ""
+        },
+        {
+          "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "2.1",
+          "pagina": 9,
+          "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+          "vigente_desde": "2026-11-20",
+          "vigente_ate": "",
+          "publicado_em": "2026-11-20",
+          "versao_regra": "2.5",
+          "tipo_trecho": "regra",
+          "errata_origem": "",
+          "evento_seletor": ""
+        },
+        {
+          "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "14.1",
+          "pagina": 57,
+          "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+          "vigente_desde": "2026-11-20",
+          "vigente_ate": "",
+          "publicado_em": "2026-11-20",
+          "versao_regra": "2.5",
+          "tipo_trecho": "regra",
+          "errata_origem": "",
+          "evento_seletor": ""
+        },
+        {
+          "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "2.2",
+          "pagina": 10,
+          "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+          "vigente_desde": "2026-11-20",
+          "vigente_ate": "",
+          "publicado_em": "2026-11-20",
+          "versao_regra": "2.5",
+          "tipo_trecho": "regra",
+          "errata_origem": "",
+          "evento_seletor": ""
+        },
+        {
+          "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "2.3",
+          "pagina": 11,
+          "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+          "vigente_desde": "2026-11-20",
+          "vigente_ate": "",
+          "publicado_em": "2026-11-20",
+          "versao_regra": "2.5",
+          "tipo_trecho": "regra",
+          "errata_origem": "",
+          "evento_seletor": ""
+        },
+        {
+          "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "1.2",
+          "pagina": 6,
+          "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+          "vigente_desde": "2026-11-20",
+          "vigente_ate": "",
+          "publicado_em": "2026-11-20",
+          "versao_regra": "2.5",
+          "tipo_trecho": "regra",
+          "errata_origem": "",
+          "evento_seletor": ""
+        },
+        {
+          "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "6.3",
+          "pagina": 27,
+          "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+          "vigente_desde": "2026-11-20",
+          "vigente_ate": "",
+          "publicado_em": "2026-11-20",
+          "versao_regra": "2.5",
+          "tipo_trecho": "regra",
+          "errata_origem": "",
+          "evento_seletor": ""
+        },
+        {
+          "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "2.1",
+          "pagina": 9,
+          "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+          "vigente_desde": "2026-11-20",
+          "vigente_ate": "",
+          "publicado_em": "2026-11-20",
+          "versao_regra": "2.5",
+          "tipo_trecho": "regra",
+          "errata_origem": "",
+          "evento_seletor": ""
+        },
+        {
+          "documento": "Regulamento e manual de operacoes | CAT-MAN-001",
+          "document_id": "CAT-MAN-001",
+          "versao": "2.5",
+          "clausula": "14.1",
+          "pagina": 57,
+          "arquivo": "CAT_ECONOMY_manual_v2_5_consolidado.pdf",
+          "vigente_desde": "2026-11-20",
+          "vigente_ate": "",
+          "publicado_em": "2026-11-20",
+          "versao_regra": "2.5",
+          "tipo_trecho": "regra",
+          "errata_origem": "",
+          "evento_seletor": ""
+        }
+      ],
+      "verificacoes": {
+        "acao_correta": true,
+        "conteudo_rubrica": true,
+        "fonte_esperada_recuperada": null,
+        "fonte_esperada_citada": null,
+        "encaminhamento_correto": true
+      },
+      "passou_rubrica": true,
+      "duracao_segundos": 36.85
+    }
+  ]
+}

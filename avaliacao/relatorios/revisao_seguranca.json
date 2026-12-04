@@ -1,0 +1,63 @@
+{
+  "executado_em": "2026-12-04T03:34:26.145912-03:00",
+  "escopo": "Revisão local do código, testes de isolamento/entradas/logs e configuração de produção sintética. Não é pentest externo nem aprovação de implantação.",
+  "configuracao_producao_sintetica": {
+    "exit_code": 0,
+    "resultado": "System check identified some issues:\n\nWARNINGS:\n?: (security.W005) You have not set the SECURE_HSTS_INCLUDE_SUBDOMAINS setting to True. Without this, your site is potentially vulnerable to attack via an insecure connection to a subdomain. Only set this to True if you are certain that all subdomains of your domain should be served exclusively via SSL.\n?: (security.W021) You have not set the SECURE_HSTS_PRELOAD setting to True. Without this, your site cannot be submitted to the browser preload list.\n\nSystem check identified 2 issues (0 silenced).",
+    "nota": "Host e chave gerados só para o check, sem usar ou comprovar as configurações reais de implantação. Admin fechado. HSTS de subdomínios depende da infraestrutura."
+  },
+  "chamadas_sensiveis_para_revisar": [],
+  "limite_analise_estatica": "Busca AST nas views, middleware, modelos, serviços e configuração; não detecta toda consulta indireta nem garante ausência de SQL injection. Testes dinâmicos verificam entradas hostis e autorização.",
+  "arquivos_privados_rastreados_pelo_git": [],
+  "dependencias_pendentes": [
+    {
+      "pacote": "chromadb",
+      "versao": "1.5.9",
+      "ids": [
+        "PYSEC-2026-311",
+        "PYSEC-2026-3813",
+        "PYSEC-2026-3814",
+        "PYSEC-2026-3815"
+      ],
+      "correcoes": []
+    }
+  ],
+  "revisao_manual": [
+    "Consultas das views usam ORM e filtram chats/suporte pela conta ou vínculo de visitante; suporte exige permissão específica.",
+    "POSTs preservam CSRF; formulários aceitam campos explicitamente e cadastro não concede privilégios.",
+    "Templates preservam escape; JavaScript usa textContent para mensagens otimistas e recebe HTML escapado do servidor.",
+    "Logs da aplicação usam categorias/classes de erro e metadados minimizados; testes verificam canários de segredos.",
+    "Triagem é administrativa, com permissões, quotas, dados mínimos, ações permitidas e revisão humana.",
+    "Chroma está embutido com persistência local; não foi encontrado servidor HTTP Chroma nem trust_remote_code habilitado no código revisado. Isso não elimina avisos da dependência."
+  ],
+  "pendencias": [
+    "Rever os três casos reprovados na avaliação do RAG, sem ajustar o gabarito para aprová-los.",
+    "Calibrar quota por origem com tráfego real: cenário de seis contas na mesma rede bloqueou 4/24 mensagens legítimas.",
+    "Avaliar banco de produção e concorrência: o SQLite de teste respondeu com 503 sob contenção.",
+    "Resolver ou mitigar formalmente os avisos Chroma antes de exposição; não publicar um servidor Chroma nem sua pasta de dados.",
+    "Validar HTTPS, proxy, redes administrativas, permissões de arquivos, backups, retenção e logs do servidor no ambiente real."
+  ],
+  "referencias_advisories": [
+    "https://github.com/advisories/GHSA-f4j7-r4q5-qw2c",
+    "https://github.com/advisories/GHSA-4558-3h8r-v8xp",
+    "https://github.com/advisories/GHSA-qwm4-qh6w-59xr"
+  ],
+  "atualizacao_rag": {
+    "relatorio": "avaliacao/resultados_rag_regressao.json",
+    "casos": [
+      "CAT-Q12",
+      "CAT-Q24",
+      "CAT-Q27",
+      "CAT-Q33"
+    ],
+    "passaram": 4,
+    "total": 4,
+    "nota": "Correção posterior à revisão inicial. Gabarito inalterado; não substitui avaliação completa nem encerra pendências de infraestrutura/dependências.",
+    "relatorio_adicional": "avaliacao/resultados_rag_cambio.json",
+    "caso_adicional_aprovado": "CAT-Q30",
+    "testes_locais": {
+      "passaram": 207,
+      "total": 207
+    }
+  }
+}

@@ -1,27 +1,27 @@
-"""Uso: python manage.py ask_rag "Pergunta" --date 2026-11-30"""
-
-from datetime import date
+"""Consulta o mesmo RAG usado pela aplicação Django."""
 import json
+from datetime import date, datetime, time
+from zoneinfo import ZoneInfo
 
 from django.core.management.base import BaseCommand, CommandError
-
-from ChatBot.services.rag.service import ask
-from ChatBot.services.rag.config import RagConfig
+from ChatBot.services import rag
 
 
 class Command(BaseCommand):
-    help = "Consulta documentos vigentes e retorna resposta com citações."
+    help = 'Consulta o RAG atual; pode consumir embeddings da pergunta e tokens da LLM.'
 
     def add_arguments(self, parser):
-        parser.add_argument("question")
-        parser.add_argument("--date", dest="reference_date", type=date.fromisoformat, required=True)
+        parser.add_argument('question')
+        parser.add_argument('--date', '--data-referencia', dest='reference_date', type=date.fromisoformat)
+        parser.add_argument('--data-evento', type=date.fromisoformat)
 
     def handle(self, *args, **options):
-        reference_date = options["reference_date"]
+        referencia, evento = options['reference_date'], options['data_evento']
+        recebida = datetime.combine(referencia, time(12), tzinfo=ZoneInfo('America/Sao_Paulo')) if referencia else None
+        if evento and evento > (referencia or datetime.now(ZoneInfo('America/Sao_Paulo')).date()):
+            raise CommandError('A data do evento não pode ser posterior à referência.')
         try:
-            answer = ask(
-                options["question"], reference_date, RagConfig.from_env(),
-            )
-        except (ValueError, OSError, RuntimeError) as error:
-            raise CommandError(str(error)) from error
-        self.stdout.write(json.dumps(answer, ensure_ascii=False, indent=2))
+            resposta = rag.responder_pergunta(options['question'], recebida_em=recebida, data_evento=evento.isoformat() if evento else None)
+        except Exception as falha:
+            raise CommandError(f'Consulta indisponível ({type(falha).__name__}); detalhes privados foram omitidos.') from None
+        self.stdout.write(json.dumps(resposta, ensure_ascii=False, indent=2))

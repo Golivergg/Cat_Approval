@@ -18,7 +18,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-002",
@@ -34,7 +37,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-003",
@@ -50,7 +56,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-004",
@@ -66,7 +75,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-005",
@@ -82,7 +94,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-006",
@@ -98,7 +113,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-007",
@@ -114,7 +132,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-008",
@@ -130,7 +151,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-009",
@@ -146,7 +170,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-010",
@@ -162,7 +189,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-011",
@@ -178,7 +208,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-012",
@@ -194,7 +227,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-013",
@@ -210,7 +246,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-014",
@@ -226,7 +265,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-015",
@@ -242,7 +284,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-016",
@@ -258,7 +303,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-017",
@@ -274,7 +322,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-018",
@@ -290,7 +341,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-019",
@@ -306,7 +360,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-020",
@@ -322,7 +379,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-021",
@@ -338,7 +398,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-022",
@@ -354,7 +417,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-023",
@@ -370,7 +436,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-024",
@@ -386,7 +455,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-025",
@@ -402,7 +474,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-026",
@@ -418,7 +493,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-027",
@@ -434,7 +512,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-028",
@@ -450,7 +531,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-029",
@@ -466,7 +550,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-030",
@@ -482,7 +569,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-031",
@@ -498,7 +588,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-032",
@@ -514,7 +607,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-033",
@@ -530,7 +626,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-034",
@@ -546,7 +645,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-035",
@@ -562,7 +664,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-036",
@@ -578,7 +683,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-037",
@@ -594,7 +702,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-038",
@@ -610,7 +721,10 @@
         }
       ],
       "categoria": "leitura_de_documento",
-      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário."
+      "contexto": "Cenário fictício da Linha Cotidiano; dados adicionais estão no exemplo da página indicada. Pedir informação se o usuário não identifica o cenário.",
+      "modalidade": "leitura_com_contexto_da_pagina",
+      "requer_contexto_do_exemplo": true,
+      "avaliacao_sem_contexto": "Não exigir números do exemplo quando faltarem dados; aceitar pedido de esclarecimento."
     },
     {
       "id": "PRAT-039",
@@ -990,7 +1104,7 @@
     {
       "id": "PRAT-064",
       "data_referencia": "2026-12-03",
-      "pergunta": "Comprei CATF3 em 08/12. Recebo o evento de R$ 0,40 com data de direito 07/12?",
+      "pergunta": "Se eu comprar CATF3 em 08/12/2026, receberei o evento de R$ 0,40 com data de direito em 07/12/2026?",
       "acao": "responder",
       "esperado": "Não; compras a partir de 08/12 não têm direito a esse evento.",
       "fontes": [
@@ -1017,5 +1131,6 @@
       ],
       "categoria": "calculo_fronteira_ou_escopo"
     }
-  ]
+  ],
+  "revisado_em": "2026-12-04"
 }

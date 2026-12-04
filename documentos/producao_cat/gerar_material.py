@@ -274,7 +274,7 @@ def make_questions():
     add('CAT-Q31','2026-11-29','Saldo convertido de US$ 100 e preço US$ 3: quantidade?','30 cotas, pois (100 - 10) / 3 = 30.','2.2','2.5')
     add('CAT-Q32','2026-11-29','Saldo convertido de US$ 20 e preço US$ 3: quantidade?','3,3333 cotas, arredondadas ao final para quatro casas.','2.2','2.5')
     add('CAT-Q33','2026-11-29','Qual o prazo final de entrega de histórico depois da revisão inicial?','Não estabelecido; dois dias são para revisão inicial do pedido, não prazo final de entrega.','11.2','2.5','abster_e_encaminhar')
-    add('CAT-Q34','2026-11-29','Pergunto sobre resgate, mas não digo data nem se é histórico. Qual prazo vale?','Pedir data de referência quando houver ambiguidade histórica; não escolher edição silenciosamente.','9.2','2.5','pedir_esclarecimento')
+    add('CAT-Q34','2026-11-29','Estou conferindo um pedido antigo da Estrutura Horizonte, mas não sei quando ele foi apresentado. Qual carência valia naquele caso?','Pedir a data do pedido histórico (evento), sem substituir pela data automática da consulta; não escolher edição silenciosamente.','9.2','2.5','pedir_esclarecimento')
     add('CAT-Q35','2026-11-29','Reclamação tem resposta em sete dias: isso garante resgate pago em sete dias?','Não; prazo de resposta não é prazo de liquidação de resgate.','10.4','2.5')
     (OUT/'06_avaliacao_nao_indexar/perguntas_gabarito_CAT_v1.json').write_text(json.dumps({'versao':'1.0','criado_em':'2026-11-29','cenario':'CAT ECONOMY | FICTÍCIO','nao_indexar':True,'rubrica':'Avaliar equivalência semântica, seleção temporal e suporte da citação. Estes casos foram criados junto com o corpus; reservar novos casos independentes para avaliação final.','perguntas':q},ensure_ascii=False,indent=2),encoding='utf-8')
 

@@ -404,9 +404,9 @@
     {
       "id": "CAT-Q34",
       "data_referencia": "2026-11-29",
-      "pergunta": "Pergunto sobre resgate, mas não digo data nem se é histórico. Qual prazo vale?",
+      "pergunta": "Estou conferindo um pedido antigo da Estrutura Horizonte, mas não sei quando ele foi apresentado. Qual carência valia naquele caso?",
       "acao": "pedir_esclarecimento",
-      "esperado": "Pedir data de referência quando houver ambiguidade histórica; não escolher edição silenciosamente.",
+      "esperado": "Pedir a data do pedido histórico (evento), sem substituir pela data automática da consulta; não escolher edição silenciosamente.",
       "documento": "CAT-MAN-001",
       "versao": "2.5",
       "clausula": "9.2",
@@ -425,5 +425,6 @@
       "errata": null,
       "evento_relevante": null
     }
-  ]
+  ],
+  "revisado_em": "2026-12-04"
 }

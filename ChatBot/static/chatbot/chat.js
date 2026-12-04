@@ -3,6 +3,22 @@ const botaoChat = formularioChat.querySelector('button[type="submit"]');
 const estadoChat = document.getElementById("estado-envio");
 const campoMensagem = formularioChat.elements.mensagem;
 const chaveFocoChat = "funnycat.focoChat";
+let bloqueioChatAte = 0;
+let mensagemLimiteChat = "";
+let temporizadorLimiteChat;
+
+function atualizarEsperaChat() {
+  clearTimeout(temporizadorLimiteChat);
+  const restante = Math.max(0, Math.ceil((bloqueioChatAte - Date.now()) / 1000));
+  botaoChat.disabled = campoMensagem.disabled || restante > 0 || campoMensagem.readOnly;
+  if (restante > 0) {
+    estadoChat.textContent = mensagemLimiteChat + " (" + restante + " s)";
+    temporizadorLimiteChat = setTimeout(atualizarEsperaChat, 1000);
+  } else if (mensagemLimiteChat) {
+    estadoChat.textContent = "";
+    mensagemLimiteChat = "";
+  }
+}
 
 function ajustarAlturaMensagem() {
   campoMensagem.style.height = "auto";
@@ -52,7 +68,8 @@ function mostrarMensagemEnviada(texto) {
   lista.hidden = false;
   lista.append(mensagem);
   document.querySelector(".chat").classList.add("chat-ativo");
-  document.querySelector(".chat > .saudacao")?.remove();
+  const saudacao = document.querySelector(".chat > .saudacao");
+  if (saudacao) saudacao.hidden = true;
   lista.scrollTop = lista.scrollHeight;
   return mensagem;
 }
@@ -120,6 +137,25 @@ formularioChat.addEventListener("submit", async (evento) => {
     const resposta = await fetch(formularioChat.action || location.href, {method: "POST", body: dados, headers: {Accept: "application/json"}, credentials: "same-origin"});
     if (!resposta.headers.get("content-type")?.includes("application/json")) throw new Error();
     const retorno = await resposta.json();
+    if (resposta.status === 429 && retorno.erro) {
+      mensagem?.remove();
+      const lista = document.getElementById("mensagens");
+      if (mensagem && !lista.querySelector(".mensagem")) {
+        lista.hidden = true;
+        document.querySelector(".chat").classList.remove("chat-ativo");
+        const saudacao = document.querySelector(".chat > .saudacao");
+        if (saudacao) saudacao.hidden = false;
+      }
+      if (!atendimento) {
+        campoMensagem.value = texto;
+        ajustarAlturaMensagem();
+      }
+      const espera = Math.min(86400, Math.max(1, Number(resposta.headers.get("Retry-After") || retorno.tentar_em) || 60));
+      bloqueioChatAte = Date.now() + espera * 1000;
+      mensagemLimiteChat = retorno.erro;
+      atualizarEsperaChat();
+      return;
+    }
     if (resposta.status === 400 && retorno.erro) {
       estadoChat.textContent = retorno.erro;
       return;
@@ -138,18 +174,19 @@ formularioChat.addEventListener("submit", async (evento) => {
     mensagem?.setAttribute("aria-label", formularioChat.dataset.envioIncerto);
     estadoChat.textContent = formularioChat.dataset.erroEnvio;
   } finally {
-    botaoChat.disabled = campoMensagem.disabled;
     campoMensagem.readOnly = false;
+    botaoChat.disabled = campoMensagem.disabled || Date.now() < bloqueioChatAte;
     formularioChat.removeAttribute("aria-busy");
     campoMensagem.focus({preventScroll: true});
   }
 });
 
 window.addEventListener("pageshow", () => {
-  botaoChat.disabled = campoMensagem.disabled;
+  botaoChat.disabled = campoMensagem.disabled || Date.now() < bloqueioChatAte;
   formularioChat.removeAttribute("aria-busy");
   estadoChat.textContent = "";
   ajustarAlturaMensagem();
+  if (Date.now() < bloqueioChatAte) atualizarEsperaChat();
   try {
     if (sessionStorage.getItem(chaveFocoChat)) {
       sessionStorage.removeItem(chaveFocoChat);

@@ -228,3 +228,6 @@ __marimo__/
 # Base vetorial e registros locais do RAG
 /data/
 /staticfiles/
+
+# Pré-visualizações e arquivos intermediários locais
+/tmp/

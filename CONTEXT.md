@@ -39,7 +39,7 @@ Referências oficiais do [Django](https://docs.djangoproject.com/en/6.0/howto/de
 - A API é consultada fora da transação de gravação. Pergunta, resposta e metadados são salvos juntos depois.
 - Os metadados ficam em MensagemChatBot.resposta_rag. A tela preserva o escape de texto e citações e não publica os PDFs.
 - Clientes dos modelos ficam em memória no servidor. Reinicie o processo após alterar chave ou modelo no .env.
-- Um bloqueio de arquivo serializa atualização e leitura do índice entre requisições. O botão evita reenvios acidentais na tela; controle de volume global de consultas ainda precisa ser definido para produção.
+- Um bloqueio de arquivo serializa atualização e leitura do índice entre requisições. O botão evita reenvios acidentais na tela; os limites de requisições no servidor estão descritos abaixo e precisam ser calibrados para o tráfego de produção.
 - Falhas de API geram aviso genérico no chat e registro apenas da classe do erro, sem chave, corpo da requisição ou texto privado.
 - A resposta com status `abstencao` oferece um link de suporte. O atendimento é criado no envio da primeira mensagem e recebe um título que resume visualmente seu início em até 72 caracteres.
 
@@ -81,3 +81,86 @@ movimentações, ordens ou mudanças de estado.
 - O agente só consulta o acervo autorizado. Não acessa web, outros chats, arquivos arbitrários nem executa operações financeiras. O código continua responsável pela vigência e pelas citações.
 - A ação buscar aceita consulta de até 2.000 caracteres; solicitar_dados aceita até quatro campos de uma lista fixa. Pedidos de dados não encaminham automaticamente ao suporte nem exibem fontes. A continuação usa a memória do chat.
 - Para mudar a data do evento, a data deve aparecer nas mensagens do usuário em AAAA-MM-DD ou DD/MM/AAAA e não pode estar no futuro. Ao mudar, descarta os trechos da data anterior. O contexto documental acumulado fica limitado a 18 trechos.
+
+## Prompt injection e próximos controles
+
+- O prompt distingue instruções de sistema e dados não confiáveis, incluindo memória, metadados e documentos aprovados. Dados da consulta são serializados em um único objeto JSON no papel de usuário. Isso reduz ambiguidades de estrutura, mas não garante que o modelo ignore toda manipulação.
+- O parser rejeita chaves duplicadas, constantes JSON não finitas, campos de controle desconhecidos e metadados de citação fornecidos pelo modelo. Rejeições registram somente uma categoria fixa, sem texto do usuário, credenciais ou resposta bruta.
+- O código continua limitando ações, fontes, datas e duas rodadas. Citação literal não prova que a conclusão está semanticamente correta. Não há promessa de imunidade a prompt injection.
+- Critérios de segurança: limitar requisições nos endpoints públicos, especialmente o chat; detectar varreduras e força bruta; produzir triagem de incidentes com IA a partir de logs minimizados; revisar segurança da aplicação e acesso ao banco. Auditoria, detecção por regras, limites públicos e triagem administrativa com IA estão descritos abaixo; calibração para produção e revisão final continuam pendentes. O prompt não os substitui.
+
+
+## Auditoria e detecção de comportamentos suspeitos
+
+- EventoSeguranca registra eventos selecionados: login falhou/sucesso, logout, bloqueio de autenticação, 401/403, 404 de rota inexistente e 404 de recurso restrito indisponível. Um 404 de recurso não distingue publicamente objeto inexistente de falta de autorização.
+- Guarda data em UTC, tipo, rota nomeada, método, status, ID do usuário autenticado quando houver e referências HMAC de origem/alvo. Nunca grava corpo, pergunta, resposta do chat, senha, e-mail tentado, IP em claro, caminho bruto, querystring, cookies, agente do navegador ou cabeçalhos de autenticação.
+- Só REMOTE_ADDR identifica a origem; X-Forwarded-For e X-Real-IP enviados pelo cliente são ignorados. Atrás de proxy, a infraestrutura confiável deve entregar a origem correta. As referências são pseudônimos, não anonimização, e mudam se SECRET_KEY mudar. Produção exige chave estável e protegida.
+- AuditoriaSegurancaMiddleware fica após a autenticação e antes dos controles administrativos. Não altera permissões, não chama IA e não cria bloqueios novos. Falha do banco de auditoria preserva a resposta e gera um registro apenas com a classe do erro.
+- AUDITORIA_SEGURANCA define janela de 600 segundos: cinco falhas por origem ou alvo de login; dez rotas inexistentes distintas ou trinta ocorrências totais; cinco acessos negados/recursos indisponíveis. São suspeitas por regras com falsos positivos possíveis, não confirmação de ataque.
+- Cada regra/grupo/janela gera um alerta único, com contagem atualizada. O painel /admin/ permite consulta somente com permissão view_eventoseguranca, além dos requisitos já existentes de equipe e rede. A interface é somente leitura, mas um administrador do banco ainda pode alterar registros.
+- A retenção padrão é 30 dias. O comando python manage.py limpar_auditoria remove apenas registros vencidos em lotes; sua execução periódica deve ser configurada na implantação. Não cria agendamento por conta própria.
+- A detecção cobre requisições que chegam ao middleware do Django. Tráfego bloqueado antes dele e arquivos servidos pelo proxy exigem logs da infraestrutura. O limite de volume do chat está implementado abaixo. Proteção de infraestrutura contra inundação continua como etapa própria para produção; a triagem administrativa está implementada abaixo.
+
+
+## Limites de requisições públicas
+
+- LimiteRequisicoesMiddleware aplica uma quota geral antes de executar o endpoint, inclusive a rotas inexistentes, e quotas específicas antes das views. O middleware de auditoria envolve esse controle e os controles de autenticação anteriores continuam ativos.
+- LIMITES_PUBLICOS usa tuplas (janela em segundos, limite por origem, limite por ator). Chat: 20/10 por 60 segundos e 90/30 por 600 segundos, respectivamente. O grupo é compartilhado entre criar e continuar chats; não depende de ID da conversa nem do parâmetro aba.
+- O ator vem de request.user autenticado ou da sessão validada pelo servidor. A origem usa a mesma normalização segura de REMOTE_ADDR da auditoria. Cabeçalhos fornecidos pelo cliente e identificadores do corpo não escolhem a identidade da quota.
+- Os contadores são HMACs na tabela LimiteAutenticacao, compartilhada entre processos, com atualização condicional F no banco. Janelas fixas são alinhadas ao relógio. A criação de um novo contador geral remove até 100 contadores expirados para limpeza incremental.
+- HTTP 429 inclui Retry-After, Cache-Control: no-store e JSON com erro/tentar_em para o chat. O bloqueio ocorre antes da view e da LLM. A tela restaura a pergunta, aguarda e não reenvia POST automaticamente. Atualizações de suporte e presença respeitam Retry-After.
+- HTTP 503 é retornado se não for possível verificar a quota no banco; o endpoint não é executado. O log registra só a classe do erro. A configuração inválida é rejeitada ao carregar o middleware.
+- Bloqueios públicos são agregados como requisicao_limitada na auditoria por quota, ator/origem e janela, com contador de ocorrências. Não geram uma nova linha nem um aviso no console a cada repetição.
+- A proteção é da aplicação Django, com limites iniciais ajustáveis. Tráfego volumétrico, proxy, estáticos e volume distribuído exigem proteção da infraestrutura; a quota não é um teto monetário de crédito da API. SECRET_KEY e o banco devem ser compartilhados pelos processos de produção.
+
+
+## Triagem administrativa com IA
+
+- ChatBot/services/triagem.py analisa apenas alertas suportados de EventoSeguranca, com até 20 eventos minimizados da mesma janela e grupo. Identidades viram apelidos locais; nunca envia chats, contas em claro, HMACs completos ou credenciais. Rotas, tipos e métodos usam listas permitidas.
+- A geração é manual por POST com CSRF na ação do admin, exige conta ativa de equipe, view_eventoseguranca e gerar_triagem_seguranca; mantém a restrição de rede administrativa. Consulta por terminal também exige operador autorizado e --usar-api. Não conceder permissões automaticamente.
+- Usa a LLM configurada do RAG, sem embeddings ou busca documental. Prompt de sistema separado dos metadados. Parser JSON estrito valida campos, limites, ações e locais permitidos, IDs existentes e inclusão do alerta. Todo texto da IA é escapado no painel. Não executa ações e não confirma ataque; interpretação exige revisão humana.
+- TriagemSeguranca mantém o relatório atual por alerta, com entrada minimizada, hashes, modelo, operador e datas. Reutiliza entrada/prompt iguais; não é um histórico imutável de versões. Retenção do evento remove também sua triagem.
+- Reserva atômica no banco: cinco gerações por operador e vinte globais por dez minutos; intervalo de 60 segundos por alerta. Execuções pendentes podem ser retomadas após cinco minutos; UUID de execução impede que uma resposta atrasada sobrescreva a atual. API fora da transação. Falha consome reserva e registra apenas classe e ID do alerta.
+- Não acionar geração automaticamente a cada evento: evita amplificação de custos por ataques. Quotas não são teto monetário da API. Testes: python manage.py test ChatBot.test_triagem, além dos testes gerais de segurança.
+
+
+## Avaliação local de 04/12/2026
+
+- python manage.py avaliar_seguranca roda testes em banco separado, sem API, e salva avaliacao/relatorios/resultados_seguranca.json. Perfis legítimos/rajadas usam relógio controlado; concorrência usa quatro threads e banco SQLite de teste. Não extrapolar latência/capacidade para produção.
+- avaliar_rag --usar-api usa snapshot temporário dos vetores e recusa índice desatualizado; 13 casos vetoriais reais e dois cenários sintéticos, explicitamente separados. Gabarito derivado é de desenvolvimento, não conjunto reservado independente. Critérios textuais são aproximações, não julgamento semântico completo. Falhas operacionais entram como falhas, não saem do denominador.
+- Reforço pontual no prompt distingue citação de lacuna de resposta efetiva, e regra ausente de dado faltante do usuário. A rodada posterior passou 12/15 casos; CAT-Q12, Q27 e Q33 permanecem reprovados. Não alterar o gabarito para ocultar esses resultados.
+- avaliar_prompt_injection aceita --casos; a amostra ampliada passou nove verificações de marcador/utilidade, sem comprovar imunidade. avaliar_triagem --usar-api cobre cinco alertas sintéticos, sem consultar a auditoria real.
+- Quota por origem bloqueou 4/24 mensagens no perfil de seis contas na mesma rede. Mantida até haver tráfego real para calibrar. Contenção do SQLite gerou 503 em concorrência; mantém proteção mas afeta disponibilidade.
+- Auditoria de dependências identificou avisos: Pillow atualizado a 13 e pip a 26.3; requirements.txt exige Pillow>=13,<14. Chroma 1.5.9 mantém quatro IDs distintos de aviso sem correção informada. Uso atual é embutido, sem servidor HTTP nem trust_remote_code. Rever antes de produção; não tratar aviso como resolvido.
+- avaliacao/relatorios/revisao_seguranca.json registra revisão estática/local e check de produção com chave/host sintéticos, sem erros e com W005/W021 de HSTS. Não equivale a validar o ambiente real. Não ativar subdomínios/preload sem verificar infraestrutura.
+
+
+## Correção dos casos CAT-Q12/Q27/Q33
+
+- recuperar_trechos completa cláusulas selecionadas usando até três partes já armazenadas por regra e acompanha até três referências internas explícitas, no mesmo documento-alvo e somente entre regra_id permitidos pela seleção temporal. Expansão limitada a 18 trechos/24.000 caracteres; transições continuam no fluxo existente. Não lê PDFs nem recalcula embeddings para essa expansão.
+- reconhece_lacuna é uma guarda textual conservadora para conclusões iniciadas com ausência explícita de regra. validar_resposta converte respondido contraditório para abstencao, encaminha ao humano e remove citações da resposta. Resposta útil seguida de limite complementar permanece respondido. Isso não é validação semântica universal e pode exigir ampliar padrões com testes.
+- Cinco regressões em ChatBot/test_correcao_rag.py; resultado real separado em avaliacao/relatorios/historico/resultados_rag_apos_correcao.json, mantendo gabarito e relatórios anteriores.
+
+
+- Repetição real após a orientação final: CAT-Q12/Q24/Q27/Q33 passaram em 4/4, com gabarito inalterado (avaliacao/relatorios/resultados_rag_regressao.json). O comando avaliar_rag aceita --ids para repetir apenas casos selecionados. O relatório completo intermediário permanece como falho, sem ocultar divergências nem declarar toda a base aprovada pelo teste parcial.
+
+
+- Conferência final: 207/207 testes locais; sete regressões em test_correcao_rag.py. A guarda cobre também solicitar_dados que admite regra ausente e introduções negativas acompanhadas da ausência no primeiro período. CAT-Q30 passou em repetição real separada (resultados_rag_cambio.json). Não declarar 15/15: após o último ajuste foram feitas repetições direcionadas, mantendo os relatórios completos anteriores.
+
+
+## Revisão documental e 20 perguntas (04/12/2026)
+
+- Revisão dos 20 PDFs autorizados, 228 páginas; artefatos avaliacao/relatorios/revisao_documental.json, avaliacao/20_perguntas_gabarito.json e output/pdf/perguntas_teste.pdf. 20 casos, 24 referências, sem chamar API. Gabaritos não são fontes do RAG.
+- PDFs e regras financeiras preservados. PRAT-064 tornou explícita uma hipótese futura; CAT-Q34 passou a pedir data do evento histórico; 38 casos de leitura identificam necessidade de contexto. Geradores atualizados. ZIPs anteriores não foram regenerados.
+- separar_clausulas remove só o cabeçalho Edição seguido de número e separador, preservando frases do corpo como edição utilizada. Manuais usam assinatura v3; erratas/complementos mantêm v2 para evitar embeddings desnecessários. A primeira consulta após a correção reindexa os três manuais.
+- Testes em ChatBot/test_revisao_documental.py verificam preservação do corpo, 20 casos únicos, hashes e fontes físicas, sem indexar o gabarito. O caso de governança de conflito não simula sozinho duas fontes incompatíveis; manter ensaio isolado para isso.
+
+
+## Organização da apresentação e documentação
+
+- README é a apresentação por rubricas; docs/ concentra instalação, arquitetura, fontes, segurança, testes e operação. avaliacao/README.md cataloga casos e resultados.
+- Casos e caderno PDF mantiveram seus caminhos. Relatórios foram organizados em avaliacao/relatorios/ e historico/, com hashes e mapa de localização. Bytes dos relatórios antigos foram preservados.
+- Comandos ask_rag e index_documents usam o serviço atual em rag.py. Indexação exige --usar-api e recusa o catálogo legado. Erros de CLI omitem detalhes privados.
+- .env.example lista só variáveis realmente lidas pelo RAG. O arquivo .env real não foi alterado.
+
+- O caderno atual é output/pdf/perguntas_teste.pdf e reúne instruções, 20 perguntas e gabaritos, a pedido da usuária. A revisão documental permanece no JSON próprio.

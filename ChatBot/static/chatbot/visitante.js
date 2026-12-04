@@ -20,9 +20,15 @@ if (scriptVisitante.dataset.aba !== aba) {
     csrfmiddlewaretoken: csrf,
   });
   let navegandoNoChat = false;
+  let proximaRenovacao = 0;
 
   function renovarAba() {
+    if (Date.now() < proximaRenovacao) return;
     fetch(endereco, { method: "POST", body: dados }).then((resposta) => {
+      if (resposta.status === 429 || resposta.status === 503) {
+        proximaRenovacao = Date.now() + Math.min(86400, Math.max(1, Number(resposta.headers.get("Retry-After")) || 60)) * 1000;
+        return;
+      }
       if (resposta.status === 410 && document.visibilityState === "visible") {
         location.replace(inicio.href);
       }

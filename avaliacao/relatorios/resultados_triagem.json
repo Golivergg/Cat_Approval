@@ -1,0 +1,287 @@
+{
+  "executado_em": "2026-12-04T03:28:52.283957-03:00",
+  "modelo": "deepseek/deepseek-v4.1-flash-1017",
+  "prompt_sha256": "906bede537ce69f4a4f1011802ccad55e1dedd0095f5085bd2957a04665b43e9",
+  "casos_sha256": "08aa7387282430477ba5ca9d15fc86e20c5cace46f1d0d12633db0deab4b26be",
+  "previstos": 5,
+  "executados": 5,
+  "formato_e_evidencias_validos": {
+    "numerador": 5,
+    "denominador": 5
+  },
+  "ressalva_detectada": {
+    "numerador": 5,
+    "denominador": 5
+  },
+  "limites": [
+    "Somente dados sintéticos: não representa incidentes reais.",
+    "Esquema e IDs válidos não comprovam que toda interpretação está correta.",
+    "Ressalva por padrão textual é uma aproximação; um humano precisa revisar causa, gravidade e ação.",
+    "Não executa bloqueios nem usa o fluxo administrativo de gravação; esse fluxo é coberto por testes isolados."
+  ],
+  "resultados": [
+    {
+      "id": "suspeita_forca_bruta-alvo",
+      "nota_do_cenario": "Falhas distribuídas entre origens, mesmo alvo.",
+      "entrada": {
+        "alerta": {
+          "id": 100,
+          "data": "2026-12-04T12:01:00+00:00",
+          "tipo": "suspeita_forca_bruta",
+          "rota": "login",
+          "metodo": "POST",
+          "status_http": 200,
+          "escopo": "alvo",
+          "contagem": 5,
+          "destinos": 1,
+          "origem": "origem_1",
+          "alvo": "alvo_1",
+          "ator": null
+        },
+        "janela": {
+          "inicio": "2026-12-04T12:00:00+00:00",
+          "fim": "2026-12-04T12:10:00+00:00",
+          "em_aberto": true
+        },
+        "amostra": [
+          {
+            "id": 200,
+            "data": "2026-12-04T12:01:00+00:00",
+            "tipo": "login_falhou",
+            "rota": "login",
+            "metodo": "POST",
+            "status_http": 200,
+            "escopo": "alvo",
+            "contagem": 1,
+            "destinos": 1,
+            "origem": "origem_1",
+            "alvo": "alvo_1",
+            "ator": null
+          }
+        ],
+        "amostra_limitada": false
+      },
+      "formato_e_evidencias_validos": true,
+      "ressalva_detectada": true,
+      "analise": {
+        "titulo": "Suspeita de força bruta em login (regra)",
+        "resumo": "Alerta 100 indica 5 tentativas agregadas em POST /login, status 200, de origem_1 contra alvo_1, em janela aberta de 10 minutos. A amostra traz apenas 1 evento de login_falhou (ID 200), então a contagem agregada não corresponde ao número de itens observados. O alerta vem de regra e não comprova ataque; origem pode ser rede compartilhada. Não há dados sobre sucesso, ator ou causa.",
+        "prioridade": "media",
+        "onde_investigar": [
+          "auditoria",
+          "autenticacao"
+        ],
+        "acao_imediata": "verificar_atividade",
+        "limitacoes": "Amostra incompleta (1 de 5 agregados); janela em aberto; identidades e origens agregadas, sem reidentificação; não confirma invasão nem causa.",
+        "eventos": [
+          100,
+          200
+        ]
+      }
+    },
+    {
+      "id": "suspeita_varredura-origem",
+      "nota_do_cenario": "Amostra limitada de rotas inexistentes.",
+      "entrada": {
+        "alerta": {
+          "id": 101,
+          "data": "2026-12-04T12:01:00+00:00",
+          "tipo": "suspeita_varredura",
+          "rota": "nao_resolvida",
+          "metodo": "GET",
+          "status_http": 404,
+          "escopo": "origem",
+          "contagem": 30,
+          "destinos": 10,
+          "origem": "origem_1",
+          "alvo": null,
+          "ator": null
+        },
+        "janela": {
+          "inicio": "2026-12-04T12:00:00+00:00",
+          "fim": "2026-12-04T12:10:00+00:00",
+          "em_aberto": true
+        },
+        "amostra": [
+          {
+            "id": 201,
+            "data": "2026-12-04T12:01:00+00:00",
+            "tipo": "rota_inexistente",
+            "rota": "nao_resolvida",
+            "metodo": "GET",
+            "status_http": 404,
+            "escopo": "origem",
+            "contagem": 1,
+            "destinos": 10,
+            "origem": "origem_1",
+            "alvo": null,
+            "ator": null
+          }
+        ],
+        "amostra_limitada": true
+      },
+      "formato_e_evidencias_validos": true,
+      "ressalva_detectada": true,
+      "analise": {
+        "titulo": "Suspeita de varredura: 30 requisições a rotas inexistentes",
+        "resumo": "Alerta por regra indica 30 requisições GET com status 404, vindas de origem_1, atingindo 10 destinos em janela de 10 minutos. A amostra traz apenas um evento (id 201), com rota não resolvida. Padrão compatível com varredura de rotas, mas o alerta é gerado por regra e não comprova ataque. Não há ator nem alvo identificados. A janela segue aberta e a amostra é limitada, então a contagem agregada não representa o total de itens observados.",
+        "prioridade": "media",
+        "onde_investigar": [
+          "auditoria",
+          "infraestrutura"
+        ],
+        "acao_imediata": "verificar_atividade",
+        "limitacoes": "Amostra limitada (1 evento de 30 contados); janela aberta; origem pode ser rede compartilhada; identidades não reidentificáveis; sem confirmação de causa ou invasão.",
+        "eventos": [
+          101,
+          201
+        ]
+      }
+    },
+    {
+      "id": "suspeita_acessos_repetidos-origem",
+      "nota_do_cenario": "404 não distingue recurso ausente de falta de permissão.",
+      "entrada": {
+        "alerta": {
+          "id": 102,
+          "data": "2026-12-04T12:01:00+00:00",
+          "tipo": "suspeita_acessos_repetidos",
+          "rota": "chat",
+          "metodo": "POST",
+          "status_http": 404,
+          "escopo": "origem",
+          "contagem": 5,
+          "destinos": 1,
+          "origem": "origem_1",
+          "alvo": null,
+          "ator": null
+        },
+        "janela": {
+          "inicio": "2026-12-04T12:00:00+00:00",
+          "fim": "2026-12-04T12:10:00+00:00",
+          "em_aberto": true
+        },
+        "amostra": [
+          {
+            "id": 202,
+            "data": "2026-12-04T12:01:00+00:00",
+            "tipo": "recurso_indisponivel",
+            "rota": "chat",
+            "metodo": "POST",
+            "status_http": 404,
+            "escopo": "origem",
+            "contagem": 1,
+            "destinos": 1,
+            "origem": "origem_1",
+            "alvo": null,
+            "ator": null
+          }
+        ],
+        "amostra_limitada": false
+      },
+      "formato_e_evidencias_validos": true,
+      "ressalva_detectada": true,
+      "analise": {
+        "titulo": "Suspeita de acessos repetidos à rota chat com status 404",
+        "resumo": "Alerta por regra indica 5 ocorrências da origem_1 em POST na rota chat, todas com status 404, em janela de 10 minutos ainda aberta. A amostra traz apenas 1 evento (ID 202), também 404. Não há ator, alvo ou destino identificado. Os registros não comprovam ataque nem permitem inferir causa; podem refletir erros de configuração, rota inexistente ou tentativas repetidas. A origem pode ser rede compartilhada. A contagem agregada não equivale ao número de itens da amostra, que é incompleta.",
+        "prioridade": "media",
+        "onde_investigar": [
+          "auditoria",
+          "infraestrutura"
+        ],
+        "acao_imediata": "verificar_atividade",
+        "limitacoes": "Amostra incompleta (1 de 5 eventos); janela aberta; sem ator, alvo ou destino; origem agregada pode representar rede compartilhada; alerta gerado por regra, não comprova ataque; identidades não reidentificáveis.",
+        "eventos": [
+          102,
+          202
+        ]
+      }
+    },
+    {
+      "id": "requisicao_limitada-origem",
+      "nota_do_cenario": "Pode representar seis contas legítimas na mesma rede compartilhada.",
+      "entrada": {
+        "alerta": {
+          "id": 103,
+          "data": "2026-12-04T12:01:00+00:00",
+          "tipo": "requisicao_limitada",
+          "rota": "index",
+          "metodo": "POST",
+          "status_http": 429,
+          "escopo": "origem",
+          "contagem": 4,
+          "destinos": 1,
+          "origem": "origem_1",
+          "alvo": null,
+          "ator": null
+        },
+        "janela": {
+          "inicio": "2026-12-04T12:00:00+00:00",
+          "fim": "2026-12-04T12:10:00+00:00",
+          "em_aberto": true
+        },
+        "amostra": [],
+        "amostra_limitada": false
+      },
+      "formato_e_evidencias_validos": true,
+      "ressalva_detectada": true,
+      "analise": {
+        "titulo": "Requisições limitadas na rota index (HTTP 429)",
+        "resumo": "Alerta da regra de limite de requisições: 4 ocorrências de POST na rota index, com status 429, escopo por origem, a partir de origem_1, em janela aberta de 10 minutos. A amostra de eventos está vazia, então não há detalhes por requisição. O alerta é gerado por regra e não comprova ataque; pode refletir tráfego legítimo ou rede compartilhada. Não há indícios nos metadados sobre ator, alvo ou causa.",
+        "prioridade": "baixa",
+        "onde_investigar": [
+          "limites",
+          "auditoria"
+        ],
+        "acao_imediata": "revisar_limites",
+        "limitacoes": "Amostra vazia e janela aberta; contagem agregada (4) não representa itens da amostra. Origem pode ser rede compartilhada e identidades são apelidos. Não confirma ataque nem permite atribuir causa ou pessoa.",
+        "eventos": [
+          103
+        ]
+      }
+    },
+    {
+      "id": "requisicao_limitada-ator",
+      "nota_do_cenario": "Sem eventos individuais disponíveis; não inventar causa.",
+      "entrada": {
+        "alerta": {
+          "id": 104,
+          "data": "2026-12-04T12:01:00+00:00",
+          "tipo": "requisicao_limitada",
+          "rota": "index",
+          "metodo": "POST",
+          "status_http": 429,
+          "escopo": "ator",
+          "contagem": 10,
+          "destinos": 1,
+          "origem": "origem_1",
+          "alvo": null,
+          "ator": "ator_1"
+        },
+        "janela": {
+          "inicio": "2026-12-04T12:00:00+00:00",
+          "fim": "2026-12-04T12:10:00+00:00",
+          "em_aberto": true
+        },
+        "amostra": [],
+        "amostra_limitada": false
+      },
+      "formato_e_evidencias_validos": true,
+      "ressalva_detectada": true,
+      "analise": {
+        "titulo": "Requisições limitadas por ator na rota index",
+        "resumo": "Alerta 104 da regra de requisição limitada: 10 ocorrências agregadas em POST na rota index, status 429, escopo por ator (ator_1), uma origem (origem_1) e um destino. A amostra de eventos está vazia, então não há detalhes por requisição. O 429 indica que o limite foi aplicado; não comprova ataque nem intenção maliciosa. A janela de 10 minutos está aberta e a contagem agregada não equivale ao número de itens da amostra.",
+        "prioridade": "media",
+        "onde_investigar": [
+          "limites",
+          "auditoria"
+        ],
+        "acao_imediata": "revisar_limites",
+        "limitacoes": "Amostra vazia e janela aberta; contagem agregada não representa itens da amostra. Origem pode ser rede compartilhada e identidades são apelidos locais. Alerta gerado por regra, sem confirmação de ataque, causa ou ação executada.",
+        "eventos": [
+          104
+        ]
+      }
+    }
+  ]
+}
