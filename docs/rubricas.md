@@ -7,11 +7,11 @@ Implementação, teste local e publicação são etapas distintas. Este mapa aco
 | Critério | Implementado | Evidência | O que deve acompanhar a entrega |
 | --- | --- | --- | --- |
 | Fontes fictícias oficiais | Manifestos, filtro temporal, prompt e citações | [Arquitetura](arquitetura.md), rag.py e casos de retirada | Citação literal não garante toda interpretação |
-| Base publicada com versões, vigências e gabarito | 20 PDFs e conjuntos de desenvolvimento | [Documentos](documentos.md), [20 perguntas](../avaliacao/20_perguntas_gabarito.json) | Commit/publicação; 13 perguntas novas constam da rodada final |
+| Base publicada com versões, vigências e gabarito | 20 PDFs e conjuntos de desenvolvimento | [Documentos](documentos.md), [20 perguntas](../avaliacao/20_perguntas_gabarito.json) | Commit/publicação com documentos, gabaritos e resultados; rodada mais recente com 12 novas |
 | Fonte em cada resposta | Documento, versão, cláusula, página, vigência e trecho | Metadados no histórico e testes de citações | Respostas de lacuna/pedido de dados podem ocultar fontes na tela |
 | Abstenção e humano | Lacunas, conflitos, guardas e suporte | Testes de RAG, interface e suporte | Falha técnica não conta como abstenção; não há notificação automática |
-| Regra mais recente aplicável | Seleção por cláusula e data, erratas e transições | Tests, test_base_pratica e casos históricos | Não escolher arquivo novo em conflito sem prioridade |
-| Avaliação automatizada | Casos, métricas e relatórios | [Guia de testes](testes.md) | Nova rodada12/12; conhecidas19/20 (fonte equivalente);16 anteriores16/16 e controles2/2 no reteste. Falhas originais preservadas |
+| Regra mais recente aplicável | Seleção por cláusula e data, erratas e transições | Testes de documentos/base prática e casos históricos | Não escolher arquivo novo em conflito sem prioridade |
+| Avaliação automatizada | Casos, métricas e relatórios | [Guia de testes](testes.md) | Nova rodada 12/12; conhecidas 19/20 (fonte equivalente); 16 anteriores 16/16 e controles 2/2 no reteste. Falhas originais preservadas |
 | Código, testes de manipulação e registros | Agente limitado, testes, resposta_rag e auditoria | [Segurança](seguranca.md) e [código](../ChatBot/) | Código precisa entrar na entrega; registros não são invioláveis |
 | Proteção de API/rotas e alerta com IA | Quotas, CSRF, ORM, escape, detecção e triagem | Middleware, testes de segurança, auditoria e triagem | Triagem é solicitada por administrador; infraestrutura e calibração no destino pendentes |
 
@@ -28,7 +28,7 @@ Implementação, teste local e publicação são etapas distintas. Este mapa aco
 - Nove testes adversariais não provam imunidade.
 - Testes locais não equivalem a pentest ou aprovação de produção.
 - Repetições direcionadas não transformam uma rodada antiga em 15/15.
-- As 20 perguntas manuais não foram automaticamente executadas.
+- O caderno de 20 perguntas também foi automatizado; a execução manual e a automatizada são evidências distintas.
 - Detecção por regra indica suspeita, não invasão confirmada.
 - A IA sugere ações; o operador decide e executa.
 - Carteiras DEMO não são dados pessoais do cliente.

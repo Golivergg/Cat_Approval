@@ -1,56 +1,55 @@
-# Avaliação do projeto
+# Avaliação e evidências
 
-[Projeto](../README.md) · [Como testar](../docs/testes.md) · [Painel de relatórios](relatorios/index.html)
+[Projeto](../README.md) · [Guias de teste](../docs/testes.md) · [Relatório para a banca](../docs/entrega/README.md)
 
-## Relatórios por assunto
+**Comece pelo [painel de resultados](relatorios/index.html).** Os HTMLs explicam as conclusões; os JSONs guardam casos, respostas, fontes, configuração e hashes para reprodução.
 
-| Assunto | Resultado ou conteúdo | Abrir |
-| --- | --- | --- |
-| RAG — perguntas novas | **12/12** após cálculos no servidor; gabarito fixado antes da rodada | [Avaliação atual](relatorios/rag/relatorio.html#calculos) |
-| RAG — 20 conhecidas | **19/20** na rubrica; uma fonte equivalente válida na revisão assistida | [Rodada de referência](relatorios/rag/relatorio.html) |
-| Testes manuais | Reteste 11–20 consistente; observação de encaminhamento na pergunta 19 | [Análise](relatorios/manuais/relatorio.html) |
-| Segurança e aplicação | **273/273 testes locais**, revisão, prompt injection e triagem | [Evidências](relatorios/index.html#seguranca) |
-| Produção | Configuração pronta; SQLite/Chroma e destino ainda exigem revisão | [Preparação](relatorios/producao/resultado.json) |
-| Documentos | Revisão dos **20 PDFs** e suas referências | [Revisão](relatorios/documentos/revisao.json) |
-| Dependências | Auditoria e avisos ainda registrados | [Resultado](relatorios/dependencias/resultado.json) |
+## Resultados atuais
 
-A nota automática foi preservada. A fonte alternativa foi conferida em revisão assistida por IA, sem substituir validação humana independente. As amostras não garantem correção universal ou aprovação de produção.
+| Assunto | Resultado | Leitura | Dados |
+| --- | --- | --- | --- |
+| RAG — 12 novas | **12/12**, sem ajustes durante a rodada | [Análise](relatorios/rag/relatorio.html#calculos) | [Consolidado](relatorios/rag/calculos.json) |
+| RAG — regressões | **19/20** conhecidas (fonte equivalente); **16/16 +2/2** anteriores/controles | [Mesma análise](relatorios/rag/relatorio.html#calculos) | [Mesmo consolidado](relatorios/rag/calculos.json) |
+| Aplicação | **273/273** testes locais; sem API real | [Preparação e limites](../docs/operacao.md) | [Produção](relatorios/producao/resultado.json) |
+| Manuais | Reteste 11–20 consistente, conforme relato do time | [Relato](relatorios/manuais/relatorio.html) | Sem percentual de acerto inventado |
+| Segurança | Manipulação e triagem em cenários delimitados | [Painel](relatorios/index.html#seguranca) | [Manipulação](relatorios/seguranca/prompt_injection.json), [triagem](relatorios/seguranca/triagem.json) |
+| Documentos | 20 PDFs revisados | [Base](../docs/documentos.md) | [Revisão](relatorios/documentos/revisao.json) |
+| Dependências | Avisos do Chroma permanecem | [Situação](../docs/operacao.md) | [Auditoria da preparação](relatorios/producao/resultado.json) |
 
-## Onde está cada coisa
+As notas não são somadas entre rodadas. Fonte equivalente foi considerada válida em leitura assistida por IA; a rubrica automática permanece 19/20. Não é validação humana independente nem aprovação de produção.
+
+## Organização
 
 ~~~text
 avaliacao/
-├── casos_*.json e 20_perguntas_gabarito.json
-├── README.md
+├── casos_*.json                 perguntas e critérios automatizados
+├── 20_perguntas_gabarito.json    gabarito do caderno
 └── relatorios/
-    ├── index.html              painel compacto
-    ├── indice_arquivos.json    mapa dos caminhos antigos
-    ├── rag/                   versão atual + histórico por etapa
-    ├── manuais/               relato dos testes do time
-    ├── seguranca/             testes, revisão, ataques e triagem
-    ├── documentos/            revisão documental
-    ├── dependencias/          auditoria + histórico
-    └── producao/              uma consolidação da preparação
+    ├── index.html              entrada para leitura
+    ├── rag/                    análise atual e rodadas separadas
+    ├── manuais/                observações do time
+    ├── seguranca/              manipulação, auditoria e triagem
+    ├── documentos/             revisão documental
+    ├── dependencias/           auditorias de pacotes
+    └── producao/               preparação e limites de implantação
 ~~~
 
-O histórico fica dentro de cada assunto. Em RAG, foi separado em Fusion, híbrida anterior, clareza e avaliações anteriores. [Navegar no histórico](relatorios/index.html#historico).
+Os históricos ficam dentro de cada assunto. [Mapa dos caminhos antigos](relatorios/indice_arquivos.json) preserva a rastreabilidade após a organização.
 
-## Casos e gabaritos
+## Perguntas e gabaritos
 
-- [20 perguntas e gabaritos](20_perguntas_gabarito.json) · [versão automatizada](casos_20_perguntas.json) · [caderno PDF](../output/pdf/perguntas_teste.pdf).
-- [Rodada atual:12 novas](casos_novos_financeiros.json) · [resultados consolidados](relatorios/rag/calculos.json), com regressões e tentativas separadas.
-- [Rodada anterior:16 novas à época +2 controles](casos_independentes_final.json) · [resultado original com falhas](relatorios/rag/independentes.json).
-- [Casos RAG de desenvolvimento](casos_rag.json) · [rodada anterior de 28 casos](casos_avaliacao_final.json) · [13 perguntas novas daquela rodada](casos_independentes.json).
-- [Manipulação inicial](casos_prompt_injection.json) · [manipulação ampliada](casos_prompt_injection_ampliados.json).
+- [20 perguntas](20_perguntas_gabarito.json), [casos automatizados](casos_20_perguntas.json) e [caderno PDF para teste manual](../output/pdf/perguntas_teste.pdf).
+- [12 enunciados da rodada mais recente](casos_novos_financeiros.json).
+- [16 enunciados anteriores e dois controles](casos_independentes_final.json). A rodada original com falhas continua em [independentes.json](relatorios/rag/independentes.json).
+- [Desenvolvimento](casos_rag.json), [rodada de 28 casos](casos_avaliacao_final.json) e [13 enunciados daquela rodada](casos_independentes.json).
+- Manipulação: [inicial](casos_prompt_injection.json) e [ampliada](casos_prompt_injection_ampliados.json).
 
-Os gabaritos não são indexados pelo RAG. As perguntas novas da rodada anterior já são conhecidas e não servem como conjunto reservado para futuros ajustes.
+Gabaritos e relatórios **não entram na base do RAG**. Um conjunto novo torna-se conhecido após executar; novos ajustes exigem reservar outros casos para avaliação independente do desenvolvimento.
 
-## Ler os resultados
+## Novas execuções
 
-- Separe teste manual, revisão assistida e avaliação automatizada.
-- Confira data, configuração e escopo; relatórios antigos não medem automaticamente o código atual.
-- Não some aprovações de rodadas diferentes. Falha técnica não conta como abstenção correta.
-- JSONs originais foram preservados. HTMLs tiveram navegação/apresentação ajustadas; [o mapa](relatorios/indice_arquivos.json) registra os caminhos atuais.
+Os comandos usam por padrão repeticao.json no assunto RAG e repeticao_seguranca.json, repeticao_prompt_injection.json ou repeticao_triagem.json no assunto segurança. Esses arquivos são saídas de trabalho, não substituem a evidência atual do painel.
 
+Para preservar uma execução antes de substituí-la, escolha outra saída com --saida ou consolide-a com identificação de rodada. Evite criar relatórios HTML por tentativa. [Comandos completos](../docs/testes.md).
 
-A rodada atual de 12 novas passou 12/12, sem ajustes durante a execução. As16 anteriores passaram 16/16 no reteste, com controles 2/2; agora são regressões conhecidas. O resultado anterior12/16 (leitura assistida11/16) permanece preservado. Todos os conjuntos executados passam a ser conhecidos para futuros ajustes.
+Diferencie teste automatizado, relato manual e leitura assistida. Falha técnica não conta como abstenção correta. Resultados antigos medem a configuração registrada naquela execução.

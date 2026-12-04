@@ -2127,7 +2127,7 @@
     "provedor": "PythonAnywhere",
     "plano": "gratuito",
     "usuario": "jucvfontes",
-    "status": "pacote_e_roteiro_prontos_aguardando_instalacao_no_servidor",
+    "status": "instalacao_interrompida_por_cota_de_disco",
     "confirmar": [
       "Disponibilidade de MySQL na conta.",
       "Cota livre e tamanho da instalação Linux.",
@@ -2139,6 +2139,24 @@
     "mysql_disponivel": false,
     "dominio_confirmado": false,
     "objetivo": "demonstracao_para_banca_poucos_acessos",
-    "banco_demo": "sqlite"
+    "banco_demo": "sqlite",
+    "python_confirmado": "3.13.1",
+    "pacote_enviado": true,
+    "possivel_troca_de_conta": true
+  },
+  "revisao_documentacao": {
+    "data": "2026-12-04",
+    "relatorio_atual": "docs/entrega/relatorio_projeto.docx",
+    "texto_inscricao": "docs/entrega/relatorio_projeto.txt",
+    "caracteres_com_espacos_e_quebras": 14636,
+    "paginas_conferidas": 7,
+    "links_verificados": 193,
+    "testes_finais": {
+      "passaram": 273,
+      "total": 273,
+      "codigo_chatbot_sha256": "ffcb331131fc01ec12fc23bfdf118dd341e8ea2a8ce5000935a531d823676864",
+      "duracao_segundos": 23.68
+    },
+    "observacao": "Primeira conferência272/273 por PermissionError/WinError32 na limpeza do SQLite temporário do Chroma, sem erro de asserção. Repetição completa273/273, sem mudar testes para ocultar a limpeza. Evidências anteriores preservadas."
   }
 }

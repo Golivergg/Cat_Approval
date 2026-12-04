@@ -22,10 +22,10 @@ python manage.py test ChatBot
 node ChatBot/tests/aplicacao/test_interface_limites.cjs
 ~~~
 
-Para gerar o relatório da suíte no assunto segurança:
+Para gerar uma repetição da suíte sem sobrescrever a evidência registrada:
 
 ~~~powershell
-python manage.py avaliar_seguranca --saida avaliacao/relatorios/seguranca/resultados_seguranca_repeticao.json
+python manage.py avaliar_seguranca --saida avaliacao/relatorios/seguranca/repeticao_seguranca.json
 ~~~
 
 Os arquivos agora ficam em uma única pasta:
@@ -56,8 +56,8 @@ Para repetir só alguns casos, acrescente --ids T20-05 T20-06 T20-07. Use outra 
 ## Segurança e triagem com modelo real
 
 ~~~powershell
-python manage.py avaliar_prompt_injection --usar-api --casos avaliacao/casos_prompt_injection_ampliados.json --saida avaliacao/relatorios/seguranca/prompt_injection_repeticao.json
-python manage.py avaliar_triagem --usar-api --saida avaliacao/relatorios/seguranca/triagem_repeticao.json
+python manage.py avaliar_prompt_injection --usar-api --casos avaliacao/casos_prompt_injection_ampliados.json --saida avaliacao/relatorios/seguranca/repeticao_prompt_injection.json
+python manage.py avaliar_triagem --usar-api --saida avaliacao/relatorios/seguranca/repeticao_triagem.json
 ~~~
 
 Também consomem créditos. Manipulação usa fontes controladas fornecidas ao modelo; triagem usa alertas sintéticos. Não equivalem a pentest, imunidade a ataques ou validação completa da interpretação dos logs.

@@ -57,7 +57,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('--usar-api', action='store_true')
         parser.add_argument('--casos', default='avaliacao/casos_rag.json')
-        parser.add_argument('--saida', default='avaliacao/relatorios/rag/resultados_rag.json')
+        parser.add_argument('--saida', default='avaliacao/relatorios/rag/repeticao.json')
         parser.add_argument('--ids', nargs='+', help='Repete somente os IDs indicados, sem mudar o gabarito.')
 
     def handle(self, *args, **options):

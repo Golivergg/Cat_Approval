@@ -16,7 +16,7 @@ class Command(BaseCommand):
     help = 'Executa a suíte local em banco de teste e gera relatório de segurança, sem API.'
 
     def add_arguments(self, parser):
-        parser.add_argument('--saida', default='avaliacao/relatorios/seguranca/resultados_seguranca.json')
+        parser.add_argument('--saida', default='avaliacao/relatorios/seguranca/repeticao_seguranca.json')
 
     def handle(self, *args, **options):
         raiz = Path(settings.BASE_DIR).resolve()

@@ -133,6 +133,8 @@ Fontes oficiais consultadas em 04/12/2026: [PythonAnywhere](https://help.pythona
 
 ### PythonAnywhere — conta gratuita
 
+**Estado atual: ZIP enviado e Python 3.13.1 confirmado; instalação interrompida por cota de disco.** O time poderá usar outra conta. Os caminhos abaixo são o exemplo da conta inicial e precisam acompanhar o usuário/domínio definitivo.
+
 **Objetivo confirmado: demonstração para a banca, com poucos acessos.** Conta: jucvfontes, sem MySQL. Vamos usar SQLite para a demonstração, mantendo DEBUG desativado, HTTPS, permissões e quotas. Isso não valida SQLite/Chroma no filesystem da hospedagem para uso contínuo. Domínio/região ainda devem ser conferidos na aba Web.
 
 O pacote local tmp/deploy/Cat_Approval_demo.zip contém código de execução, estáticos, traduções e os 20 PDFs oficiais com manifestos. Não contém .env, banco pessoal, vetores, .venv, histórico de chats ou relatórios. É pacote para executar a demonstração; o repositório completo continua sendo a entrega de código, testes e avaliações.

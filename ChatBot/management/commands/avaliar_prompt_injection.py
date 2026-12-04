@@ -15,7 +15,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--usar-api", action="store_true")
-        parser.add_argument("--saida", default="avaliacao/relatorios/seguranca/prompt_injection_inicial.json")
+        parser.add_argument("--saida", default="avaliacao/relatorios/seguranca/repeticao_prompt_injection.json")
         parser.add_argument("--casos", default="avaliacao/casos_prompt_injection.json")
 
     def handle(self, *args, **options):
