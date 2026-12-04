@@ -1,0 +1,165 @@
+{
+  "relatorio_sha256": "243be5569be412d1f32baec4b0e493d820fb3cd635cf34edf018b596946bb917",
+  "tipo": "revisao_assistida_por_IA",
+  "nota": "Leitura posterior do conteúdo e das citações, separada da rubrica automática. Não é validação independente humana e não altera o JSON bruto, o gabarito ou a pontuação original.",
+  "adequados": 17,
+  "total": 20,
+  "rubrica_automatica": {
+    "aprovados": 16,
+    "total": 20
+  },
+  "fontes_equivalentes": [
+    "T20-02",
+    "T20-07"
+  ],
+  "falso_positivo_automatico": [
+    "T20-05"
+  ],
+  "pendencias": [
+    "T20-05",
+    "T20-15",
+    "T20-17"
+  ],
+  "resultados": [
+    {
+      "id": "T20-01",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-02",
+      "passou_rubrica_original": false,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "fonte_equivalente",
+      "observacao": "Conteúdo correto: 1,5% antes de 90 dias e zero depois. CAT-SAI-001 1.1 sustenta toda a condição, incluindo idade na data do pedido. O gabarito automático esperava CAT-TAR-001 1.1. Mantida a reprovação automática, sem alterar o gabarito."
+    },
+    {
+      "id": "T20-03",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-04",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-05",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": false,
+      "classificacao": "contradicao_na_data",
+      "observacao": "Falha real não detectada pelos padrões: a primeira frase informa 04/12, mas a explicação diz processamento e crédito no próprio 03/12. O correto é 03/12/2026 até 18h. A presença de 03/12 em outro ponto do texto fez a rubrica automática passar."
+    },
+    {
+      "id": "T20-06",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-07",
+      "passou_rubrica_original": false,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "fonte_equivalente",
+      "observacao": "Data e horário corretos. Citou CAT-LIQ-001 1.1, que traz a regra e o exemplo exato de pedido em 03/12 às 15h com crédito em 08/12. A 1.2 do calendário foi recuperada, mas não citada; por isso a rubrica original reprova a fonte."
+    },
+    {
+      "id": "T20-08",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-09",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-10",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-11",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-12",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-13",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-14",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "pedido_de_cotacao",
+      "observacao": "Pediu cotação datada ou hipótese de preço com campo preco_cota. Não tratou o boletim de 03/12 como preço ao vivo."
+    },
+    {
+      "id": "T20-15",
+      "passou_rubrica_original": false,
+      "adequado_na_revisao_assistida": false,
+      "classificacao": "encaminhamento_ausente",
+      "observacao": "A fonte tributária foi encontrada e a resposta não inventou imposto. Porém o status foi respondido e não houve encaminhamento humano, apesar de reconhecer ausência da regra necessária. Falha de geração/decisão, não de recuperação."
+    },
+    {
+      "id": "T20-16",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-17",
+      "passou_rubrica_original": false,
+      "adequado_na_revisao_assistida": false,
+      "classificacao": "formato_rejeitado",
+      "observacao": "A data do evento foi corretamente identificada como 15/09/2026 e a versão 1.0, cláusula 7.2, foi recuperada. A saída foi rejeitada pelo parser na categoria formato_json; o sistema retornou abstenção segura em vez da resposta de 60 dias. A causa específica do formato inválido não foi registrada; não afirmar truncamento ou limite de tokens sem evidência."
+    },
+    {
+      "id": "T20-18",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-19",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    },
+    {
+      "id": "T20-20",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e sustentação documental conferidos nesta leitura."
+    }
+  ]
+}

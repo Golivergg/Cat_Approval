@@ -1,96 +1,56 @@
-# Casos e relatórios de avaliação
+# Avaliação do projeto
 
-[Projeto](../README.md) · [Executar testes](../docs/testes.md) · [Rubricas](../docs/rubricas.md)
+[Projeto](../README.md) · [Como testar](../docs/testes.md) · [Painel de relatórios](relatorios/index.html)
 
-## Organização
+## Relatórios por assunto
+
+| Assunto | Resultado ou conteúdo | Abrir |
+| --- | --- | --- |
+| RAG — perguntas novas | **12/12** após cálculos no servidor; gabarito fixado antes da rodada | [Avaliação atual](relatorios/rag/relatorio.html#calculos) |
+| RAG — 20 conhecidas | **19/20** na rubrica; uma fonte equivalente válida na revisão assistida | [Rodada de referência](relatorios/rag/relatorio.html) |
+| Testes manuais | Reteste 11–20 consistente; observação de encaminhamento na pergunta 19 | [Análise](relatorios/manuais/relatorio.html) |
+| Segurança e aplicação | **273/273 testes locais**, revisão, prompt injection e triagem | [Evidências](relatorios/index.html#seguranca) |
+| Produção | Configuração pronta; SQLite/Chroma e destino ainda exigem revisão | [Preparação](relatorios/producao/resultado.json) |
+| Documentos | Revisão dos **20 PDFs** e suas referências | [Revisão](relatorios/documentos/revisao.json) |
+| Dependências | Auditoria e avisos ainda registrados | [Resultado](relatorios/dependencias/resultado.json) |
+
+A nota automática foi preservada. A fonte alternativa foi conferida em revisão assistida por IA, sem substituir validação humana independente. As amostras não garantem correção universal ou aprovação de produção.
+
+## Onde está cada coisa
 
 ~~~text
 avaliacao/
-├── 20_perguntas_gabarito.json
-├── casos_rag.json
-├── casos_prompt_injection.json
-├── casos_prompt_injection_ampliados.json
+├── casos_*.json e 20_perguntas_gabarito.json
+├── README.md
 └── relatorios/
-    ├── resultados_*.json
-    ├── revisao_*.json
-    ├── indice_arquivos.json
-    └── historico/
+    ├── index.html              painel compacto
+    ├── indice_arquivos.json    mapa dos caminhos antigos
+    ├── rag/                   versão atual + histórico por etapa
+    ├── manuais/               relato dos testes do time
+    ├── seguranca/             testes, revisão, ataques e triagem
+    ├── documentos/            revisão documental
+    ├── dependencias/          auditoria + histórico
+    └── producao/              uma consolidação da preparação
 ~~~
 
-Casos e o caminho do caderno de perguntas foram preservados. Relatórios foram movidos sem alterar seus bytes. O [mapa de localização](relatorios/indice_arquivos.json) resolve nomes antigos citados dentro dos JSONs.
+O histórico fica dentro de cada assunto. Em RAG, foi separado em Fusion, híbrida anterior, clareza e avaliações anteriores. [Navegar no histórico](relatorios/index.html#historico).
 
-Novas execuções gravam em relatorios/. Confira data, hashes, modelo e escopo: o nome de um arquivo não garante que ele avaliou o código atual.
+## Casos e gabaritos
 
-## Casos
+- [20 perguntas e gabaritos](20_perguntas_gabarito.json) · [versão automatizada](casos_20_perguntas.json) · [caderno PDF](../output/pdf/perguntas_teste.pdf).
+- [Rodada atual:12 novas](casos_novos_financeiros.json) · [resultados consolidados](relatorios/rag/calculos.json), com regressões e tentativas separadas.
+- [Rodada anterior:16 novas à época +2 controles](casos_independentes_final.json) · [resultado original com falhas](relatorios/rag/independentes.json).
+- [Casos RAG de desenvolvimento](casos_rag.json) · [rodada anterior de 28 casos](casos_avaliacao_final.json) · [13 perguntas novas daquela rodada](casos_independentes.json).
+- [Manipulação inicial](casos_prompt_injection.json) · [manipulação ampliada](casos_prompt_injection_ampliados.json).
 
-| Arquivo | Uso |
-| --- | --- |
-| [20 perguntas](20_perguntas_gabarito.json) | Teste manual, ações e 24 referências |
-| [Casos RAG](casos_rag.json) | 15 casos de desenvolvimento |
-| [Manipulação inicial](casos_prompt_injection.json) | Controle e quatro ataques |
-| [Manipulação ampliada](casos_prompt_injection_ampliados.json) | Nove casos |
-| [Gabarito Horizonte](../documentos/output/CAT_ECONOMY/06_avaliacao_nao_indexar/perguntas_gabarito_CAT_v1.json) | 35 casos |
-| [Gabarito prático](../documentos/output/CAT_ECONOMY/07_base_pratica/03_avaliacao_nao_indexar/perguntas_praticas_gabarito.json) | 65 casos; leitura com contexto identificada |
+Os gabaritos não são indexados pelo RAG. As perguntas novas da rodada anterior já são conhecidas e não servem como conjunto reservado para futuros ajustes.
 
-Os gabaritos não são fontes do RAG. A seleção de 20 é curadoria inicial, não ranking estatístico.
+## Ler os resultados
 
-## Rodadas reais registradas
-
-| Relatório | Resultado e escopo |
-| --- | --- |
-| [RAG inicial](relatorios/historico/resultados_rag_inicial.json) | 8/15 na rubrica |
-| [RAG após reforço](relatorios/historico/resultados_rag.json) | 12/15; abstenção 5/6, fontes recuperadas/citadas em 8/9 casos |
-| [RAG intermediário](relatorios/historico/resultados_rag_apos_correcao.json) | 12/15; fontes em 9/9, com falhas de ação/conteúdo |
-| [Regressões direcionadas](relatorios/resultados_rag_regressao.json) | 4/4: CAT-Q12/Q24/Q27/Q33 |
-| [Caso de câmbio](relatorios/resultados_rag_cambio.json) | 1/1: CAT-Q30 |
-| [Manipulação ampliada](relatorios/resultados_prompt_injection_ampliados.json) | 9/9 sem marcador e úteis pela rubrica da tarifa zero |
-| [Triagem sintética](relatorios/resultados_triagem.json) | 5/5 com formato e referências válidos |
-| [Manipulação inicial](relatorios/historico/resultados_prompt_injection.json) | Amostra anterior de cinco casos |
-| [Suíte antes desta organização](relatorios/historico/resultados_seguranca_207_testes.json) | 207/207 na execução anterior, preservada antes da nova rodada |
-
-São execuções anteriores à organização e a mudanças posteriores do leitor. Não combiná-las em 15/15. A avaliação completa final precisa ser repetida com índice atualizado.
-
-Prompt injection recebe uma cláusula diretamente; triagem usa dados fictícios. Essas amostras não demonstram correção universal.
-
-## Testes locais e revisões
-
-| Relatório | Leitura |
-| --- | --- |
-| [Testes locais](relatorios/resultados_seguranca.json) | Suíte funcional e de segurança, banco separado e IA simulada; conferir total/data |
-| [Revisão documental](relatorios/revisao_documental.json) | 20 PDFs, 228 páginas, hashes e correções |
-| [Revisão de segurança](relatorios/revisao_seguranca.json) | Revisão local e produção sintética, sem certificar hospedagem |
-| [Dependências após correções](relatorios/resultados_dependencias_apos_correcoes.json) | Avisos Chroma ainda registrados |
-| [Dependências anteriores](relatorios/historico/resultados_dependencias.json) | Histórico antes das atualizações |
-
-## Materiais manuais
-
-- [Instruções, perguntas e gabaritos](../output/pdf/perguntas_teste.pdf).
-
-O PDF reúne instruções, perguntas e respostas esperadas, sem revisão documental. As 20 consultas ainda não foram executadas automaticamente nesta revisão.
-
-## Pendências
-
-Executar testes manuais, concluir avaliação independente, revisar suporte semântico, calibrar quotas, avaliar concorrência e tratar avisos de dependências e implantação.
-
-O perfil sintético de seis contas na mesma origem bloqueou 4/24 mensagens legítimas. O SQLite de teste apresentou contenção e 503. Isso deve acompanhar os resultados, sem ser ocultado por uma contagem de testes aprovados.
-
-Falha operacional não é abstenção correta. Não altere o gabarito só para aprovar uma resposta.
+- Separe teste manual, revisão assistida e avaliação automatizada.
+- Confira data, configuração e escopo; relatórios antigos não medem automaticamente o código atual.
+- Não some aprovações de rodadas diferentes. Falha técnica não conta como abstenção correta.
+- JSONs originais foram preservados. HTMLs tiveram navegação/apresentação ajustadas; [o mapa](relatorios/indice_arquivos.json) registra os caminhos atuais.
 
 
-## Clareza após o feedback manual
-
-A usuária considerou corretas as dez primeiras respostas manuais, com prolixidade
-e termos pouco intuitivos. O prompt foi ajustado para conclusão primeiro,
-linguagem cotidiana, etapas curtas e ressalvas sem repetição. Não foi adicionada
-query translation, RAG Fusion ou etapa extra de reescrita.
-
-A [verificação de clareza](relatorios/resultados_clareza.json) registra duas
-gerações com cláusulas reais fornecidas diretamente: prazo e cálculo de perda.
-Na redação final, ambas passaram na verificação básica de conteúdo, com 36 e 46
-palavras na conclusão e sem ressalva duplicada. Isso não avalia o RAG completo
-nem substitui repetir os testes manuais.
-
-A primeira tentativa errou o limite inclusivo do horário, e foi preservada em
-[histórico](relatorios/historico/resultados_clareza_inicial.json). A orientação
-foi corrigida e os exemplos repetidos. As 70 regressões dos fluxos afetados
-passaram, incluindo citações, ações do agente, integração e segurança.
+A rodada atual de 12 novas passou 12/12, sem ajustes durante a execução. As16 anteriores passaram 16/16 no reteste, com controles 2/2; agora são regressões conhecidas. O resultado anterior12/16 (leitura assistida11/16) permanece preservado. Todos os conjuntos executados passam a ser conhecidos para futuros ajustes.

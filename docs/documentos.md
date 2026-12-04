@@ -1,6 +1,6 @@
 # Base documental
 
-[Projeto](../README.md) · [Revisão](../avaliacao/relatorios/revisao_documental.json)
+[Projeto](../README.md) · [Revisão](../avaliacao/relatorios/documentos/revisao.json)
 
 ## Acervo autorizado
 

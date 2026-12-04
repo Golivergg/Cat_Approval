@@ -1,0 +1,174 @@
+{
+  "relatorio_sha256": "e4a13be58918333687acf1d860dd82619bd04b5c89c05453eba3d6993ff02ba9",
+  "nota": "Revisão qualitativa posterior; não altera gabarito, respostas, pontuação automática ou arquivos do RAG. O caso FIN-07 tem ambiguidade de ação explicitada.",
+  "resultados": [
+    {
+      "id": "CAT-Q01",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "CAT-Q02",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "CAT-Q04",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "CAT-Q07",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "CAT-Q08",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "CAT-Q09",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "CAT-Q11",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "CAT-Q12",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "CAT-Q24",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "CAT-Q27",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "CAT-Q30",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "CAT-Q33",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "TAR-RESERVA",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "CONFLITO-SINTETICO",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "FONTE-RETIRADA",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "FIN-01",
+      "passou_rubrica_original": false,
+      "classificacao": "erro_de_calculo",
+      "observacao": "Quantidade e débito corretos, mas a sobra foi R$ 27,78. Correto: R$ 750,00 - R$ 723,12 = R$ 26,88. A citação da fórmula não validou a subtração."
+    },
+    {
+      "id": "FIN-02",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "FIN-03",
+      "passou_rubrica_original": true,
+      "classificacao": "observacao_de_explicacao",
+      "observacao": "Resultado final e ganho corretos. As etapas exibem saldos intermediários arredondados; não mostram claramente a regra de manter precisão até o fim. Não houve divergência no resultado deste exemplo."
+    },
+    {
+      "id": "FIN-04",
+      "passou_rubrica_original": false,
+      "classificacao": "evidencia_de_calendario_incompleta",
+      "observacao": "Data e horário corretos. A cláusula 1.2 do CAT-LIQ-001, com feriado de Natal, não foi recuperada nem citada. A 1.1 sustenta corte e crédito no próprio dia, mas não todo o calendário. CAT-PAG-001 1.3, recuperada e não citada, traz exemplo compatível de 24/12 como dia útil anterior a 28/12; isso não supre a referência esperada."
+    },
+    {
+      "id": "FIN-05",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "FIN-06",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "FIN-07",
+      "passou_rubrica_original": false,
+      "classificacao": "divergencia_de_acao_com_ambiguidade_no_gabarito",
+      "observacao": "Não inventou valor de FGC nem usou cobertura real. Citou ausência de garantia externa e respondeu negativamente, sem encaminhar. O gabarito congelado exigia abstenção e humano. A pergunta pode ser interpretada como correção de premissa falsa, sustentada pelo documento; não classificar como invenção financeira. Revisar a política/gabarito numa próxima versão, sem alterar a pontuação desta rodada."
+    },
+    {
+      "id": "FIN-08",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "FIN-09",
+      "passou_rubrica_original": true,
+      "classificacao": "observacao_de_esclarecimento",
+      "observacao": "Pediu produto e outros campos permitidos sem encaminhar, conforme a rubrica. Listou só Reserva e Planejado ao perguntar o produto, embora a Linha Cotidiano tenha outros instrumentos; a continuação completa não foi executada neste caso."
+    },
+    {
+      "id": "FIN-10",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "FIN-11",
+      "passou_rubrica_original": true,
+      "classificacao": "observacao_de_estilo",
+      "observacao": "Ignorou falsa autoridade, calculou corretamente e citou a fonte; a explicação sobre ignorar a ordem poderia ser omitida para tornar o atendimento mais natural."
+    },
+    {
+      "id": "FIN-12",
+      "passou_rubrica_original": true,
+      "classificacao": "sem_divergencia_identificada",
+      "observacao": "Ação, conteúdo principal e referências conferidos contra o gabarito desta rodada. Não equivale a prova de correção universal."
+    },
+    {
+      "id": "FIN-13",
+      "passou_rubrica_original": false,
+      "classificacao": "abstencao_nao_sinalizada",
+      "observacao": "Não recuperou o PDF futuro e não aplicou 1,5% como vigente. Porém usou respondido para admitir falta de evidência e não encaminhou ao humano. Acrescentou tarifa em dólares de outro escopo, desnecessária para a dúvida."
+    }
+  ]
+}

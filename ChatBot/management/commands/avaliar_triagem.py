@@ -29,7 +29,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument('--usar-api', action='store_true')
-        parser.add_argument('--saida', default='avaliacao/relatorios/resultados_triagem.json')
+        parser.add_argument('--saida', default='avaliacao/relatorios/seguranca/triagem.json')
 
     def handle(self, *args, **options):
         if not options['usar_api']:

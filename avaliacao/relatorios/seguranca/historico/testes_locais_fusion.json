@@ -1,0 +1,12 @@
+{
+  "executado_em": "2026-12-04T11:47:02.520472-03:00",
+  "comando": "python manage.py test ChatBot --noinput",
+  "testes": 229,
+  "aprovados": 229,
+  "falhas": 0,
+  "duracao_segundos_reportada": 121.263,
+  "system_check": "sem problemas",
+  "api_real": false,
+  "rag_py_sha256": "0b18cd12d34630ddaa4d187b4f012efac3e6a26d5e3fd8f9b863dfc40aa1d425",
+  "nota": "Suíte local em banco separado, modelos simulados. Não representa taxa de acerto das vinte consultas com modelo real."
+}

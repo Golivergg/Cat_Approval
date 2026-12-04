@@ -1,0 +1,16 @@
+{
+  "executado_em": "2026-12-04T12:13:11.440544-03:00",
+  "comando": "python manage.py test ChatBot --noinput",
+  "testes": 234,
+  "aprovados": 234,
+  "falhas": 0,
+  "duracao_segundos_reportada": 92.55,
+  "api_real": false,
+  "interface": "node ChatBot/test_interface_limites.cjs: passou; 429 e polling/Retry-After",
+  "integracao_git": {
+    "commit": "8202893",
+    "alteracoes_locais_reaplicadas": true,
+    "stash_seguranca_mantido": true
+  },
+  "rag_py_sha256": "7d81771c5c1fca855ff6fb2a654085c02fae8c1de23e976ae4fcbc00094d43e8"
+}

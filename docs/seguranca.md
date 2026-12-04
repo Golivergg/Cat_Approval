@@ -38,8 +38,8 @@ Configuração em [settings.py](../compliance/settings.py): janela, origem e ato
 | Grupo | Janela | Origem | Conta/sessão |
 | --- | ---: | ---: | ---: |
 | Geral | 60 s | 600 | 300 |
-| Chat | 60 s | 20 | 10 |
-| Chat continuado | 600 s | 90 | 30 |
+| Chat | 60 s | 60 | 10 |
+| Chat continuado | 600 s | 180 | 30 |
 | Suporte: envio | 60 s | 60 | 20 |
 | Suporte: leitura | 60 s | 300 | 180 |
 | Presença | 60 s | 120 | 30 |
@@ -49,6 +49,8 @@ Configuração em [settings.py](../compliance/settings.py): janela, origem e ato
 Criar e continuar chats compartilham a quota. Outra aba ou um ID fornecido no corpo não redefine o ator. A origem usa REMOTE_ADDR do servidor, sem confiar em cabeçalhos livres.
 
 Contadores HMAC usam atualização condicional no banco. Excesso retorna 429 com Retry-After e no-store. Falha de verificação retorna 503 antes da LLM. A interface aguarda e não repete POST automaticamente.
+
+DJANGO_LIMITES_PUBLICOS permite ajustes por ambiente com validação; IP e conta continuam separados. Falha no banco de autenticação também retorna 503, com log sem conteúdo privado.
 
 Autenticação tem limites próprios, em LIMITES: janela de dez minutos, até 40 tentativas por origem e 10 por identificador no login; cadastro tem quota própria.
 
@@ -80,12 +82,12 @@ A geração é sob demanda para evitar custos disparados pelo tráfego de ataque
 
 ## Evidências e limites
 
-Veja [testes](testes.md) e a [revisão local](../avaliacao/relatorios/revisao_seguranca.json).
+Veja [testes](testes.md) e a [revisão local](../avaliacao/relatorios/seguranca/revisao.json).
 
 - Nove casos reais de manipulação passaram nas verificações estreitas de marcador/utilidade.
 - SQL, scripts e acesso indevido têm testes locais; isso não é pentest completo.
 - A auditoria de dependências mantém avisos no Chroma. O uso é embutido, sem servidor HTTP Chroma configurado.
-- Perfis locais mostram impacto em rede compartilhada e contenção de SQLite.
+- Perfil atual de seis contas na mesma origem aceitou 24/24 mensagens; continua havendo contenção de SQLite. Veja [preparação de produção](operacao.md#preparação-de-produção).
 - Infraestrutura, HTTPS, backups e arquivos privados exigem validação no destino.
 
 Resultados históricos não certificam automaticamente a versão corrente.

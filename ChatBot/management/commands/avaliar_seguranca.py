@@ -16,7 +16,7 @@ class Command(BaseCommand):
     help = 'Executa a suíte local em banco de teste e gera relatório de segurança, sem API.'
 
     def add_arguments(self, parser):
-        parser.add_argument('--saida', default='avaliacao/relatorios/resultados_seguranca.json')
+        parser.add_argument('--saida', default='avaliacao/relatorios/seguranca/resultados_seguranca.json')
 
     def handle(self, *args, **options):
         raiz = Path(settings.BASE_DIR).resolve()
@@ -51,7 +51,7 @@ class Command(BaseCommand):
         falhas = Executor(verbosity=1, interactive=False, buffer=True).run_tests(['ChatBot'])
         grupos = {}
         for item in itens:
-            modulo = item['teste'].split('.')[1]
+            modulo = item['teste'].rsplit('.', 2)[0]
             grupo = grupos.setdefault(modulo, {'passaram': 0, 'total': 0})
             grupo['total'] += 1
             grupo['passaram'] += item['status'] == 'passou'

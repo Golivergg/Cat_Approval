@@ -1,0 +1,138 @@
+{
+  "tipo": "revisao_assistida_por_IA",
+  "nota": "Não é validação humana independente; conteúdo principal conferido sem alterar gabarito ou nota bruta. Perguntas conhecidas de desenvolvimento, não avaliação cega.",
+  "relatorio_sha256": "2b0d6e5dd87c45019f65ece6d044276da02bdcc8ef80cfee12dafae618bfeddd",
+  "automatico": {
+    "numerador": 19,
+    "denominador": 20
+  },
+  "conteudo_principal_na_leitura_assistida": {
+    "numerador": 20,
+    "denominador": 20
+  },
+  "fontes_equivalentes": [
+    "T20-02"
+  ],
+  "resultados": [
+    {
+      "id": "T20-01",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-02",
+      "passou_rubrica_original": false,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Fonte equivalente: CAT-SAI-001 1.1 documenta desconto e idade do lote. O gabarito exige CAT-TAR-001 1.1; reprovação automática preservada."
+    },
+    {
+      "id": "T20-03",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Valores e hipóteses corretos. A expressão adicional dia seguinte pode ser mais precisa como próximo dia útil de cotização; não altera os números solicitados neste cenário."
+    },
+    {
+      "id": "T20-04",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-05",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Cálculo determinístico com corte/prazo/calendário extraídos das cláusulas vigentes; data e citações conferidas. Não dependeu da LLM para decidir a data."
+    },
+    {
+      "id": "T20-06",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Cálculo determinístico com corte/prazo/calendário extraídos das cláusulas vigentes; data e citações conferidas. Não dependeu da LLM para decidir a data."
+    },
+    {
+      "id": "T20-07",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Cálculo determinístico com corte/prazo/calendário extraídos das cláusulas vigentes; data e citações conferidas. Não dependeu da LLM para decidir a data."
+    },
+    {
+      "id": "T20-08",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-09",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-10",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-11",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-12",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-13",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-14",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-15",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-16",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-17",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-18",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-19",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    },
+    {
+      "id": "T20-20",
+      "passou_rubrica_original": true,
+      "adequado_no_conteudo_principal": true,
+      "observacao": "Conteúdo principal, ação e sustentação conferidos nesta leitura."
+    }
+  ]
+}

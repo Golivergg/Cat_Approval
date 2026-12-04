@@ -7,20 +7,20 @@ Implementação, teste local e publicação são etapas distintas. Este mapa aco
 | Critério | Implementado | Evidência | O que deve acompanhar a entrega |
 | --- | --- | --- | --- |
 | Fontes fictícias oficiais | Manifestos, filtro temporal, prompt e citações | [Arquitetura](arquitetura.md), rag.py e casos de retirada | Citação literal não garante toda interpretação |
-| Base publicada com versões, vigências e gabarito | 20 PDFs e conjuntos de desenvolvimento | [Documentos](documentos.md), [20 perguntas](../avaliacao/20_perguntas_gabarito.json) | Commit/publicação e conjunto reservado final |
+| Base publicada com versões, vigências e gabarito | 20 PDFs e conjuntos de desenvolvimento | [Documentos](documentos.md), [20 perguntas](../avaliacao/20_perguntas_gabarito.json) | Commit/publicação; 13 perguntas novas constam da rodada final |
 | Fonte em cada resposta | Documento, versão, cláusula, página, vigência e trecho | Metadados no histórico e testes de citações | Respostas de lacuna/pedido de dados podem ocultar fontes na tela |
 | Abstenção e humano | Lacunas, conflitos, guardas e suporte | Testes de RAG, interface e suporte | Falha técnica não conta como abstenção; não há notificação automática |
 | Regra mais recente aplicável | Seleção por cláusula e data, erratas e transições | Tests, test_base_pratica e casos históricos | Não escolher arquivo novo em conflito sem prioridade |
-| Avaliação automatizada | Casos, métricas e relatórios | [Guia de testes](testes.md) | Padrões textuais aproximam acerto; avaliação final independente pendente |
+| Avaliação automatizada | Casos, métricas e relatórios | [Guia de testes](testes.md) | Nova rodada12/12; conhecidas19/20 (fonte equivalente);16 anteriores16/16 e controles2/2 no reteste. Falhas originais preservadas |
 | Código, testes de manipulação e registros | Agente limitado, testes, resposta_rag e auditoria | [Segurança](seguranca.md) e [código](../ChatBot/) | Código precisa entrar na entrega; registros não são invioláveis |
-| Proteção de API/rotas e alerta com IA | Quotas, CSRF, ORM, escape, detecção e triagem | Middleware, testes de segurança, auditoria e triagem | Triagem é solicitada por administrador; infraestrutura e calibração pendentes |
+| Proteção de API/rotas e alerta com IA | Quotas, CSRF, ORM, escape, detecção e triagem | Middleware, testes de segurança, auditoria e triagem | Triagem é solicitada por administrador; infraestrutura e calibração no destino pendentes |
 
 ## Por nível
 
 | Nível | Componentes existentes | Fechamento |
 | --- | --- | --- |
 | Fácil | Chat, fontes, 20 perguntas e suporte | Testes manuais e publicação em link |
-| Médio | Busca documental, citações, abstenção e avaliação automatizada | Rodada final completa e reprodução por outra pessoa |
+| Médio | Busca documental, citações, abstenção e avaliação automatizada | Rodadas completas executadas; conferir a fonte equivalente da rodada atual e reproduzir por outra pessoa |
 | Difícil | Defesas, versionamento, rastreabilidade, limites, detecção e triagem com IA | Revisão dos limites conhecidos, ambiente publicado e alinhamento da triagem sob demanda com a banca |
 
 ## Cuidados na apresentação

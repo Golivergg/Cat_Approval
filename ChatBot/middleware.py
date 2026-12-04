@@ -95,16 +95,16 @@ class LimiteAutenticacaoMiddleware:
         segundos = int(agora.timestamp())
         espera = JANELA_SEGUNDOS - segundos % JANELA_SEGUNDOS
         expira_em = datetime.fromtimestamp(segundos + espera, tz=UTC)
-        LimiteAutenticacao.objects.filter(expira_em__lte=agora).delete()
-
-        ip = request.META.get('REMOTE_ADDR', '')
-        permitida = _registrar_tentativa(rota, 'ip', ip, expira_em, limite_ip)
-        if permitida and campo:
-            identificador = request.POST.get(campo, '').strip().casefold()
-            if identificador and len(identificador) <= 254:
-                permitida = _registrar_tentativa(
-                    rota, 'conta', identificador, expira_em, limite_conta,
-                )
+        try:
+            with transaction.atomic():
+                permitida = _registrar_tentativa(rota, 'ip', origem_da_requisicao(request), expira_em, limite_ip, limpar_antes=agora)
+                if permitida and campo:
+                    identificador = request.POST.get(campo, '').strip().casefold()
+                    if identificador and len(identificador) <= 254:
+                        permitida = _registrar_tentativa(rota, 'conta', identificador, expira_em, limite_conta)
+        except DatabaseError as falha:
+            logger.error('Limite de autenticação indisponível (%s).', type(falha).__name__)
+            return LimiteRequisicoesMiddleware._resposta(request, 503, 5, _('Serviço temporariamente indisponível. Tente novamente em instantes.'))
         if permitida:
             return None
 

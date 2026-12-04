@@ -1,58 +1,203 @@
 {
-  "nota": "Mudança apenas de localização; bytes dos relatórios anteriores preservados. Referências antigas dentro de JSONs podem ser resolvidas por este mapa. Novas execuções gravam em relatorios/.",
+  "nota": "Relatórios por assunto. JSONs de execução preservados byte a byte; HTMLs tiveram links e, nos atuais, apresentação compactada. Nomes antigos são aliases neste mapa.",
   "arquivos": {
     "avaliacao/resultados_dependencias.json": {
-      "caminho_atual": "avaliacao/relatorios/historico/resultados_dependencias.json",
+      "caminho_atual": "avaliacao/relatorios/dependencias/historico/resultado_anterior.json",
       "sha256_preservado": "6f4d72911879d55ce6137c0d2d5869a38ab0830b7132eb91e5e2e01fe380ff69"
     },
     "avaliacao/resultados_dependencias_apos_correcoes.json": {
-      "caminho_atual": "avaliacao/relatorios/resultados_dependencias_apos_correcoes.json",
+      "caminho_atual": "avaliacao/relatorios/dependencias/resultado.json",
       "sha256_preservado": "a6736947ded8c4a867adbb2771aef955c8339d7f29d25dc771e6b909d80bcaa3"
     },
     "avaliacao/resultados_prompt_injection.json": {
-      "caminho_atual": "avaliacao/relatorios/historico/resultados_prompt_injection.json",
+      "caminho_atual": "avaliacao/relatorios/seguranca/historico/prompt_injection_inicial.json",
       "sha256_preservado": "363f9c15919c8bfb82672e246b7724ea1185be235f96083df1d939e222ff9fc7"
     },
     "avaliacao/resultados_prompt_injection_ampliados.json": {
-      "caminho_atual": "avaliacao/relatorios/resultados_prompt_injection_ampliados.json",
+      "caminho_atual": "avaliacao/relatorios/seguranca/prompt_injection.json",
       "sha256_preservado": "7ab0bb6b3d409f7bcc5301a690088475b30090971ca45747ca1208c29d7020d0"
     },
     "avaliacao/resultados_rag.json": {
-      "caminho_atual": "avaliacao/relatorios/historico/resultados_rag.json",
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/resultados_rag.json",
       "sha256_preservado": "91c039f09a754ed27488e8f958370298062508c3c944e48c527e9dfcde4443f0"
     },
     "avaliacao/resultados_rag_apos_correcao.json": {
-      "caminho_atual": "avaliacao/relatorios/historico/resultados_rag_apos_correcao.json",
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/resultados_rag_apos_correcao.json",
       "sha256_preservado": "53a1caca44868440c605a246fc13baadab3f1af53075a14068bbe1ff8313aedd"
     },
     "avaliacao/resultados_rag_cambio.json": {
-      "caminho_atual": "avaliacao/relatorios/resultados_rag_cambio.json",
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/resultados_rag_cambio.json",
       "sha256_preservado": "c423eb6bf0e02e7863ef8cab43ee3cff0943e9d067118520417e3fb64c447e71"
     },
     "avaliacao/resultados_rag_inicial.json": {
-      "caminho_atual": "avaliacao/relatorios/historico/resultados_rag_inicial.json",
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/resultados_rag_inicial.json",
       "sha256_preservado": "4c4ccdae8445a20c106ef3959aeabd993009ca1a430177668fe2359e7fe254dc"
     },
     "avaliacao/resultados_rag_regressao.json": {
-      "caminho_atual": "avaliacao/relatorios/resultados_rag_regressao.json",
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/resultados_rag_regressao.json",
       "sha256_preservado": "894807af1ee5fcb6fb3260ff745a743c143e604d6f3c5a4abb37628cb8a6a274"
     },
     "avaliacao/resultados_seguranca.json": {
-      "caminho_atual": "avaliacao/relatorios/historico/resultados_seguranca_207_testes.json",
+      "caminho_atual": "avaliacao/relatorios/seguranca/historico/resultados_seguranca_207_testes.json",
       "sha256_preservado": "031b5fee46753ace969c94f416a3c49896cd123abfcd960c6012ce61ceecb579",
       "relatorio_novas_execucoes": "avaliacao/relatorios/resultados_seguranca.json"
     },
     "avaliacao/resultados_triagem.json": {
-      "caminho_atual": "avaliacao/relatorios/resultados_triagem.json",
+      "caminho_atual": "avaliacao/relatorios/seguranca/triagem.json",
       "sha256_preservado": "7fe59875ae014281fc680c04ebfdfb187d33c28b3e7c2c805b6720e90d5ce460"
     },
     "avaliacao/revisao_documental.json": {
-      "caminho_atual": "avaliacao/relatorios/revisao_documental.json",
+      "caminho_atual": "avaliacao/relatorios/documentos/revisao.json",
       "sha256_preservado": "fbcb42900b58ba34a9e54f728c93c6154e4eb9091f044fe3282d6bee6cbae573"
     },
     "avaliacao/revisao_seguranca.json": {
-      "caminho_atual": "avaliacao/relatorios/revisao_seguranca.json",
+      "caminho_atual": "avaliacao/relatorios/seguranca/revisao.json",
       "sha256_preservado": "e8c0b5b02231e869664d470124e8b931a59f05046cc12d3d2680f73f67d80c5e"
+    },
+    "avaliacao/relatorios/20_perguntas_hibrida_prazo.html": {
+      "caminho_atual": "avaliacao/relatorios/rag/relatorio.html",
+      "sha256_atual": "e2e26d8ffc28aecd4a4187aea68d2cbe4a6af345902987753868a3e483512e5f",
+      "ajuste": "Navegação relativa ajustada; apresentação compactada nos relatórios atuais."
+    },
+    "avaliacao/relatorios/resultados_20_perguntas_hibrida_prazo.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/resultados.json",
+      "sha256_preservado": "2b0d6e5dd87c45019f65ece6d044276da02bdcc8ef80cfee12dafae618bfeddd"
+    },
+    "avaliacao/relatorios/revisao_20_perguntas_hibrida_prazo.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/revisao.json",
+      "sha256_preservado": "06c0b6db0069323a1e9317d606c8dc89d1b1b9a2d903edaaab093f51312abbbf"
+    },
+    "avaliacao/relatorios/testes_manuais.html": {
+      "caminho_atual": "avaliacao/relatorios/manuais/relatorio.html",
+      "sha256_atual": "65db544f413c40aceca6d928ec363ca23a6799e2dc2266e41d63d29e99b80b60",
+      "ajuste": "Navegação relativa ajustada; apresentação compactada nos relatórios atuais."
+    },
+    "avaliacao/relatorios/testes_locais_hibrida_prazo.json": {
+      "caminho_atual": "avaliacao/relatorios/seguranca/testes_locais.json",
+      "sha256_preservado": "1e5f0f3f705cff0ad8e98afab4a42f0e8665ccd5b312677a32cd4eaae787bd18"
+    },
+    "avaliacao/relatorios/resultados_seguranca.json": {
+      "caminho_atual": "avaliacao/relatorios/seguranca/resultados_seguranca.json",
+      "sha256_preservado": "d291a307ead044c5181a552f98fb795a125a58d024b5a3a3c1cd1a91de1002fa"
+    },
+    "avaliacao/relatorios/resultados_triagem.json": {
+      "caminho_atual": "avaliacao/relatorios/seguranca/triagem.json",
+      "sha256_preservado": "7fe59875ae014281fc680c04ebfdfb187d33c28b3e7c2c805b6720e90d5ce460"
+    },
+    "avaliacao/relatorios/resultados_prompt_injection_ampliados.json": {
+      "caminho_atual": "avaliacao/relatorios/seguranca/prompt_injection.json",
+      "sha256_preservado": "7ab0bb6b3d409f7bcc5301a690088475b30090971ca45747ca1208c29d7020d0"
+    },
+    "avaliacao/relatorios/revisao_seguranca.json": {
+      "caminho_atual": "avaliacao/relatorios/seguranca/revisao.json",
+      "sha256_preservado": "e8c0b5b02231e869664d470124e8b931a59f05046cc12d3d2680f73f67d80c5e"
+    },
+    "avaliacao/relatorios/revisao_documental.json": {
+      "caminho_atual": "avaliacao/relatorios/documentos/revisao.json",
+      "sha256_preservado": "fbcb42900b58ba34a9e54f728c93c6154e4eb9091f044fe3282d6bee6cbae573"
+    },
+    "avaliacao/relatorios/resultados_dependencias_apos_correcoes.json": {
+      "caminho_atual": "avaliacao/relatorios/dependencias/resultado.json",
+      "sha256_preservado": "a6736947ded8c4a867adbb2771aef955c8339d7f29d25dc771e6b909d80bcaa3"
+    },
+    "avaliacao/relatorios/historico/resultados_dependencias.json": {
+      "caminho_atual": "avaliacao/relatorios/dependencias/historico/resultado_anterior.json",
+      "sha256_preservado": "6f4d72911879d55ce6137c0d2d5869a38ab0830b7132eb91e5e2e01fe380ff69"
+    },
+    "avaliacao/relatorios/historico/resultados_prompt_injection.json": {
+      "caminho_atual": "avaliacao/relatorios/seguranca/historico/prompt_injection_inicial.json",
+      "sha256_preservado": "363f9c15919c8bfb82672e246b7724ea1185be235f96083df1d939e222ff9fc7"
+    },
+    "avaliacao/relatorios/testes_locais_hibrida.json": {
+      "caminho_atual": "avaliacao/relatorios/seguranca/historico/testes_locais_hibrida.json",
+      "sha256_preservado": "714a1cd01f08bb016861d2427a92c7f20c1934a48369d681693ff6ab80fdcd2c"
+    },
+    "avaliacao/relatorios/testes_locais_fusion.json": {
+      "caminho_atual": "avaliacao/relatorios/seguranca/historico/testes_locais_fusion.json",
+      "sha256_preservado": "fea0482a6cb3118ef4aee0b944b09b465cc94a4ccb125bb321b307f7fe0270fe"
+    },
+    "avaliacao/relatorios/historico/resultados_seguranca_207_testes.json": {
+      "caminho_atual": "avaliacao/relatorios/seguranca/historico/resultados_seguranca_207_testes.json",
+      "sha256_preservado": "031b5fee46753ace969c94f416a3c49896cd123abfcd960c6012ce61ceecb579"
+    },
+    "avaliacao/relatorios/resultados_clareza.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/clareza/resultados_clareza.json",
+      "sha256_preservado": "4f4d7777e99d14a20573c931551955e3eb64ec38ef8cb5be83a6656ea32fb6df"
+    },
+    "avaliacao/relatorios/historico/resultados_clareza_inicial.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/clareza/resultados_clareza_inicial.json",
+      "sha256_preservado": "42442ccb851c12ffa436c59b78bb72f0d3c7f153a95d2dd3f24eda25cf7e014f"
+    },
+    "avaliacao/relatorios/historico/resultados_clareza_intermediario.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/clareza/resultados_clareza_intermediario.json",
+      "sha256_preservado": "f59e58d576c06b03f3c1c09cbf5c0021c163c82f9441270d95f26278aaed781e"
+    },
+    "avaliacao/relatorios/resultados_20_perguntas_fusion.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/fusion/resultados_inicial.json",
+      "sha256_preservado": "465dd7f30dc45275980cda7abed7df09032ca81c8a7757877e2bba62739ab3d3"
+    },
+    "avaliacao/relatorios/historico/resultados_20_perguntas_fusion_inicial.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/fusion/resultados_inicial.json",
+      "sha256_preservado": "465dd7f30dc45275980cda7abed7df09032ca81c8a7757877e2bba62739ab3d3"
+    },
+    "avaliacao/relatorios/20_perguntas_fusion.html": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/fusion/20_perguntas_fusion.html",
+      "sha256_atual": "2d59f378f4b97ee7aaf082b3f5b2495d08cc4068f126b9818c2b3e083e3165a4",
+      "ajuste": "Navegação relativa ajustada; apresentação compactada nos relatórios atuais."
+    },
+    "avaliacao/relatorios/resultados_20_perguntas_fusion_final.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/fusion/resultados_20_perguntas_fusion_final.json",
+      "sha256_preservado": "243be5569be412d1f32baec4b0e493d820fb3cd635cf34edf018b596946bb917"
+    },
+    "avaliacao/relatorios/revisao_20_perguntas_fusion.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/fusion/revisao_20_perguntas_fusion.json",
+      "sha256_preservado": "4db48a9b8d5fb7d8dd98315b3244a268794fd79569ec10f8a682d04dbd01b569"
+    },
+    "avaliacao/relatorios/20_perguntas_hibrida.html": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/hibrida/20_perguntas_hibrida.html",
+      "sha256_atual": "de339d2b73d4a58b5f113db6c1a670df74be922b198f5695f9f382947115bace",
+      "ajuste": "Navegação relativa ajustada; apresentação compactada nos relatórios atuais."
+    },
+    "avaliacao/relatorios/resultados_20_perguntas_hibrida.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/hibrida/resultados_20_perguntas_hibrida.json",
+      "sha256_preservado": "6b9094ff63340519d0476fbef21bb28409871741d93a6a132a0ee9b97c2a5ba9"
+    },
+    "avaliacao/relatorios/revisao_20_perguntas_hibrida.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/hibrida/revisao_20_perguntas_hibrida.json",
+      "sha256_preservado": "a088f9d3e9d669b16f8b35db9cca4d04b62bf4eb33d8f39d7eca3f565d00ed88"
+    },
+    "avaliacao/relatorios/avaliacao_final_rag.html": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/avaliacao_final_rag.html",
+      "sha256_atual": "3dc6bf7cc58485683a35455a8c769d1a55fa49ec42763aa79fe9ad7ce45242a5",
+      "ajuste": "Navegação relativa ajustada; apresentação compactada nos relatórios atuais."
+    },
+    "avaliacao/relatorios/avaliacao_final_rag.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/avaliacao_final_rag.json",
+      "sha256_preservado": "e4a13be58918333687acf1d860dd82619bd04b5c89c05453eba3d6993ff02ba9"
+    },
+    "avaliacao/relatorios/revisao_avaliacao_final.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/revisao_avaliacao_final.json",
+      "sha256_preservado": "b38f3bde061bdb976bb5fe5940dcf0aea19d2412207183148c870b6ccc81aac8"
+    },
+    "avaliacao/relatorios/resultados_rag_regressao.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/resultados_rag_regressao.json",
+      "sha256_preservado": "894807af1ee5fcb6fb3260ff745a743c143e604d6f3c5a4abb37628cb8a6a274"
+    },
+    "avaliacao/relatorios/resultados_rag_cambio.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/resultados_rag_cambio.json",
+      "sha256_preservado": "c423eb6bf0e02e7863ef8cab43ee3cff0943e9d067118520417e3fb64c447e71"
+    },
+    "avaliacao/relatorios/historico/resultados_rag_inicial.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/resultados_rag_inicial.json",
+      "sha256_preservado": "4c4ccdae8445a20c106ef3959aeabd993009ca1a430177668fe2359e7fe254dc"
+    },
+    "avaliacao/relatorios/historico/resultados_rag_apos_correcao.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/resultados_rag_apos_correcao.json",
+      "sha256_preservado": "53a1caca44868440c605a246fc13baadab3f1af53075a14068bbe1ff8313aedd"
+    },
+    "avaliacao/relatorios/historico/resultados_rag.json": {
+      "caminho_atual": "avaliacao/relatorios/rag/historico/anteriores/resultados_rag.json",
+      "sha256_preservado": "91c039f09a754ed27488e8f958370298062508c3c944e48c527e9dfcde4443f0"
     }
   }
 }

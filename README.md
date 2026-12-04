@@ -4,7 +4,7 @@
 
 O Cat Approval responde a dúvidas sobre documentos fictícios de um cenário financeiro. Recupera fontes oficiais, considera versão e vigência, apresenta citações e pede dados ou oferece atendimento humano quando necessário.
 
-A solução usa **Django, LangChain, Chroma e OpenRouter**. O agente é orquestrado em [rag.py](ChatBot/services/rag.py), com até duas rodadas por mensagem.
+A solução usa **Django, LangChain, Chroma e OpenRouter**. O agente é orquestrado em [rag.py](ChatBot/services/rag.py), com busca híbrida (embeddings + BM25) e até duas rodadas por mensagem.
 
 > Material FICTÍCIO, sem validade para operações reais. Implementação e testes locais não equivalem a aprovação de produção.
 
@@ -35,14 +35,14 @@ flowchart LR
     V --> H["Dados faltantes ou suporte humano"]
 ~~~
 
-A LLM pode propor uma reformulação de busca. O código limita as rodadas, as fontes e as ações. Embeddings localizam trechos; autorização e operações do sistema permanecem no servidor.
+A busca combina resultados semânticos e palavras-chave por RRF, sem gerar reformulações extras. A LLM pode propor uma busca dirigida na segunda rodada. Prazos simples de resgate podem ser calculados no servidor usando as cláusulas vigentes e o calendário recuperado. Cálculos financeiros suportados usam Decimal no servidor, com regras e arredondamento das fontes; a LLM identifica os dados. O código limita as rodadas, as fontes e as ações. Embeddings localizam trechos; autorização e operações do sistema permanecem no servidor.
 
 ## Critérios e evidências
 
 | Critério esperado | Implementação e referência |
 | --- | --- |
 | Respostas fundamentadas nos documentos oficiais fictícios | Manifestos, busca temporal, prompt e validador em [rag.py](ChatBot/services/rag.py). |
-| Base com documentos, versões, vigências e gabaritos | [20 PDFs revisados](avaliacao/relatorios/revisao_documental.json), [20 perguntas](avaliacao/20_perguntas_gabarito.json) e [casos automatizados](avaliacao/casos_rag.json). |
+| Base com documentos, versões, vigências e gabaritos | [20 PDFs revisados](avaliacao/relatorios/documentos/revisao.json), [20 perguntas](avaliacao/20_perguntas_gabarito.json) e [casos automatizados](avaliacao/casos_rag.json). |
 | Citação com trecho ou item | Documento, versão, cláusula, página, vigência e trecho, persistidos com a resposta. |
 | Abstenção e humano | Estados de abstenção/conflito e link para suporte; pedido de dados é um estado distinto. |
 | Regra mais recente aplicável | Seleção por cláusula e data, com erratas e transições; não antecipa versões futuras. |
@@ -89,10 +89,10 @@ Sem chamadas pagas:
 
 ~~~powershell
 python manage.py avaliar_seguranca
-node ChatBot/test_interface_limites.cjs
+node ChatBot/tests/aplicacao/test_interface_limites.cjs
 ~~~
 
-Na verificação local desta organização, **214/214 testes passaram**, com IA simulada. O [relatório](avaliacao/relatorios/resultados_seguranca.json) registra a execução; esse total não significa que as 20 perguntas manuais foram executadas.
+A última suíte completa passou **273/273 testes**, com modelos simulados e verificações de produção. A rodada real com **12 perguntas novas passou 12/12**; regressões conhecidas ficaram em 19/20 (uma fonte equivalente) e16/16 +2/2 controles. Veja [a preparação de produção](avaliacao/relatorios/producao/resultado.json), [a análise](avaliacao/relatorios/rag/relatorio.html#calculos) e [os resultados separados](avaliacao/relatorios/rag/calculos.json).
 
 As avaliações reais exigem **--usar-api** e consomem créditos. Veja o [guia de testes](docs/testes.md).
 
@@ -108,21 +108,24 @@ Cat_Approval/
 │   ├── services/triagem.py     análise de alertas com IA
 │   ├── management/commands/    comandos e avaliações
 │   ├── templates/ e static/    interface
-│   └── test_*.py               regressões e segurança
+│   └── tests/                  testes por assunto e apoio compartilhado
 ├── compliance/                configuração e entrada Django
 ├── documentos/                corpus e manifestos
 ├── avaliacao/                 casos e catálogo de evidências
-│   └── relatorios/            resultados e histórico
+│   └── relatorios/            resultados por assunto e histórico
 └── output/pdf/                perguntas e gabaritos no mesmo caderno
 ~~~
 
 A pasta documents/ contém um catálogo legado; o RAG atual usa **documentos/** e os manifestos oficiais.
 
+Destino escolhido: **PythonAnywhere — conta gratuita**. [Roteiro específico](docs/operacao.md#pythonanywhere--conta-gratuita); espaço, banco e compatibilidade do índice ainda precisam ser conferidos na conta.
+
 ## Antes da entrega final
 
-- Concluir testes manuais e reservar perguntas independentes.
-- Repetir a avaliação completa com código, corpus e índice finais.
-- Tratar avisos de dependências, concorrência do banco e quotas em redes compartilhadas.
+- Concluir a validação manual com o grupo.
+- Avaliação automatizada desta etapa concluída: [12/12 novas](avaliacao/relatorios/rag/relatorio.html#calculos). Preservar as falhas da [rodada anterior](avaliacao/relatorios/rag/relatorio.html#independentes), corrigidas e repetidas como regressões; futuras alterações exigem outro conjunto reservado.
+- Manter as divergências e a configuração da [rodada anterior de 28 casos](avaliacao/relatorios/rag/historico/anteriores/avaliacao_final_rag.html), executada antes do Fusion; não somar resultados de conjuntos diferentes.
+- [Preparação local de produção](docs/operacao.md#preparação-de-produção) realizada; falta escolher o destino, configurar/migrar o banco real e verificar capacidade. Quotas ajustadas, avisos do Chroma preservados.
 - Validar HTTPS, proxy, arquivos privados, rede administrativa, backups e retenção.
 - Publicar código e materiais atualizados; os ZIPs antigos não foram regenerados.
 

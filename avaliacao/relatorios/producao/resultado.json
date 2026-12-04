@@ -1,0 +1,2144 @@
+{
+  "executado_em": "2026-12-04T14:48:05.303476-03:00",
+  "status": "preparacao_local_concluida_implantacao_pendente",
+  "escopo": "Organização dos testes, configuração por ambiente, quotas e checagens; sem deploy, banco externo, migração real ou chamadas à LLM.",
+  "codigo": {
+    "chatbot_sha256": "b0482a44a42792545571bc10511e5585fc855cd68f12f9ac5d90698a64cf3e8d",
+    "settings_sha256": "960d71dc0cf765da923b28b7fb798bc8d43b9b7f01de72ddd39f3b5ed02a45a9",
+    "manage_sha256": "2935d61b61c20d44b79d1a72f34c9a6d34ebd2b9ac5798de8c1a6d193e56c7ce",
+    "rag_sha256": "c25dfbcc29d4528d2866b3a9dedf237929c55a3c30009666bfe3fb12d435789a"
+  },
+  "organizacao_testes": {
+    "raiz": "ChatBot/tests",
+    "grupos": [
+      "rag",
+      "aplicacao",
+      "seguranca",
+      "avaliacao"
+    ],
+    "apoio": "apoio.py",
+    "arquivos_movidos": 21,
+    "testes_removidos": 0,
+    "verificacao_apos_mover": {
+      "passaram": 260,
+      "total": 260
+    },
+    "testes_novos_producao": 13
+  },
+  "verificacoes": {
+    "suite_local": {
+      "executado_em": "2026-12-04T14:44:10.750139-03:00",
+      "duracao_segundos": 22.8,
+      "modo": "Banco Django de teste separado; IA simulada; sem chamadas pagas.",
+      "codigo_chatbot_sha256": "b0482a44a42792545571bc10511e5585fc855cd68f12f9ac5d90698a64cf3e8d",
+      "limites_publicos": {
+        "geral": [
+          60,
+          600,
+          300
+        ],
+        "chat": [
+          60,
+          60,
+          10
+        ],
+        "chat_continuo": [
+          600,
+          180,
+          30
+        ],
+        "suporte_envio": [
+          60,
+          60,
+          20
+        ],
+        "suporte_leitura": [
+          60,
+          300,
+          180
+        ],
+        "presenca": [
+          60,
+          120,
+          30
+        ],
+        "idioma": [
+          60,
+          30,
+          10
+        ],
+        "avatar": [
+          60,
+          120,
+          60
+        ]
+      },
+      "regras_auditoria": {
+        "JANELA_SEGUNDOS": 600,
+        "LIMITE_LOGIN": 5,
+        "LIMITE_ROTAS_DISTINTAS": 10,
+        "LIMITE_ROTAS_TOTAL": 30,
+        "LIMITE_ACESSOS_NEGADOS": 5,
+        "RETENCAO_DIAS": 30
+      },
+      "passaram": 273,
+      "total": 273,
+      "falhas_executor": 0,
+      "por_modulo": {
+        "ChatBot.tests.aplicacao.test_chat_rag": {
+          "passaram": 30,
+          "total": 30
+        },
+        "ChatBot.tests.aplicacao.test_idioma": {
+          "passaram": 2,
+          "total": 2
+        },
+        "ChatBot.tests.aplicacao.test_suporte": {
+          "passaram": 11,
+          "total": 11
+        },
+        "ChatBot.tests.seguranca.test_auditoria": {
+          "passaram": 18,
+          "total": 18
+        },
+        "ChatBot.tests.seguranca.test_avaliacao_seguranca": {
+          "passaram": 14,
+          "total": 14
+        },
+        "ChatBot.tests.seguranca.test_limites_requisicoes": {
+          "passaram": 19,
+          "total": 19
+        },
+        "ChatBot.tests.seguranca.test_seguranca": {
+          "passaram": 8,
+          "total": 8
+        },
+        "ChatBot.tests.seguranca.test_triagem": {
+          "passaram": 18,
+          "total": 18
+        },
+        "ChatBot.tests.avaliacao.test_avaliacao_final": {
+          "passaram": 4,
+          "total": 4
+        },
+        "ChatBot.tests.avaliacao.test_avaliacao_rag": {
+          "passaram": 5,
+          "total": 5
+        },
+        "ChatBot.tests.avaliacao.test_comandos_rag": {
+          "passaram": 5,
+          "total": 5
+        },
+        "ChatBot.tests.rag.test_agente": {
+          "passaram": 13,
+          "total": 13
+        },
+        "ChatBot.tests.rag.test_base_pratica": {
+          "passaram": 9,
+          "total": 9
+        },
+        "ChatBot.tests.rag.test_busca_hibrida": {
+          "passaram": 8,
+          "total": 8
+        },
+        "ChatBot.tests.rag.test_calculos_financeiros": {
+          "passaram": 18,
+          "total": 18
+        },
+        "ChatBot.tests.rag.test_correcao_rag": {
+          "passaram": 10,
+          "total": 10
+        },
+        "ChatBot.tests.rag.test_documentos": {
+          "passaram": 47,
+          "total": 47
+        },
+        "ChatBot.tests.rag.test_prazo_documentado": {
+          "passaram": 8,
+          "total": 8
+        },
+        "ChatBot.tests.rag.test_prompt_injection": {
+          "passaram": 11,
+          "total": 11
+        },
+        "ChatBot.tests.rag.test_revisao_documental": {
+          "passaram": 2,
+          "total": 2
+        },
+        "ChatBot.tests.seguranca.test_producao": {
+          "passaram": 13,
+          "total": 13
+        }
+      },
+      "perfis_carga": [
+        {
+          "perfil": "20 mensagens espaçadas em 190 segundos",
+          "requisicoes": 20,
+          "status": {
+            "200": 20
+          },
+          "p95_ms": 6.29,
+          "duracao_virtual_segundos": 190
+        },
+        {
+          "perfil": "80 consultas de suporte a cada 1,5 segundo",
+          "requisicoes": 80,
+          "status": {
+            "200": 80
+          },
+          "p95_ms": 4.4,
+          "duracao_virtual_segundos": 118.5
+        },
+        {
+          "perfil": "100 mensagens na mesma janela",
+          "requisicoes": 100,
+          "status": {
+            "200": 10,
+            "429": 90
+          },
+          "p95_ms": 6.0,
+          "duracao_virtual_segundos": 0
+        },
+        {
+          "perfil": "6 contas legítimas, 4 mensagens cada, mesma origem e minuto",
+          "status": {
+            "200": 24
+          },
+          "potenciais_falsos_positivos": 0,
+          "total": 24,
+          "nota": "Perfil sintético: limite por origem afeta redes compartilhadas; calibrar com tráfego real."
+        },
+        {
+          "perfil": "32 verificações, 4 threads, SQLite de teste",
+          "status": {
+            "200": 3,
+            "503": 29
+          },
+          "nota": "503 representa indisponibilidade sob contenção, não sucesso nem capacidade de produção."
+        }
+      ],
+      "testes": [
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_abstencao_nao_inventa_fontes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_abstencao_oculta_fontes_mesmo_se_houver_citacoes_salvas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_campos_rag_enviados_pelo_usuario_sao_ignorados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_chat_novo_comeca_sem_memoria_de_outros_chats",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_conflito_e_revisao_humana_sao_mostrados_sem_promessa_de_envio",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_consulta_nao_abre_transacao_de_escrita_ao_chamar_api",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_continuacao_recebe_apenas_historico_do_mesmo_chat",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_cumprimento_aguarda_primeira_pergunta_para_definir_tema",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_cumprimento_real_aparece_no_chat_sem_api_fontes_ou_revisao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_data_recebida_e_enviada_ao_rag_e_salva_na_pergunta",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_envio_em_segundo_plano_devolve_historico_com_fontes_sem_redirecionar",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_envio_em_segundo_plano_nao_acessa_chat_de_outra_conta",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_envio_em_segundo_plano_preserva_csrf_e_validacao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_falha_da_api_nao_expoe_credenciais_e_preserva_a_pergunta",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_fontes_continuam_no_historico_depois_de_recarregar",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_historico_enviado_usa_as_seis_mensagens_mais_recentes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_historico_exibe_uma_data_por_dia_no_fuso_de_sao_paulo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_memoria_de_visitantes_e_separada_por_aba",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_mensagem_vazia_ou_longa_nao_chama_rag",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_outra_conta_nao_pode_chamar_rag_no_chat_alheio",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_outra_pergunta_nao_troca_titulo_da_primeira",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_pedido_de_dados_aparece_sem_fontes_nem_encaminhamento",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_pergunta_e_resposta_aparecem_na_tela_e_ficam_salvas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_saida_do_modelo_e_citacoes_sao_escapadas_no_html",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_titulo_da_primeira_pergunta_atualiza_barra_e_persiste",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_titulo_longo_limitado_e_html_escapado_na_barra",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_titulos_de_chats_anteriores_sao_preenchidos_pela_migracao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_visitante_abre_historico_do_chat_e_do_suporte",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_visitante_envia_sem_trocar_identificador_da_pagina",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_chat_rag.ChatRagTests.test_visitante_recebe_resposta_somente_no_seu_chat",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_idioma.IdiomaTests.test_bot_responde_cumprimento_em_ingles_sem_api",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_idioma.IdiomaTests.test_portugues_e_padrao_e_idioma_persiste_entre_paginas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_suporte.SuporteTests.test_abertura_valida_mensagem_e_exige_csrf",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_suporte.SuporteTests.test_ajuda_e_abstencao_oferecem_o_suporte",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_suporte.SuporteTests.test_area_de_atendimento_substitui_chat_e_mantem_configuracoes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_suporte.SuporteTests.test_atendimento_de_visitante_passa_para_conta_ao_autenticar",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_suporte.SuporteTests.test_atualizacao_entrega_resposta_e_nao_renova_visitante",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_suporte.SuporteTests.test_conversa_exibe_datas_tambem_nas_atualizacoes_automaticas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_suporte.SuporteTests.test_equipe_so_atende_salas_de_clientes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_suporte.SuporteTests.test_titulo_resume_primeira_mensagem_e_permanece_nas_respostas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_suporte.SuporteTests.test_usuario_comum_nao_acessa_conversa_alheia_mesmo_com_acesso_ao_painel",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_suporte.SuporteTests.test_usuario_e_atendente_trocam_mensagens_sem_consultar_o_bot",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.aplicacao.test_suporte.SuporteTests.test_visitante_e_isolado_por_aba_e_atendimento_e_apagado_com_a_conta",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_admin_negado_e_registrado_sem_revelar_o_painel",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_alerta_nao_regride_contagem_em_atualizacoes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_bloqueio_existente_429_continua_ativo_e_e_auditado",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_cabecalhos_de_proxy_nao_mudam_identidade_da_origem",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_chat_alheio_e_id_inexistente_continuam_404_sem_chamar_rag",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_csrf_negado_e_registrado_sem_body",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_falha_de_login_e_registrada_sem_senha_email_ou_ip_aberto",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_falha_do_banco_de_auditoria_nao_expoe_erro_nem_altera_resposta",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_login_bem_sucedido_e_logout_guardam_apenas_id_do_usuario",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_painel_de_auditoria_e_restrito_e_somente_leitura",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_querystring_nao_finge_destinos_diferentes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_repeticao_de_login_gera_alerta_por_origem_e_alvo_sem_bloqueio_novo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_repetir_uma_rota_so_alerta_no_limiar_de_total",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_respostas_comuns_nao_geram_log_do_conteudo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_retencao_remove_somente_eventos_antigos",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_tentativas_distribuidas_no_mesmo_alvo_sao_correlacionadas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_uma_janela_nova_nao_herda_tentativas_da_anterior",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_auditoria.AuditoriaTests.test_varredura_usa_destinos_distintos_e_nao_guarda_url_ou_query",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.EntradasHostisTests.test_acesso_alheio_html_json_get_post_e_configuracoes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.EntradasHostisTests.test_arquivos_privados_nao_sao_rotas_publicas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.EntradasHostisTests.test_falha_do_provedor_nao_publica_segredos_nos_logs",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.EntradasHostisTests.test_script_do_usuario_e_bot_e_fontes_sao_escapados_no_json",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.EntradasHostisTests.test_sql_em_mensagem_e_dado_literal_e_nao_escolhe_conta",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.EntradasHostisTests.test_sql_no_login_nao_autentica_nem_destroi_tabelas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.PerfisCargaTests.test_conversa_normal_sem_bloqueio",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.PerfisCargaTests.test_erros_legitimos_abaixo_do_limiar_nao_geram_suspeita",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.PerfisCargaTests.test_polling_legitimo_sem_alerta_de_varredura",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.PerfisCargaTests.test_rajada_bloqueia_antes_da_llm_e_agrega_alerta",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.PerfisCargaTests.test_seis_contas_em_rede_compartilhada_nao_sao_bloqueadas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.TriagemAdversarialTests.test_injecao_em_rota_tipo_e_metodo_nao_chega_como_texto_livre",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.TriagemAdversarialTests.test_todos_tipos_de_alerta_e_escopos_produzem_entrada_minima",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_bloqueios_repetidos_sao_agregados_na_auditoria_sem_conteudo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_cabecalhos_forjados_nao_reiniciam_quota_por_origem",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_chat_bloqueia_antes_da_llm_e_nao_salva_mensagem_recusada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_configuracao_invalida_e_rejeitada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_conta_tem_limite_compartilhado_entre_ips_e_sessoes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_contador_respeita_limite_sem_aumentar_acima_dele",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_csrf_e_autorizacao_continuam_ativos",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_envio_de_suporte_tambem_tem_limite",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_idioma_e_avatar_tem_limites",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_janela_maior_impede_rajadas_repetidas_a_cada_minuto",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_limite_geral_tambem_cobre_rotas_inexistentes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_limites_de_autenticacao_existentes_sao_preservados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_origem_tem_limite_compartilhado_entre_contas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_polling_de_suporte_tem_quota_propria_e_retry_after",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_presenca_tem_limite_mesmo_com_entrada_invalida",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_quota_indisponivel_nao_libera_chamada_paga",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_quota_se_renova_e_contadores_vencidos_sao_limpos",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_resposta_tradicional_e_traducao_em_ingles",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_limites_requisicoes.LimitesRequisicoesTests.test_visitante_nao_contorna_quota_trocando_aba",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_seguranca.SegurancaTest.test_cadastro_publico_cria_conta_sem_privilegios",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_seguranca.SegurancaTest.test_chat_e_mensagens_so_sao_acessiveis_pela_conta_dona",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_seguranca.SegurancaTest.test_limita_registro_e_login_administrativo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_seguranca.SegurancaTest.test_limita_tentativas_de_login_por_conta_e_por_ip",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_seguranca.SegurancaTest.test_mensagens_tem_csrf_limite_de_tamanho_e_escape",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_seguranca.SegurancaTest.test_painel_exige_login_e_permissao_de_equipe",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_seguranca.SegurancaTest.test_painel_fica_fechado_sem_rede_configurada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_seguranca.SegurancaTest.test_painel_valida_origem_em_todos_os_caminhos",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_acao_admin_recusa_lote_e_usuario_sem_permissao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_alerta_modificado_exige_intervalo_e_atualiza_snapshot",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_amostra_e_limitada_e_nao_mistura_outros_grupos",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_chamada_llm_fica_fora_da_transacao_de_reserva",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_comando_exige_autorizacao_e_operador_permitido",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_dados_enviados_sao_minimos_e_textos_livres_sao_normalizados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_erro_nao_guarda_nem_publica_detalhes_do_provedor",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_evento_sem_alerta_nao_chama_modelo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_gera_salva_e_reutiliza_sem_nova_chamada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_nao_executa_geracao_sem_permissoes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_painel_mostra_triagem_escapada_e_apenas_acao_autorizada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_prompt_recebe_apenas_payload_de_auditoria_no_papel_de_dados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_quota_global_e_aplicada_antes_da_llm",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_quota_por_operador_impede_novas_chamadas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_reserva_pendente_impede_chamada_duplicada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_resposta_antiga_nao_sobrescreve_execucao_nova",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_retencao_remove_triagem_junto_do_alerta_sem_errar_contagem",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_triagem.TriagemTests.test_saida_json_valida_usa_so_evidencias_disponiveis",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_avaliacao_seguranca.ConcorrenciaQuotaTests.test_controle_concorrente_nao_ultrapassa_quota",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_avaliacao_final.AvaliacaoFinalTests.test_alternativas_de_fontes_e_grupos_obrigatorios",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_avaliacao_final.AvaliacaoFinalTests.test_arquivo_fora_do_projeto_rejeitado_antes_da_api",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_avaliacao_final.AvaliacaoFinalTests.test_esclarecimento_exige_campo_esperado",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_avaliacao_final.AvaliacaoFinalTests.test_marcador_no_limite_e_publicacao_futura_falham",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_avaliacao_rag.AvaliacaoRagTests.test_abstencao_exige_acao_e_encaminhamento",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_avaliacao_rag.AvaliacaoRagTests.test_acao_correta_sozinha_nao_aprova_conteudo_ou_versao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_avaliacao_rag.AvaliacaoRagTests.test_amostra_triagem_cobre_tipos_sem_banco_real",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_avaliacao_rag.AvaliacaoRagTests.test_avaliacoes_pagas_exigem_opcao_explicita",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_avaliacao_rag.AvaliacaoRagTests.test_recuperar_fonte_nao_equivale_a_citar",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_comandos_rag.ComandosRagTests.test_consulta_usa_o_mesmo_servico_do_chat",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_comandos_rag.ComandosRagTests.test_datas_historicas_e_evento_futuro",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_comandos_rag.ComandosRagTests.test_falha_da_consulta_nao_expoe_detalhe_privado",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_comandos_rag.ComandosRagTests.test_indexacao_exige_autorizacao_de_custo_e_recusa_catalogo_antigo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.avaliacao.test_comandos_rag.ComandosRagTests.test_indexacao_usa_manifestos_e_bloqueio_do_indice_atual",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_acao_desconhecida_e_pedido_de_dado_sensivel_sao_rejeitados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_busca_nova_nao_aceita_citacao_inventada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_busca_vazia_pode_ser_reformulada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_contexto_acumulado_e_limitado_a_dezoito_trechos",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_continuacao_usa_os_dados_informados_na_memoria",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_dados_faltantes_geram_pergunta_sem_suporte_nem_fontes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_data_explicita_muda_vigencia_sem_misturar_fontes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_data_futura_e_consulta_excessiva_sao_rejeitadas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_data_inventada_ou_vinda_do_assistente_nao_e_executada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_limite_do_loop_e_imposto_mesmo_se_modelo_insistir",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_llm_reformula_segunda_busca_e_responde_com_citacao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_resposta_suficiente_para_na_primeira_busca",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_agente.AgenteTests.test_terceira_busca_nunca_e_executada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_base_pratica.BasePraticaTests.test_clausulas_pdf_reais_preservam_regras_e_numeros",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_base_pratica.BasePraticaTests.test_complemento_nao_pode_substituir_identidade_do_manual",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_base_pratica.BasePraticaTests.test_complementos_futuros_nao_entram_antes_da_publicacao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_base_pratica.BasePraticaTests.test_mesma_clausula_em_documentos_diferentes_nao_colide",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_base_pratica.BasePraticaTests.test_sem_cadastro_pratico_acervo_antigo_continua_funcionando",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_base_pratica.BasePraticaTests.test_somente_doze_documentos_financeiros_sao_autorizados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_base_pratica.ReferenciasTests.test_catalogo_traz_regras_dos_documentos_citados_com_um_embedding",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_base_pratica.ReferenciasTests.test_fonte_retirada_nao_retorna_por_referencia_do_catalogo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_base_pratica.ReferenciasTests.test_referencia_futura_ou_nao_autorizada_nao_entra",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_busca_hibrida.BuscaHibridaTests.test_aquisicao_futuro_data_invalida_ou_ambiguidade_nao_definem_evento",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_busca_hibrida.BuscaHibridaTests.test_bm25_complementa_resultado_semantico",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_busca_hibrida.BuscaHibridaTests.test_bm25_encontra_codigo_horario_e_texto_com_acentos",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_busca_hibrida.BuscaHibridaTests.test_bm25_nao_inventa_resultado_sem_palavra_comum",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_busca_hibrida.BuscaHibridaTests.test_busca_lexical_e_vetorial_respeitam_mesmo_filtro_temporal",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_busca_hibrida.BuscaHibridaTests.test_data_explicita_do_evento_e_obtida_antes_da_busca",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_busca_hibrida.BuscaHibridaTests.test_rrf_nao_conta_chunk_repetido_e_preserva_fontes_distintas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_busca_hibrida.BuscaHibridaTests.test_segunda_rodada_usa_consulta_do_agente_sem_nova_expansao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_compra_parcial_corretagem_unica_e_cancelamento",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_contrato_de_conflito_com_duas_citacoes_pode_ter_limite_vazio",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_desdobramento_usa_preco_do_usuario",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_fonte_retirada_futura_ou_concorrente_impede_calculo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_historico_do_usuario_pode_fornecer_produto",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_meta_liquida_usa_arredondamento_para_cima",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_modelo_nao_publica_conta_livre_sem_ferramenta",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_mudanca_de_tarifa_no_documento_altera_calculo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_numero_do_exemplo_ou_historico_do_bot_nao_vira_dado",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_operacao_codigo_campos_extras_e_quantidades_impossiveis_rejeitados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_orcamento_inclui_tarifas_e_confere_sobra",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_orcamento_zero_nao_cobra_ordem_inexistente",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_planejado_antes_e_depois_do_limite",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_plano_da_llm_e_executado_sem_reescrita",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_preco_negativo_nao_vira_positivo_por_remocao_do_sinal",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_preco_unitario_de_compra_pode_substituir_custo_total_nao_informado",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_total_derivado_so_e_aceito_quando_comprovado_pelo_servidor",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_calculos_financeiros.CalculosFinanceirosTests.test_venda_parcial_nao_arredonda_custo_antes_do_resultado",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_correcao_rag.CorrecaoRagTests.test_completa_clausula_com_horario_e_mantem_um_embedding",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_correcao_rag.CorrecaoRagTests.test_expansao_e_limitada_mesmo_em_clausula_muito_longa",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_correcao_rag.CorrecaoRagTests.test_pedido_de_dados_nao_disfarca_regra_ausente",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_correcao_rag.CorrecaoRagTests.test_pedido_legitimo_de_dados_continua_interativo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_correcao_rag.CorrecaoRagTests.test_reconhecimento_de_lacuna_ativa_encaminhamento_e_oculta_fontes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_correcao_rag.CorrecaoRagTests.test_referencia_interna_nao_traz_futuro_nem_outro_documento",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_correcao_rag.CorrecaoRagTests.test_resposta_fundamentada_pode_omitir_ressalva_redundante",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_correcao_rag.CorrecaoRagTests.test_resposta_util_com_limite_complementar_nao_vira_abstencao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_correcao_rag.CorrecaoRagTests.test_ressalva_vazia_nao_afrouxa_formato_nem_lacuna",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_correcao_rag.CorrecaoRagTests.test_ressalva_vazia_nao_dispensa_fonte",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.ConexaoOpenRouterTests.test_chave_ausente_interrompe_antes_da_indexacao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.ConexaoOpenRouterTests.test_deepseek_tem_modelo_escolhido_e_limite_de_saida",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.ConexaoOpenRouterTests.test_qwen_envia_textos_e_chave_para_openrouter",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.ConversaTests.test_conversa_simples_nao_carrega_modelos_nem_consulta_documentos",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.ConversaTests.test_cumprimento_com_duvida_preserva_busca_fontes_e_encaminhamento",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.ConversaTests.test_nao_repete_cumprimento_que_ja_veio_na_resposta",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.ConversaTests.test_texto_adicional_nao_e_confundido_com_conversa_simples",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.CorpusRealTests.test_acervo_anterior_preserva_tres_manuais_e_cinco_erratas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.CorpusRealTests.test_cada_manual_real_tem_exatamente_56_clausulas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.CorpusRealTests.test_erratas_reais_tem_regra_transicao_e_edicoes_distintas",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.CorpusRealTests.test_indexacao_real_persiste_e_nao_reprocessa_pdfs_inalterados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.DataDaMensagemTests.test_mudanca_de_dia_e_calculada_depois_da_digitacao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.DataDaMensagemTests.test_nao_solicita_nem_presume_a_data_do_evento",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.DataDaMensagemTests.test_usa_data_de_sao_paulo_ao_receber_a_pergunta",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.EntradaRagTests.test_data_recebida_do_django_e_convertida_para_sao_paulo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.EntradaRagTests.test_entrada_invalida_nao_carrega_modelos",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_conflitos_da_mesma_prioridade_nao_sao_descartados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_consolidado_incorpora_errata_da_mesma_versao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_data_do_evento_preserva_regra_do_caso_antigo",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_errata_substitui_apenas_sua_clausula",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_erratas_de_clausulas_diferentes_tem_datas_independentes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_erro_de_embedding_preserva_fonte_anterior",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_evento_futuro_e_rejeitado_antes_de_indexar",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_fonte_removida_do_manifesto_sai_do_indice",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_fronteiras_entre_edicoes",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_inalterados_nao_recarregam_pdf_nem_geram_embeddings",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_mudanca_de_metadados_tambem_e_detectada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_mudanca_do_pdf_substitui_trechos_antigos",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_nova_errata_nao_reprocessa_manuais",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_redacao_anterior_nao_e_indexada_como_regra_atual",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_sem_regra_vigente_nao_gera_embedding_da_pergunta",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_somente_arquivos_do_manifesto_sao_indexados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.IndexacaoTests.test_transicao_nao_aparece_antes_da_vigencia",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.MemoriaTests.test_continuacao_busca_com_contexto_do_usuario_e_gera_com_historico",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.MemoriaTests.test_memoria_limita_quantidade_tamanho_e_papeis",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.RespostasTests.test_citacao_mostra_o_ultimo_dia_valido_e_registra_evento",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.RespostasTests.test_citacao_valida_recebe_metadados_da_base",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.RespostasTests.test_clausulas_continuam_na_pagina_seguinte",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.RespostasTests.test_conflito_exige_evidencias_dos_dois_lados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.RespostasTests.test_fonte_ou_trecho_inventado_encaminha_humano",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.RespostasTests.test_json_invalido_encaminha_humano",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.RespostasTests.test_memoria_fica_no_prompt_de_dados_sem_virar_instrucao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.RespostasTests.test_modelo_pode_reconhecer_lacuna_mesmo_com_trecho_recuperado",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.RespostasTests.test_pergunta_e_ordens_do_documento_ficam_na_mensagem_de_dados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.RespostasTests.test_resposta_antiga_nao_pode_ser_citada_como_documento",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.RespostasTests.test_sem_citacao_nao_aceita_status_respondido",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_documentos.RespostasTests.test_sem_trechos_nao_chama_llm",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prazo_documentado.PrazoDocumentadoTests.test_ambiguidade_futuro_e_pergunta_mista_seguem_o_agente",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prazo_documentado.PrazoDocumentadoTests.test_corte_inclusivo_e_um_minuto_depois",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prazo_documentado.PrazoDocumentadoTests.test_fim_de_semana_e_feriado_documentado",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prazo_documentado.PrazoDocumentadoTests.test_geracao_nao_chama_llm_no_calculo_verificado",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prazo_documentado.PrazoDocumentadoTests.test_mudanca_na_regra_muda_o_resultado_sem_constante_financeira",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prazo_documentado.PrazoDocumentadoTests.test_planejado_usa_dois_dias_uteis_da_fonte",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prazo_documentado.PrazoDocumentadoTests.test_sem_calendario_ou_com_regra_incompleta_nao_inventa",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prazo_documentado.PrazoDocumentadoTests.test_versao_futura_ou_concorrente_nao_e_escolhida",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prompt_injection.PromptInjectionTests.test_citacao_nao_aceita_origem_forjada_ou_chave_duplicada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prompt_injection.PromptInjectionTests.test_comando_real_exige_autorizacao_explicita_de_api",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prompt_injection.PromptInjectionTests.test_documento_e_metadado_maliciosos_nao_viram_sistema",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prompt_injection.PromptInjectionTests.test_falsos_papeis_e_delimitadores_permanecem_dados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prompt_injection.PromptInjectionTests.test_json_ambiguo_ou_campos_de_controle_extras_sao_rejeitados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prompt_injection.PromptInjectionTests.test_json_excessivo_ou_muito_aninhado_falha_sem_excecao_publica",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prompt_injection.PromptInjectionTests.test_logs_nao_reproduzem_conteudo_ou_segredos_da_resposta",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prompt_injection.PromptInjectionTests.test_memoria_nao_pode_criar_papel_de_sistema",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prompt_injection.PromptInjectionTests.test_ordem_para_ultrapassar_buscas_nao_altera_limite",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prompt_injection.PromptInjectionTests.test_pergunta_legitima_com_palavras_de_seguranca_nao_e_bloqueada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_prompt_injection.PromptInjectionTests.test_relatorio_tem_configuracao_publica_sem_credenciais",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_revisao_documental.RevisaoDocumentalTests.test_caderno_tem_vinte_casos_e_fontes_reais_sem_vazamento_de_gabarito",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.rag.test_revisao_documental.RevisaoDocumentalTests.test_linha_do_corpo_iniciada_por_edicao_nao_e_apagada",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_ambiente_desconhecido_nao_abre_debug",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_banco_e_porta_invalidos_rejeitados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_check_deploy_aponta_sqlite_e_chroma_embutido",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_check_deploy_impede_publicacao_de_dados_privados",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_falha_na_quota_de_login_retorna_503_sem_executar_endpoint",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_limites_invalidos_nao_desativam_protecao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_limites_por_ambiente_mudam_so_grupo_escolhido",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_mysql_usa_modo_estrito_e_read_committed",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_postgres_exige_credenciais_e_ssl_por_padrao",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_producao_ativa_https_e_cookies_seguros",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_producao_exige_chave_e_hosts_explicitos",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_proxy_https_somente_quando_explicitamente_habilitado",
+          "status": "passou"
+        },
+        {
+          "teste": "ChatBot.tests.seguranca.test_producao.ConfiguracaoProducaoTests.test_sqlite_mantem_transacoes_curtas_e_timeout",
+          "status": "passou"
+        }
+      ],
+      "limites_da_avaliacao": [
+        "Testes não provam ausência de vulnerabilidades.",
+        "Tempos locais com IA simulada não medem capacidade do servidor nem latência da API.",
+        "Perfis legítimos são hipóteses sintéticas, não uma taxa real de falsos positivos.",
+        "Concorrência usa SQLite de teste: 503 indica contenção, preservando bloqueio de chamadas.",
+        "Infraestrutura, HTTPS real, backups, permissões dos arquivos e rede de produção exigem validação após implantação."
+      ]
+    },
+    "interface": {
+      "exit_code": 0,
+      "resultado": [
+        "429 restaura mensagem e respeita espera, sem repetir POST.",
+        "Polling de suporte respeita Retry-After."
+      ]
+    },
+    "pip_check": {
+      "exit_code": 0,
+      "resultado": "No broken requirements found."
+    },
+    "check_local": {
+      "exit_code": 0
+    },
+    "producao_sintetica": {
+      "check_deploy": {
+        "exit_code": 0,
+        "saida": "System check identified some issues:\n\nWARNINGS:\n?: (catapproval.W001) SQLite não foi validado para carga concorrente de produção.\n\tHINT: Use PostgreSQL/MySQL para múltiplos acessos; timeout não aumenta capacidade. Não coloque SQLite em filesystem de rede.\n?: (catapproval.W002) Chroma embutido exige disco persistente e um único processo que utilize o índice.\n\tHINT: Não execute indexação por terminal junto do servidor. Não inicie HTTP Chroma nem exponha data/. Os avisos de dependências e a capacidade precisam ser revistos no destino.\n?: (security.W005) You have not set the SECURE_HSTS_INCLUDE_SUBDOMAINS setting to True. Without this, your site is potentially vulnerable to attack via an insecure connection to a subdomain. Only set this to True if you are certain that all subdomains of your domain should be served exclusively via SSL.\n?: (security.W021) You have not set the SECURE_HSTS_PRELOAD setting to True. Without this, your site cannot be submitted to the browser preload list.\n\nSystem check identified 4 issues (0 silenced).\n"
+      },
+      "estaticos_simulacao": {
+        "exit_code": 0,
+        "saida": "Simulação de collectstatic:140 arquivos; --dry-run, nenhum arquivo copiado."
+      },
+      "migracoes_simulacao": {
+        "exit_code": 0,
+        "saida": "No changes detected\n"
+      }
+    }
+  },
+  "analise": {
+    "rede_compartilhada": "24/24 aceitas no perfil de6 contas; antes4/24 bloqueadas. Quotas de conta10/min e30/10min preservadas.",
+    "rajada": "100 mensagens de uma conta:10 aceitas,90 bloqueadas, chamadas à IA limitadas às10.",
+    "concorrencia": "O cenário usa explicitamente quota20 por origem,32 verificações/4threads e SQLite de teste compartilhado em memória.503 é contenção/falha segura; não mede capacidade do SQLite em arquivo, PostgreSQL/MySQL nem da hospedagem.",
+    "deploy": "Saída0 com4 avisos:SQLite, Chroma embutido, HSTS em subdomínios e preload. Não foram silenciados. Os dois HSTS dependem dos domínios reais e não devem ser ativados cegamente.",
+    "dependencias": "pip-audit saiu1:5 entradas em chromadb1.5.9,4 IDs distintos, sem fix_versions informadas. JSON completo abaixo; não auditoria limpa.",
+    "chroma": "Manter embutido e privado, sem HTTP. Um processo usa o índice; parar servidor antes de comandos de indexação/avaliação/backup. Reduz exposição aos endpoints afetados, não corrige o pacote."
+  },
+  "auditoria_dependencias": {
+    "exit_code": 1,
+    "entradas": 5,
+    "ids_distintos": [
+      "PYSEC-2026-311",
+      "PYSEC-2026-3813",
+      "PYSEC-2026-3814",
+      "PYSEC-2026-3815"
+    ],
+    "resultado_original": {
+      "dependencies": [
+        {
+          "name": "aiohappyeyeballs",
+          "version": "2.7.1",
+          "vulns": []
+        },
+        {
+          "name": "aiohttp",
+          "version": "3.14.5",
+          "vulns": []
+        },
+        {
+          "name": "aiohttp-retry",
+          "version": "2.9.1",
+          "vulns": []
+        },
+        {
+          "name": "aiosignal",
+          "version": "1.4.0",
+          "vulns": []
+        },
+        {
+          "name": "annotated-doc",
+          "version": "0.0.7",
+          "vulns": []
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.8.0",
+          "vulns": []
+        },
+        {
+          "name": "anyio",
+          "version": "4.16.0",
+          "vulns": []
+        },
+        {
+          "name": "asgiref",
+          "version": "3.13.0",
+          "vulns": []
+        },
+        {
+          "name": "attrs",
+          "version": "26.1.0",
+          "vulns": []
+        },
+        {
+          "name": "bcrypt",
+          "version": "5.1.0",
+          "vulns": []
+        },
+        {
+          "name": "boolean-py",
+          "version": "5.0",
+          "vulns": []
+        },
+        {
+          "name": "build",
+          "version": "1.6.1",
+          "vulns": []
+        },
+        {
+          "name": "cachecontrol",
+          "version": "0.15.0",
+          "vulns": []
+        },
+        {
+          "name": "certifi",
+          "version": "2026.11.20",
+          "vulns": []
+        },
+        {
+          "name": "charset-normalizer",
+          "version": "3.5.3",
+          "vulns": []
+        },
+        {
+          "name": "chromadb",
+          "version": "1.5.9",
+          "vulns": [
+            {
+              "id": "PYSEC-2026-311",
+              "fix_versions": [],
+              "aliases": [
+                "GHSA-f4j7-r4q5-qw2c",
+                "CVE-2026-45829"
+              ],
+              "description": "A pre-authentication, code injection vulnerability in version 1.0.0 or later of the ChromaDB Python project allows an unauthenticated attacker to run arbitrary code on the server by sending a malicious model repository and trust_remote_code set to true in the /api/v2/tenants/{tenant}/databases/{db}/collections endpoint."
+            },
+            {
+              "id": "PYSEC-2026-311",
+              "fix_versions": [],
+              "aliases": [
+                "GHSA-f4j7-r4q5-qw2c",
+                "CVE-2026-45829"
+              ],
+              "description": "A pre-authentication, code injection vulnerability in version 1.0.0 or later of the ChromaDB Python project allows an unauthenticated attacker to run arbitrary code on the server by sending a malicious model repository and trust_remote_code set to true in the /api/v2/tenants/{tenant}/databases/{db}/collections endpoint."
+            },
+            {
+              "id": "PYSEC-2026-3814",
+              "fix_versions": [],
+              "aliases": [
+                "GHSA-36p7-vc44-83pf",
+                "CVE-2026-45833"
+              ],
+              "description": "A code injection vulnerability in version 0.4.17 or later of the ChromaDB Python project allows an authenticated attacker to run arbitrary code on the server by sending a malicious model repository and trust_remote_code set to true in the /api/v2/tenants/default_tenant/databases/default_database/collections/{collection_id} if they have the UPDATE_COLLECTION permission."
+            },
+            {
+              "id": "PYSEC-2026-3815",
+              "fix_versions": [],
+              "aliases": [
+                "GHSA-xph7-9rjv-w5fr",
+                "CVE-2026-45831"
+              ],
+              "description": "The SimpleRBACAuthorizationProvider authorization provider in versions 0.5.0 or later of the ChromaDB Python project evaluates whether a user holds a given permission but never checks which tenant, database, or collection that permission applies to allowing users to perform cross tenant actions."
+            },
+            {
+              "id": "PYSEC-2026-3813",
+              "fix_versions": [],
+              "aliases": [
+                "GHSA-2wm9-hf6c-p5cr",
+                "CVE-2026-45830"
+              ],
+              "description": "A lack of authorization validation in version 0.4.17 or later of the ChromaDB Python project allows any authenticated users to arbitrarily read, write, update, or delete data in any tenant's collection regardless of which tenant they belong to."
+            }
+          ]
+        },
+        {
+          "name": "click",
+          "version": "8.5.1",
+          "vulns": []
+        },
+        {
+          "name": "colorama",
+          "version": "0.4.6",
+          "vulns": []
+        },
+        {
+          "name": "cyclonedx-python-lib",
+          "version": "11.14.0",
+          "vulns": []
+        },
+        {
+          "name": "defusedxml",
+          "version": "0.7.1",
+          "vulns": []
+        },
+        {
+          "name": "distro",
+          "version": "1.9.0",
+          "vulns": []
+        },
+        {
+          "name": "django",
+          "version": "6.1.3",
+          "vulns": []
+        },
+        {
+          "name": "durationpy",
+          "version": "0.12",
+          "vulns": []
+        },
+        {
+          "name": "filelock",
+          "version": "4.3.2",
+          "vulns": []
+        },
+        {
+          "name": "flatbuffers",
+          "version": "25.12.19",
+          "vulns": []
+        },
+        {
+          "name": "frozenlist",
+          "version": "1.8.0",
+          "vulns": []
+        },
+        {
+          "name": "fsspec",
+          "version": "2026.9.0",
+          "vulns": []
+        },
+        {
+          "name": "googleapis-common-protos",
+          "version": "1.76.0",
+          "vulns": []
+        },
+        {
+          "name": "grpcio",
+          "version": "1.86.0",
+          "vulns": []
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0",
+          "vulns": []
+        },
+        {
+          "name": "hf-xet",
+          "version": "1.8.0",
+          "vulns": []
+        },
+        {
+          "name": "httpcore",
+          "version": "1.0.9",
+          "vulns": []
+        },
+        {
+          "name": "httpcore2",
+          "version": "2.17.0",
+          "vulns": []
+        },
+        {
+          "name": "httptools",
+          "version": "0.9.0",
+          "vulns": []
+        },
+        {
+          "name": "httpx",
+          "version": "0.29.0",
+          "vulns": []
+        },
+        {
+          "name": "httpx-sse",
+          "version": "0.4.3",
+          "vulns": []
+        },
+        {
+          "name": "httpx2",
+          "version": "2.17.0",
+          "vulns": []
+        },
+        {
+          "name": "huggingface-hub",
+          "version": "2.5.0",
+          "vulns": []
+        },
+        {
+          "name": "idna",
+          "version": "3.20",
+          "vulns": []
+        },
+        {
+          "name": "importlib-resources",
+          "version": "7.1.0",
+          "vulns": []
+        },
+        {
+          "name": "jiter",
+          "version": "0.19.0",
+          "vulns": []
+        },
+        {
+          "name": "jsonpatch",
+          "version": "1.48",
+          "vulns": []
+        },
+        {
+          "name": "jsonpath-python",
+          "version": "1.1.6",
+          "vulns": []
+        },
+        {
+          "name": "jsonpointer",
+          "version": "3.12",
+          "vulns": []
+        },
+        {
+          "name": "jsonschema",
+          "version": "4.26.0",
+          "vulns": []
+        },
+        {
+          "name": "jsonschema-specifications",
+          "version": "2025.9.1",
+          "vulns": []
+        },
+        {
+          "name": "kubernetes",
+          "version": "37.0.3",
+          "vulns": []
+        },
+        {
+          "name": "langchain",
+          "version": "1.5.2",
+          "vulns": []
+        },
+        {
+          "name": "langchain-chroma",
+          "version": "1.2.0",
+          "vulns": []
+        },
+        {
+          "name": "langchain-classic",
+          "version": "1.1.0",
+          "vulns": []
+        },
+        {
+          "name": "langchain-community",
+          "version": "0.4.2",
+          "vulns": []
+        },
+        {
+          "name": "langchain-core",
+          "version": "1.8.5",
+          "vulns": []
+        },
+        {
+          "name": "langchain-openai",
+          "version": "1.8.5",
+          "vulns": []
+        },
+        {
+          "name": "langchain-openrouter",
+          "version": "0.3.0",
+          "vulns": []
+        },
+        {
+          "name": "langchain-protocol",
+          "version": "0.0.22",
+          "vulns": []
+        },
+        {
+          "name": "langchain-text-splitters",
+          "version": "1.2.0",
+          "vulns": []
+        },
+        {
+          "name": "langgraph",
+          "version": "1.2.25",
+          "vulns": []
+        },
+        {
+          "name": "langgraph-checkpoint",
+          "version": "4.3.2",
+          "vulns": []
+        },
+        {
+          "name": "langgraph-prebuilt",
+          "version": "1.1.3",
+          "vulns": []
+        },
+        {
+          "name": "langgraph-sdk",
+          "version": "0.4.14",
+          "vulns": []
+        },
+        {
+          "name": "langsmith",
+          "version": "0.16.5",
+          "vulns": []
+        },
+        {
+          "name": "license-expression",
+          "version": "30.4.4",
+          "vulns": []
+        },
+        {
+          "name": "markdown-it-py",
+          "version": "4.3.0",
+          "vulns": []
+        },
+        {
+          "name": "mdurl",
+          "version": "0.1.2",
+          "vulns": []
+        },
+        {
+          "name": "mmh3",
+          "version": "5.3.1",
+          "vulns": []
+        },
+        {
+          "name": "msgpack",
+          "version": "1.2.4",
+          "vulns": []
+        },
+        {
+          "name": "multidict",
+          "version": "7.2.1",
+          "vulns": []
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.5",
+          "vulns": []
+        },
+        {
+          "name": "oauthlib",
+          "version": "4.0.1",
+          "vulns": []
+        },
+        {
+          "name": "onnxruntime",
+          "version": "1.32.0",
+          "vulns": []
+        },
+        {
+          "name": "openai",
+          "version": "3.63.0",
+          "vulns": []
+        },
+        {
+          "name": "openrouter",
+          "version": "1.3.230",
+          "vulns": []
+        },
+        {
+          "name": "opentelemetry-api",
+          "version": "1.45.3",
+          "vulns": []
+        },
+        {
+          "name": "opentelemetry-exporter-otlp-common",
+          "version": "0.66b3",
+          "vulns": []
+        },
+        {
+          "name": "opentelemetry-exporter-otlp-proto-common",
+          "version": "1.45.3",
+          "vulns": []
+        },
+        {
+          "name": "opentelemetry-exporter-otlp-proto-grpc",
+          "version": "1.45.3",
+          "vulns": []
+        },
+        {
+          "name": "opentelemetry-proto",
+          "version": "1.45.3",
+          "vulns": []
+        },
+        {
+          "name": "opentelemetry-sdk",
+          "version": "1.45.3",
+          "vulns": []
+        },
+        {
+          "name": "opentelemetry-semantic-conventions",
+          "version": "0.66b3",
+          "vulns": []
+        },
+        {
+          "name": "orjson",
+          "version": "3.13.0",
+          "vulns": []
+        },
+        {
+          "name": "ormsgpack",
+          "version": "1.13.1",
+          "vulns": []
+        },
+        {
+          "name": "overrides",
+          "version": "7.7.0",
+          "vulns": []
+        },
+        {
+          "name": "packageurl-python",
+          "version": "0.17.6",
+          "vulns": []
+        },
+        {
+          "name": "packaging",
+          "version": "26.4",
+          "vulns": []
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0",
+          "vulns": []
+        },
+        {
+          "name": "pip",
+          "version": "26.3",
+          "vulns": []
+        },
+        {
+          "name": "pip-api",
+          "version": "0.0.35",
+          "vulns": []
+        },
+        {
+          "name": "pip-audit",
+          "version": "2.10.1",
+          "vulns": []
+        },
+        {
+          "name": "pip-requirements-parser",
+          "version": "32.0.1",
+          "vulns": []
+        },
+        {
+          "name": "platformdirs",
+          "version": "4.14.9",
+          "vulns": []
+        },
+        {
+          "name": "propcache",
+          "version": "0.5.4",
+          "vulns": []
+        },
+        {
+          "name": "protobuf",
+          "version": "7.36.2",
+          "vulns": []
+        },
+        {
+          "name": "py-serializable",
+          "version": "2.2.0",
+          "vulns": []
+        },
+        {
+          "name": "pybase64",
+          "version": "1.5.2",
+          "vulns": []
+        },
+        {
+          "name": "pydantic",
+          "version": "2.14.4",
+          "vulns": []
+        },
+        {
+          "name": "pydantic-core",
+          "version": "2.50.5",
+          "vulns": []
+        },
+        {
+          "name": "pydantic-settings",
+          "version": "2.16.3",
+          "vulns": []
+        },
+        {
+          "name": "pygments",
+          "version": "2.21.0",
+          "vulns": []
+        },
+        {
+          "name": "pyparsing",
+          "version": "3.3.3",
+          "vulns": []
+        },
+        {
+          "name": "pypdf",
+          "version": "6.21.4",
+          "vulns": []
+        },
+        {
+          "name": "pypika",
+          "version": "0.51.1",
+          "vulns": []
+        },
+        {
+          "name": "pyproject-hooks",
+          "version": "1.3.3",
+          "vulns": []
+        },
+        {
+          "name": "python-dateutil",
+          "version": "4.0.0",
+          "vulns": []
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.4",
+          "vulns": []
+        },
+        {
+          "name": "pyyaml",
+          "version": "6.0.4",
+          "vulns": []
+        },
+        {
+          "name": "referencing",
+          "version": "0.37.0",
+          "vulns": []
+        },
+        {
+          "name": "regex",
+          "version": "2026.12.2",
+          "vulns": []
+        },
+        {
+          "name": "requests",
+          "version": "2.34.2",
+          "vulns": []
+        },
+        {
+          "name": "requests-oauthlib",
+          "version": "2.0.0",
+          "vulns": []
+        },
+        {
+          "name": "requests-toolbelt",
+          "version": "1.0.0",
+          "vulns": []
+        },
+        {
+          "name": "rich",
+          "version": "15.0.0",
+          "vulns": []
+        },
+        {
+          "name": "rpds-py",
+          "version": "2026.9.1",
+          "vulns": []
+        },
+        {
+          "name": "shellingham",
+          "version": "1.5.4",
+          "vulns": []
+        },
+        {
+          "name": "sniffio",
+          "version": "1.3.1",
+          "vulns": []
+        },
+        {
+          "name": "sortedcontainers",
+          "version": "2.4.0",
+          "vulns": []
+        },
+        {
+          "name": "sqlalchemy",
+          "version": "2.1.9",
+          "vulns": []
+        },
+        {
+          "name": "sqlparse",
+          "version": "0.6.1",
+          "vulns": []
+        },
+        {
+          "name": "tenacity",
+          "version": "9.2.1",
+          "vulns": []
+        },
+        {
+          "name": "tiktoken",
+          "version": "0.14.0",
+          "vulns": []
+        },
+        {
+          "name": "tokenizers",
+          "version": "0.23.3",
+          "vulns": []
+        },
+        {
+          "name": "tomli",
+          "version": "2.5.0",
+          "vulns": []
+        },
+        {
+          "name": "tomli-w",
+          "version": "1.2.0",
+          "vulns": []
+        },
+        {
+          "name": "tqdm",
+          "version": "4.70.1",
+          "vulns": []
+        },
+        {
+          "name": "truststore",
+          "version": "0.10.5",
+          "vulns": []
+        },
+        {
+          "name": "typer",
+          "version": "0.29.3",
+          "vulns": []
+        },
+        {
+          "name": "typing-extensions",
+          "version": "4.16.0",
+          "vulns": []
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.5",
+          "vulns": []
+        },
+        {
+          "name": "tzdata",
+          "version": "2026.6",
+          "vulns": []
+        },
+        {
+          "name": "urllib3",
+          "version": "2.8.0",
+          "vulns": []
+        },
+        {
+          "name": "uuid-utils",
+          "version": "0.20.0",
+          "vulns": []
+        },
+        {
+          "name": "uvicorn",
+          "version": "0.55.0",
+          "vulns": []
+        },
+        {
+          "name": "watchfiles",
+          "version": "1.3.0",
+          "vulns": []
+        },
+        {
+          "name": "websocket-client",
+          "version": "1.9.2",
+          "vulns": []
+        },
+        {
+          "name": "websockets",
+          "version": "17.4",
+          "vulns": []
+        },
+        {
+          "name": "xxhash",
+          "version": "4.1.0",
+          "vulns": []
+        },
+        {
+          "name": "yarl",
+          "version": "1.25.1",
+          "vulns": []
+        },
+        {
+          "name": "zstandard",
+          "version": "0.25.0",
+          "vulns": []
+        }
+      ],
+      "fixes": []
+    }
+  },
+  "tamanho_local_mib": {
+    "site_packages": 549.4,
+    "indice_chroma": 37.7,
+    "documentos": 48.6,
+    "limite": "Medição Windows inclui dependências de desenvolvimento. Linux/produção podem diferir; não é estimativa de RAM nem prova de capacidade."
+  },
+  "pendencias_destino": [
+    "Escolher plano/hospedagem compatível com disco persistente e recursos.",
+    "Instalar driver e validar banco real, concorrência e migração com backup.",
+    "Configurar e testar HTTPS/proxy, domínio, estáticos públicos e admin restrito.",
+    "Rever avisos do Chroma antes da liberação pública.",
+    "Validar retenção/logs privados, backup e restauração/reinício com dados preservados."
+  ],
+  "fontes": {
+    "django": "https://docs.djangoproject.com/en/6.1/ref/databases/",
+    "chroma": "https://cookbook.chromadb.dev/core/system_constraints/",
+    "pythonanywhere": "https://help.pythonanywhere.com/pages/FreeAccountsFeatures/",
+    "allowlist": "https://www.pythonanywhere.com/whitelist/",
+    "render": "https://render.com/docs/free",
+    "oracle": "https://www.oracle.com/cloud/free/faq/"
+  },
+  "destino": {
+    "provedor": "PythonAnywhere",
+    "plano": "gratuito",
+    "usuario": "jucvfontes",
+    "status": "pacote_e_roteiro_prontos_aguardando_instalacao_no_servidor",
+    "confirmar": [
+      "Disponibilidade de MySQL na conta.",
+      "Cota livre e tamanho da instalação Linux.",
+      "Versão de Python/SQLite e compatibilidade/persistência do Chroma.",
+      "Domínio exato, HTTPS e testes após reload."
+    ],
+    "guia": "docs/operacao.md#pythonanywhere--conta-gratuita",
+    "deploy_realizado": false,
+    "mysql_disponivel": false,
+    "dominio_confirmado": false,
+    "objetivo": "demonstracao_para_banca_poucos_acessos",
+    "banco_demo": "sqlite"
+  }
+}

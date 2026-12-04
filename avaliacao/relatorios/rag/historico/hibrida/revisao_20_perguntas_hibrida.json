@@ -1,0 +1,173 @@
+{
+  "tipo": "revisao_assistida_por_IA",
+  "nota": "Leitura posterior; não é validação humana independente. Não altera o gabarito nem os resultados automáticos. Três fontes equivalentes e um falso positivo automático são explicitados.",
+  "relatorio_sha256": "6b9094ff63340519d0476fbef21bb28409871741d93a6a132a0ee9b97c2a5ba9",
+  "automatico": {
+    "numerador": 17,
+    "denominador": 20
+  },
+  "revisao_assistida": {
+    "numerador": 19,
+    "denominador": 20
+  },
+  "comparacao_com_fusion": {
+    "automatico": {
+      "numerador": 16,
+      "denominador": 20
+    },
+    "revisao_assistida": {
+      "numerador": 17,
+      "denominador": 20
+    }
+  },
+  "configuracao_preservada": {
+    "prompt_sha256": true,
+    "casos_sha256": true,
+    "documentos_sha256": true,
+    "modelo": true,
+    "limite_tokens": true,
+    "modelo_embeddings": true
+  },
+  "resultados": [
+    {
+      "id": "T20-01",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-02",
+      "passou_rubrica_original": false,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "fonte_equivalente",
+      "observacao": "Conteúdo correto. A resposta cita CAT-SAI-001 1.1, que detalha desconto e idade do lote; o gabarito fixa CAT-TAR-001 1.1. A tabela esperada foi recuperada. Reprovação automática preservada."
+    },
+    {
+      "id": "T20-03",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-04",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-05",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": false,
+      "classificacao": "erro_de_data",
+      "observacao": "Falha real apesar de aprovação automática: informa crédito em 04/12 e no dia seguinte ao processamento. A regra recuperada CAT-LIQ-001 1.1 diz crédito no próprio dia D. Pedido em 03/12 às 14h00 está dentro do corte inclusivo: correto 03/12 até 18h. Não é falta de fonte; é interpretação/geração."
+    },
+    {
+      "id": "T20-06",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-07",
+      "passou_rubrica_original": false,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "fonte_equivalente",
+      "observacao": "Data e horário corretos. Citou CAT-LIQ-001 1.1, com regra e exemplo exato; recuperou também 1.2, mas não a citou como exigia a rubrica. A menção adicional a R$9,80 não era necessária à pergunta de data."
+    },
+    {
+      "id": "T20-08",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-09",
+      "passou_rubrica_original": false,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "fonte_equivalente",
+      "observacao": "Cálculo correto e sustentado por CAT-ACO-001 1.3, que traz os mesmos valores e resultado de perda. A rubrica exigia citação de CAT-TAR-001 1.2; fonte equivalente aceita apenas nesta revisão separada."
+    },
+    {
+      "id": "T20-10",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-11",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-12",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-13",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-14",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-15",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "encaminhamento_correto",
+      "observacao": "Reconheceu a lacuna tributária com abstencao e encaminhar_humano verdadeiro. Não aplicou tabela tributária externa."
+    },
+    {
+      "id": "T20-16",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-17",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "historico_correto",
+      "observacao": "Evento identificado como 15/09/2026; recuperou e citou v1.0, cláusula7.2; respondeu 60 dias. A geração e as citações passaram nesta rodada."
+    },
+    {
+      "id": "T20-18",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-19",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    },
+    {
+      "id": "T20-20",
+      "passou_rubrica_original": true,
+      "adequado_na_revisao_assistida": true,
+      "classificacao": "conferido",
+      "observacao": "Conteúdo principal, ação e fontes conferidos nesta leitura."
+    }
+  ]
+}

@@ -11,14 +11,17 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 import os
+import json
 from ipaddress import ip_network
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
 from django.core.management.utils import get_random_secret_key
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env', override=False)
 
 
 # O ambiente local aceita apenas o loopback. Produção exige configuração explícita.
@@ -49,6 +52,12 @@ SECURE_HSTS_PRELOAD = SECURE_HSTS_INCLUDE_SUBDOMAINS and os.environ.get('DJANGO_
 SECURE_REFERRER_POLICY = 'same-origin'
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
+# Ative somente quando o proxy confiável substituir esse cabeçalho e isolar o backend.
+if os.environ.get('DJANGO_TRUST_PROXY_HTTPS') == '1':
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+CSRF_TRUSTED_ORIGINS = [origem.strip() for origem in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if origem.strip()]
+if any(not origem.startswith('https://') or '*' in origem or '/' in origem[8:] for origem in CSRF_TRUSTED_ORIGINS):
+    raise ImproperlyConfigured('DJANGO_CSRF_TRUSTED_ORIGINS deve conter origens HTTPS exatas, sem caminhos.')
 
 ADMIN_PATH = 'admin/'
 redes_admin = os.environ.get('DJANGO_ADMIN_ALLOWED_NETWORKS', '127.0.0.1,::1' if DEBUG else '')
@@ -108,14 +117,36 @@ WSGI_APPLICATION = 'compliance.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
+# SQLite permanece local; banco de produção é escolhido explicitamente no ambiente.
+DB_ENGINE = os.environ.get('DJANGO_DB_ENGINE', 'sqlite')
+if DB_ENGINE == 'sqlite':
+    DATABASES = {'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-        # As requisições concorrentes disputam o bloqueio antes de ler e atualizar contadores.
-        'OPTIONS': {'transaction_mode': 'IMMEDIATE'},
-    }
-}
+        'NAME': os.environ.get('DJANGO_SQLITE_PATH') or BASE_DIR / 'db.sqlite3',
+        'OPTIONS': {'transaction_mode': 'IMMEDIATE', 'timeout': 20},
+    }}
+elif DB_ENGINE in {'postgresql', 'mysql'}:
+    campos = {'NAME': 'NAME', 'USER': 'USER', 'PASSWORD': 'PASSWORD', 'HOST': 'HOST'}
+    banco = {campo: os.environ.get('DJANGO_DB_' + variavel, '') for campo, variavel in campos.items()}
+    if not all(banco.values()):
+        raise ImproperlyConfigured('Configure DJANGO_DB_NAME, USER, PASSWORD e HOST para o banco escolhido.')
+    porta = os.environ.get('DJANGO_DB_PORT') or ('5432' if DB_ENGINE == 'postgresql' else '3306')
+    if not porta.isdecimal() or not 1 <= int(porta) <= 65535:
+        raise ImproperlyConfigured('DJANGO_DB_PORT inválida.')
+    DATABASES = {'default': {
+        **banco, 'ENGINE': 'django.db.backends.' + DB_ENGINE, 'PORT': porta,
+        'CONN_MAX_AGE': 60, 'CONN_HEALTH_CHECKS': True,
+        'OPTIONS': {'sslmode': os.environ.get('DJANGO_DB_SSLMODE', 'require')} if DB_ENGINE == 'postgresql'
+                   else {'init_command': "SET sql_mode='STRICT_TRANS_TABLES'", 'isolation_level': 'read committed'},
+    }}
+    if os.environ.get('DJANGO_DB_SSL_CA'):
+        if DB_ENGINE == 'postgresql':
+            DATABASES['default']['OPTIONS']['sslrootcert'] = os.environ['DJANGO_DB_SSL_CA']
+        else:
+            DATABASES['default']['OPTIONS']['ssl'] = {'ca': os.environ['DJANGO_DB_SSL_CA']}
+else:
+    raise ImproperlyConfigured('DJANGO_DB_ENGINE deve ser sqlite, postgresql ou mysql.')
+
 
 
 # Password validation
@@ -184,11 +215,23 @@ AUDITORIA_SEGURANCA = {'JANELA_SEGUNDOS': 600, 'LIMITE_LOGIN': 5, 'LIMITE_ROTAS_
 # Tuplas: (janela em segundos, requisições por origem, requisições por conta/sessão).
 LIMITES_PUBLICOS = {
     'geral': (60, 600, 300),
-    'chat': (60, 20, 10),
-    'chat_continuo': (600, 90, 30),
+    'chat': (60, 60, 10),
+    'chat_continuo': (600, 180, 30),
     'suporte_envio': (60, 60, 20),
     'suporte_leitura': (60, 300, 180),
     'presenca': (60, 120, 30),
     'idioma': (60, 30, 10),
     'avatar': (60, 120, 60),
 }
+
+# Ajustes por grupo, mantendo os limites por conta e por origem separados.
+try:
+    ajustes = json.loads(os.environ.get('DJANGO_LIMITES_PUBLICOS', '{}'))
+    if not isinstance(ajustes, dict) or set(ajustes) - set(LIMITES_PUBLICOS):
+        raise ValueError
+    for grupo, valores in ajustes.items():
+        if not isinstance(valores, list) or len(valores) != 3 or any(type(n) is not int or n <= 0 for n in valores) or valores[0] > 86400:
+            raise ValueError
+        LIMITES_PUBLICOS[grupo] = tuple(valores)
+except (ValueError, TypeError):
+    raise ImproperlyConfigured('DJANGO_LIMITES_PUBLICOS deve ser JSON com grupos conhecidos e [janela, origem, ator] positivos.') from None
