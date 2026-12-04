@@ -47,6 +47,8 @@ class ChatRagTests(TestCase):
         self.assertContains(response, "Fontes da resposta")
         self.assertContains(response, "Manual CAT ECONOMY")
         self.assertContains(response, "7.2")
+        self.assertNotContains(response, "Data de referência:")
+        self.assertNotContains(response, 'class="horario"')
         self.assertNotContains(response, "Espereeeee")
         mensagens = MensagemChatBot.objects.filter(conta=self.conta).order_by("pk")
         self.assertEqual(mensagens.count(), 2)
@@ -55,6 +57,22 @@ class ChatRagTests(TestCase):
         self.assertTrue(mensagens[1].eh_do_bot)
         self.assertEqual(mensagens[1].resposta_rag, self.resposta)
 
+    def test_historico_exibe_uma_data_por_dia_no_fuso_de_sao_paulo(self):
+        chat = Chat.objects.create(conta=self.conta)
+        agora = datetime(2026, 12, 4, 4, tzinfo=UTC)
+        for dia, hora in ((1, 12), (3, 12), (4, 2), (4, 4), (4, 7)):
+            MensagemChatBot.objects.create(
+                conta=self.conta, chat=chat, conteudo="Mensagem de teste",
+                eh_do_bot=False, criada_em=datetime(2026, 12, dia, hora, tzinfo=UTC),
+            )
+        with patch("django.utils.timezone.now", return_value=agora):
+            response = self.client.get(reverse("chat", args=[chat.pk]))
+        for dia, rotulo in (("2026-12-01", "01/12/2026"), ("2026-12-03", "Ontem"), ("2026-12-04", "Hoje")):
+            self.assertContains(
+                response, f'<time class="dia-mensagens" data-dia="{dia}" datetime="{dia}">{rotulo}</time>',
+                count=1, html=True,
+            )
+
     def test_fontes_continuam_no_historico_depois_de_recarregar(self):
         self.enviar()
         chat = Chat.objects.get(conta=self.conta)
@@ -62,6 +80,26 @@ class ChatRagTests(TestCase):
         response = self.client.get(reverse("chat", args=[chat.pk]))
         self.assertContains(response, self.resposta["citacoes"][0]["trecho"])
         self.rag.assert_not_called()
+
+    def test_visitante_abre_historico_do_chat_e_do_suporte(self):
+        visitante = Client()
+        query = {"aba": uuid4()}
+        inicio = reverse("index", query=query)
+        visitante.get(inicio)
+
+        chat = visitante.post(inicio, {"mensagem": "Qual e o prazo para resgate?"})
+        suporte = visitante.post(
+            reverse("suporte", query=query), {"mensagem": "Preciso de ajuda"},
+        )
+
+        for conversa, mensagem in (
+            (chat, self.resposta["conclusao"]),
+            (suporte, "Preciso de ajuda"),
+        ):
+            self.assertEqual(conversa.status_code, 302)
+            historico = visitante.get(conversa.url)
+            self.assertContains(historico, mensagem)
+            self.assertContains(historico, 'class="dia-mensagens"', count=1)
 
     def test_data_recebida_e_enviada_ao_rag_e_salva_na_pergunta(self):
         agora = datetime(2026, 12, 4, 2, 30, tzinfo=UTC)

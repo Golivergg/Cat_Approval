@@ -12,6 +12,9 @@ class Element {
   removeAttribute(key) { delete this.attributes[key]; }
   addEventListener(type, callback) { this[type] = callback; }
   querySelector(selector) { return selector === ".mensagem" ? this.children.find(item => item.className?.includes("mensagem-")) || null : null; }
+  querySelectorAll(selector) { return selector === "[data-dia]" ? this.children.filter(item => item.dataset.dia) : []; }
+  hasAttribute(key) { return key === "data-dia" && Boolean(this.dataset.dia); }
+  get previousElementSibling() { return this.parent?.children[this.parent.children.indexOf(this) - 1]; }
   focus() {}
 }
 const form = new Element(), button = new Element(), field = new Element(), state = new Element(), list = new Element(), hello = new Element(), chat = new Element();

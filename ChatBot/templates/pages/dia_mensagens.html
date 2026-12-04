@@ -1,0 +1,2 @@
+{% load i18n %}
+<time class="dia-mensagens" data-dia="{{ dia }}" datetime="{{ dia }}">{% if dia == dia_hoje %}{% translate "Hoje" %}{% elif dia == dia_ontem %}{% translate "Ontem" %}{% else %}{{ mensagem.criada_em|date:"SHORT_DATE_FORMAT" }}{% endif %}</time>

@@ -58,14 +58,18 @@ function mostrarMensagemEnviada(texto) {
     paragrafo.textContent = linha;
     balao.append(paragrafo);
   }
-  const horario = document.createElement("time");
-  horario.className = "horario";
-  const agora = new Date();
-  horario.dateTime = agora.toISOString();
-  horario.textContent = new Intl.DateTimeFormat(document.documentElement.lang, {timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short"}).format(agora);
-  corpo.append(balao, horario);
+  corpo.append(balao);
   mensagem.append(corpo);
   lista.hidden = false;
+  const dia = new Intl.DateTimeFormat("sv-SE", {timeZone: "America/Sao_Paulo", dateStyle: "short"}).format(new Date());
+  if ([...lista.querySelectorAll("[data-dia]")].at(-1)?.dataset.dia !== dia) {
+    const separador = document.createElement("time");
+    separador.className = "dia-mensagens";
+    separador.dataset.dia = dia;
+    separador.dateTime = dia;
+    separador.textContent = lista.dataset.hoje;
+    lista.append(separador);
+  }
   lista.append(mensagem);
   document.querySelector(".chat").classList.add("chat-ativo");
   const saudacao = document.querySelector(".chat > .saudacao");
@@ -138,7 +142,9 @@ formularioChat.addEventListener("submit", async (evento) => {
     if (!resposta.headers.get("content-type")?.includes("application/json")) throw new Error();
     const retorno = await resposta.json();
     if (resposta.status === 429 && retorno.erro) {
+      const separador = mensagem?.previousElementSibling;
       mensagem?.remove();
+      if (separador?.hasAttribute("data-dia")) separador.remove();
       const lista = document.getElementById("mensagens");
       if (mensagem && !lista.querySelector(".mensagem")) {
         lista.hidden = true;

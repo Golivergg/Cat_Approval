@@ -16,6 +16,12 @@ msgstr "I don't have an account yet"
 msgid "Ajuda"
 msgstr "Help"
 
+msgid "Hoje"
+msgstr "Today"
+
+msgid "Ontem"
+msgstr "Yesterday"
+
 msgid "Assunto"
 msgstr "Subject"
 
@@ -24,6 +30,12 @@ msgstr "Support requests"
 
 msgid "Atendimentos de suporte"
 msgstr "Support requests"
+
+msgid "Gestão de salas"
+msgstr "Room management"
+
+msgid "Voltar ao suporte"
+msgstr "Back to support"
 
 msgid "Atualizar atendimentos"
 msgstr "Refresh support requests"
@@ -102,9 +114,6 @@ msgstr "Incorrect email or password."
 
 msgid "Entrar"
 msgstr "Sign in"
-
-msgid "Entrar com Google"
-msgstr "Sign in with Google"
 
 msgid "Entre em contato com o nosso suporte"
 msgstr "Contact our support team"
@@ -231,9 +240,6 @@ msgstr "Collapse sidebar"
 
 msgid "Registrar"
 msgstr "Sign up"
-
-msgid "Registrar com Google"
-msgstr "Sign up with Google"
 
 msgid "Sair"
 msgstr "Sign out"

@@ -13,12 +13,19 @@ function atualizarSuporte(dados, enviado = false) {
   }
   if (!historicoSuporte) return;
 
-  const novos = [...parser.parseFromString(dados.mensagens, "text/html").querySelectorAll("[data-mensagem]")];
+  const novos = [...parser.parseFromString(dados.mensagens, "text/html").body.children];
   const atuais = [...historicoSuporte.children];
-  if (atuais.length === novos.length && atuais.every((el, i) => el.dataset.mensagem === novos[i].dataset.mensagem)) return;
+  const mesmoInicio = atuais.every((el, i) => novos[i] &&
+    el.dataset.mensagem === novos[i].dataset.mensagem && el.dataset.dia === novos[i].dataset.dia);
+  if (mesmoInicio) {
+    for (const [i, el] of atuais.entries()) {
+      if (el.dataset.dia && el.textContent !== novos[i].textContent) el.textContent = novos[i].textContent;
+    }
+    if (atuais.length === novos.length) return;
+  }
   const noFim = historicoSuporte.scrollHeight - historicoSuporte.scrollTop - historicoSuporte.clientHeight < 32;
   const posicao = historicoSuporte.scrollTop;
-  if (atuais.every((el, i) => el.dataset.mensagem === novos[i]?.dataset.mensagem)) {
+  if (mesmoInicio) {
     historicoSuporte.append(...novos.slice(atuais.length));
   } else {
     historicoSuporte.replaceChildren(...novos);

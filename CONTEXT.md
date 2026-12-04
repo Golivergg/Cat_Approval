@@ -1,6 +1,6 @@
 # Contexto de desenvolvimento do Cat Approval
 
-O Cat Approval é um projeto Django com contas, chats e visitantes temporários. O chat web consulta o RAG no servidor e salva a resposta com suas fontes. O mesmo RAG pode ser executado no terminal com documentos fictícios. Pagamentos, cupons, planos e login com Google ainda não fazem parte do fluxo web.
+O Cat Approval é um projeto Django com contas, chats e visitantes temporários. O chat web consulta o RAG no servidor e salva a resposta com suas fontes. O mesmo RAG pode ser executado no terminal com documentos fictícios. Pagamentos, cupons e planos ainda não fazem parte do fluxo web.
 
 ## Regras para mudanças
 
@@ -59,7 +59,8 @@ movimentações, ordens ou mudanças de estado.
 
 - O histórico de suporte usa `Conversas` e `MensagemConversas`. Abrir um atendimento não transfere o histórico do bot. As mensagens de suporte não são consultadas pelo RAG.
 - Contas comuns só leem e escrevem nas próprias conversas. Para conceder acesso à caixa de atendimento, um administrador autorizado atribui a permissão **Pode atender conversas de suporte** no painel do Django, diretamente ou por grupo. A permissão concede acesso à caixa de suporte sem exigir acesso ao painel do Django. O cadastro público não concede permissões.
-- Visitantes usam a mesma conta temporária ao navegar entre o bot e o suporte. O histórico de suporte é removido com essa conta ou transferido para a conta autenticada ao entrar ou se cadastrar enquanto a sessão de visitante está válida.
+- A página inicial de atendentes é a caixa de suporte. Essa equipe pode responder a salas de clientes já abertas e tem o envio ao chatbot bloqueado pelo servidor. Salas antigas de contas que hoje têm a permissão de atendimento ficam fora da caixa.
+- Visitantes usam a mesma conta temporária ao navegar entre o bot e o suporte. O histórico de suporte é removido com essa conta ou transferido para a conta comum ao entrar ou se cadastrar enquanto a sessão de visitante está válida.
 - Com JavaScript, as telas de suporte abertas consultam as atualizações periodicamente. Cada consulta verifica propriedade ou permissão no servidor. As consultas de visitante são somente leitura e a renovação da presença continua no fluxo separado.
 
 ## Idioma

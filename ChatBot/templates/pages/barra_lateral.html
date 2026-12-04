@@ -4,11 +4,6 @@
 
   <div class="conteudo-barra" id="conteudo-barra">
     <nav class="navegacao-chats" aria-labelledby="titulo-chats">
-      {% if perms.ChatBot.atender_suporte %}
-        <a class="botao botao-texto acesso-atendimentos" href="{% url 'suporte' %}">
-          {% include "pages/icone.html" with icone="suporte" only %} <span>{% translate "Suporte" %}</span>
-        </a>
-      {% endif %}
       <a class="botao botao-primario novo-chat" href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" rel="noopener">
         {% include "pages/icone.html" with icone="adicionar" only %} {% translate "Novo chat" %}
       </a>

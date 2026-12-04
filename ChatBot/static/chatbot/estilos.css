@@ -132,16 +132,34 @@ button:disabled { cursor: not-allowed; }
 
 .conteudo-barra { min-height: 0; flex: 1; display: flex; flex-direction: column; }
 .navegacao-chats { flex: 1; overflow: auto; padding: 1rem .25rem; }
-.novo-chat, .acesso-atendimentos { width: 100%; justify-content: flex-start; padding-inline: .65rem; }
+.novo-chat { width: 100%; justify-content: flex-start; padding-inline: .65rem; }
 .navegacao-chats .icone { width: 1.15rem; height: 1.15rem; }
-.acesso-atendimentos { margin-bottom: .35rem; color: var(--texto-secundario); }
-.acesso-atendimentos:hover { color: var(--texto); }
 .navegacao-chats h2 {
   margin: 1.65rem .65rem .45rem;
   color: var(--texto-secundario);
   font-size: .82rem;
   font-weight: 650;
   letter-spacing: .025em;
+}
+.cabecalho-gestao-salas {
+  margin: 0 .65rem .9rem;
+  padding-block-end: .75rem;
+  border-block-end: 1px solid var(--borda);
+}
+.rotulo-suporte {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  color: var(--texto);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.cabecalho-gestao-salas h2 {
+  margin: .25rem 0 0;
+  font-weight: 500;
+  letter-spacing: normal;
 }
 .lista-chats { list-style: none; margin: 0; padding: 0; }
 .lista-chats a {
@@ -372,7 +390,20 @@ button:disabled { cursor: not-allowed; }
 .mensagem-bot .balao-mensagem::after { inset-inline-end: calc(100% - 1px); transform: scaleX(-1); }
 .balao-mensagem p { margin: 0; white-space: pre-wrap; }
 .balao-mensagem p + p { margin-top: .5rem; }
-.horario { display: block; color: var(--texto-secundario); font-size: .8rem; margin: .25rem .1rem 0; }
+.dia-mensagens {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  color: var(--texto-secundario);
+  font-size: .8rem;
+  font-weight: 600;
+}
+.dia-mensagens::before, .dia-mensagens::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--borda);
+}
 .fontes-mensagem {
   margin-top: .4rem;
   padding: .35rem 0;
@@ -508,15 +539,19 @@ button:disabled { cursor: not-allowed; }
 .campo-acesso input, .conteudo-acesso .botao { min-height: clamp(2.85rem, 6dvh, 3.5rem); }
 .formulario-acesso .botao-primario { margin-top: .3rem; }
 .link-acesso { margin: .95rem 0 1.1rem; text-align: center; }
-.botao-google { width: 100%; border-color: var(--borda); color: var(--texto-secundario); }
-.botao-google span { font-size: 1.25em; font-weight: 800; }
 
 .painel-ajuda { max-width: min(25rem, calc(100vw - 2rem)); padding: 1.4rem; color: var(--texto); background: var(--fundo); border: 1px solid var(--borda); border-radius: .5rem; }
 .painel-ajuda::backdrop { background: rgb(0 0 0 / .55); }
 .painel-ajuda h2 { margin: 0; }
 .voltar-ao-bot { margin: 0 0 .45rem; justify-content: flex-start; padding-inline: .65rem; }
 .grupo-atendimento + .grupo-atendimento { margin-top: 1rem; }
-.grupo-atendimento h3 { margin: .55rem .65rem .25rem; color: var(--texto-secundario); font-size: .85rem; overflow-wrap: anywhere; }
+.grupo-atendimento h3 {
+  margin: 0 .65rem .2rem;
+  color: var(--texto);
+  font-size: .94rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
 .chat-suporte h1 { margin: 0 0 .65rem; font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.2; overflow-wrap: anywhere; }
 .chat-suporte .mensagens { margin-top: 0; }
 .balao-mensagem a { font-weight: 650; }

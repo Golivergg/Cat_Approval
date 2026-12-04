@@ -1,6 +1,10 @@
 {% load tz i18n %}
-<section class="mensagens" id="mensagens" aria-label="{% translate 'Mensagens' %}" tabindex="0"{% if not mensagens %} hidden{% endif %}>
+<section class="mensagens" id="mensagens" aria-label="{% translate 'Mensagens' %}" data-hoje="{% translate 'Hoje' %}" tabindex="0"{% if not mensagens %} hidden{% endif %}>
+  {% timezone "America/Sao_Paulo" %}
   {% for mensagem in mensagens %}
+    {% with dia=mensagem.criada_em|date:"Y-m-d" %}
+      {% ifchanged dia %}{% include "pages/dia_mensagens.html" %}{% endifchanged %}
+    {% endwith %}
     <article class="mensagem {% if mensagem.eh_do_bot %}mensagem-bot{% else %}mensagem-usuario{% endif %}">
       <div class="corpo-mensagem">
         <div class="balao-mensagem">
@@ -16,12 +20,8 @@
                 <a href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>{% translate "Entre em contato com o nosso suporte" %}</a>
                 {% translate "para tentar sanar suas dúvidas." %}</p>
             {% endif %}
-            {% if mensagem.resposta_rag.data_referencia and mensagem.resposta_rag.status != "conversa" %}<p><small>{% translate "Data de referência:" %} {{ mensagem.resposta_rag.data_referencia }}</small></p>{% endif %}
           {% endif %}
         </div>
-        {% timezone "America/Sao_Paulo" %}
-          <time class="horario" datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'SHORT_DATETIME_FORMAT' }}</time>
-        {% endtimezone %}
         {% if mensagem.eh_do_bot and mensagem.resposta_rag.citacoes and mensagem.resposta_rag.status != "abstencao" and mensagem.resposta_rag.status != "solicitar_dados" %}
           <details class="fontes-mensagem">
             <summary>{% translate "Fontes da resposta" %}</summary>
@@ -40,4 +40,5 @@
       </div>
     </article>
   {% endfor %}
+  {% endtimezone %}
 </section>

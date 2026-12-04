@@ -5,7 +5,6 @@
 {% block enviar_acesso %}{% translate "Confirmar" %}{% endblock %}
 {% block opcoes_acesso %}
 <p class="link-acesso"><a href="{% url 'login' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>{% translate "Já tenho uma conta" %}</a></p>
-<button class="botao botao-google" type="button" disabled><span aria-hidden="true">G</span> {% translate "Registrar com Google" %}</button>
 {% endblock %}
 {% block presenca_acesso %}
   {% if visitante %}

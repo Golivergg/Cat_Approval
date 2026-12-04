@@ -1,5 +1,9 @@
 {% load tz i18n %}
+{% timezone "America/Sao_Paulo" %}
 {% for mensagem in mensagens %}
+  {% with dia=mensagem.criada_em|date:"Y-m-d" %}
+    {% ifchanged dia %}{% include "pages/dia_mensagens.html" %}{% endifchanged %}
+  {% endwith %}
   <article class="mensagem {% if mensagem.eh_do_usuario != atendente %}mensagem-usuario{% else %}mensagem-bot{% endif %}" data-mensagem="{{ mensagem.pk }}">
     <div class="corpo-mensagem">
       <div class="balao-mensagem">
@@ -11,9 +15,7 @@
         </strong>
         {{ mensagem.conteudo|linebreaks }}
       </div>
-      {% timezone "America/Sao_Paulo" %}
-        <time class="horario" datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'SHORT_DATETIME_FORMAT' }}</time>
-      {% endtimezone %}
     </div>
   </article>
 {% endfor %}
+{% endtimezone %}

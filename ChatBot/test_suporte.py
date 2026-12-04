@@ -1,12 +1,13 @@
+from datetime import UTC, datetime
 from unittest.mock import patch
 from uuid import uuid4
 
 from django.contrib.auth import get_user_model
-from django.contrib.auth.models import Permission
+from django.contrib.auth.models import Group, Permission
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from .models import Conversas, MensagemConversas, Usuario, Visitante
+from .models import Chat, Conversas, MensagemConversas, Usuario, Visitante
 from .services.visitantes import transferir_chats
 
 
@@ -44,10 +45,7 @@ class SuporteTests(TestCase):
         self.assertContains(self.client.get(rota), 'Voltar aos chats')
 
         self.client.force_login(self.atendente)
-        self.assertContains(
-            self.client.get(reverse('index')),
-            f'class="botao botao-texto acesso-atendimentos" href="{self.inicio}"',
-        )
+        self.assertRedirects(self.client.get(reverse('index')), self.inicio)
         caixa = self.client.get(self.inicio)
         self.assertContains(caixa, '<h3>Ana</h3>', html=True)
         self.assertContains(caixa, 'Podem confirmar o prazo de resgate?')
@@ -65,6 +63,44 @@ class SuporteTests(TestCase):
         self.assertContains(pagina, '&lt;script&gt;teste&lt;/script&gt;')
         self.assertNotContains(pagina, '<script>teste</script>')
         rag.assert_not_called()
+
+    @patch('ChatBot.views.responder_pergunta')
+    def test_area_de_atendimento_substitui_chat_e_mantem_configuracoes(self, rag):
+        conta = Usuario.objects.create(usuario_django=self.atendente, nome='Atendente')
+        chat = reverse('chat', args=[Chat.objects.create(conta=conta).pk])
+        self.client.force_login(self.atendente)
+
+        pagina = self.client.get(reverse('index'), follow=True)
+        self.assertContains(pagina, '<p class="rotulo-suporte">')
+        self.assertContains(pagina, 'Gestão de salas')
+        for texto in ('Novo atendimento', 'Voltar aos chats', 'id="enviar-mensagem"'):
+            self.assertNotContains(pagina, texto)
+        self.assertRedirects(self.client.get(chat), self.inicio)
+        for rota in (reverse('index'), chat):
+            self.assertEqual(self.client.post(rota, {'mensagem': 'Teste'}).status_code, 403)
+        configuracoes = self.client.post(reverse('set_language'), {
+            'language': 'en', 'next': reverse('configuracoes'),
+        }, follow=True)
+        self.assertContains(configuracoes, 'Room management')
+        self.assertContains(configuracoes, 'Back to support')
+        self.assertContains(configuracoes, 'id="formulario-idioma"')
+        rag.assert_not_called()
+
+    def test_equipe_so_atende_salas_de_clientes(self):
+        grupo = Group.objects.create(name='Equipe de suporte')
+        grupo.permissions.set(self.atendente.user_permissions.all())
+        self.outra.groups.add(grupo)
+        self.client.force_login(self.atendente)
+
+        for usuario in (self.atendente, self.outra):
+            conta = Usuario.objects.create(usuario_django=usuario, nome=usuario.username)
+            conversa = Conversas.objects.create(conta=conta, assunto='Sala antiga de atendimento')
+            rota = reverse('conversa_suporte', args=[conversa.pk])
+            self.assertEqual(self.client.get(rota).status_code, 404)
+            self.assertEqual(self.client.post(rota, {'mensagem': 'Teste'}).status_code, 404)
+
+        self.assertNotContains(self.client.get(self.inicio), 'Sala antiga de atendimento')
+        self.assertFalse(MensagemConversas.objects.exists())
 
     def test_usuario_comum_nao_acessa_conversa_alheia_mesmo_com_acesso_ao_painel(self):
         conversa, rota = self.abrir_atendimento()
@@ -160,6 +196,21 @@ class SuporteTests(TestCase):
         outro = Client()
         outro.force_login(self.outra)
         self.assertEqual(outro.get(rota, HTTP_ACCEPT='application/json').status_code, 404)
+
+    def test_conversa_exibe_datas_tambem_nas_atualizacoes_automaticas(self):
+        conversa, rota = self.abrir_atendimento()
+        conversa.mensagemconversas_set.update(criada_em=datetime(2026, 12, 3, 20, tzinfo=UTC))
+        agora = datetime(2026, 12, 4, 12, tzinfo=UTC)
+        texto = 'Outra mensagem no dia seguinte.'
+        self.client.post(rota, {'mensagem': texto})
+        conversa.mensagemconversas_set.filter(conteudo=texto).update(criada_em=agora)
+        with patch("django.utils.timezone.now", return_value=agora):
+            pagina = self.client.get(rota)
+            atualizacao = self.client.get(rota, HTTP_ACCEPT='application/json')
+        self.assertNotContains(pagina, f'<h1>{conversa.assunto}</h1>', html=True)
+        self.assertNotContains(pagina, 'Atualizar conversa')
+        self.assertIn('datetime="2026-12-03">Ontem</time>', atualizacao.json()['mensagens'])
+        self.assertIn('datetime="2026-12-04">Hoje</time>', atualizacao.json()['mensagens'])
 
     @patch('ChatBot.views.responder_pergunta')
     def test_ajuda_e_abstencao_oferecem_o_suporte(self, rag):

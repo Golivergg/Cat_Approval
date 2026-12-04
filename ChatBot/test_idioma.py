@@ -21,7 +21,7 @@ class IdiomaTests(TestCase):
         self.assertEqual(self.client.cookies[settings.LANGUAGE_COOKIE_NAME].value, 'en')
         for nome, texto in (
             ('index', 'How can I help?'),
-            ('login', 'Sign in with Google'),
+            ('login', "I don't have an account yet"),
             ('registro', 'Confirm password'),
             ('suporte', 'Contact support'),
         ):

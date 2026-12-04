@@ -1,10 +1,12 @@
 import logging
+from datetime import timedelta
 from uuid import UUID, uuid4
+from zoneinfo import ZoneInfo
 
 from django.contrib.auth import get_user_model, login
 from django.db import IntegrityError, transaction
 from django.db.models import Q
-from django.http import HttpResponse, HttpResponseBadRequest, HttpResponseGone, JsonResponse
+from django.http import HttpResponse, HttpResponseBadRequest, HttpResponseForbidden, HttpResponseGone, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
@@ -33,6 +35,13 @@ logger = logging.getLogger(__name__)
 SESSAO_VISITANTE = 'chat_visitante'
 LIMITE_MENSAGEM = 8_000
 LIMITE_TITULO_SUPORTE = 72
+FUSO_CONVERSAS = ZoneInfo('America/Sao_Paulo')
+PERMISSAO_SUPORTE = 'ChatBot.atender_suporte'
+
+
+def _datas_conversa():
+    hoje = timezone.localdate(timezone=FUSO_CONVERSAS)
+    return {'dia_hoje': hoje.isoformat(), 'dia_ontem': (hoje - timedelta(days=1)).isoformat()}
 
 
 def _ler_uuid(valor):
@@ -86,9 +95,11 @@ def entrar(request):
     form = LoginForm(request.POST if is_post else None, request=request)
     if is_post and form.is_valid():
         conta = _conta_do_usuario(form.usuario)
-        transferir_chats(visitante, conta)
+        atendente = form.usuario.has_perm(PERMISSAO_SUPORTE)
+        if not atendente:
+            transferir_chats(visitante, conta)
         login(request, form.usuario)
-        return redirect('index')
+        return redirect('suporte' if atendente else 'index')
 
     return render(request, 'pages/login.html', {'form': form, 'visitante': visitante})
 
@@ -124,6 +135,13 @@ def registrar(request):
 @never_cache
 @require_http_methods(['GET', 'HEAD', 'POST'])
 def index(request, chat_id=None, *, configuracoes_abertas=False):
+    if request.user.has_perm(PERMISSAO_SUPORTE):
+        if request.method == 'POST':
+            return HttpResponseForbidden()
+        if configuracoes_abertas and chat_id is None:
+            return suporte(request, configuracoes_abertas=True)
+        return redirect('configuracoes' if configuracoes_abertas else 'suporte')
+
     agora = timezone.now()
     limpar_visitantes_expirados(agora)
     conta, visitante = _conta_do_chat(request, agora)
@@ -159,7 +177,9 @@ def index(request, chat_id=None, *, configuracoes_abertas=False):
             url = reverse('chat', args=[chat.pk], query=query)
             if request.headers.get('Accept') == 'application/json':
                 mensagens = chat.mensagemchatbot_set.filter(conta=conta).order_by('criada_em', 'pk')
-                html = render_to_string('pages/mensagens.html', {'mensagens': mensagens, 'conta': conta, 'visitante': visitante}, request=request)
+                html = render_to_string('pages/mensagens.html', {
+                    'mensagens': mensagens, 'conta': conta, 'visitante': visitante, **_datas_conversa(),
+                }, request=request)
                 numero = chats.filter(pk__lte=chat.pk).count()
                 return JsonResponse({'mensagens': html, 'url': url, 'numero': numero, 'titulo': chat.titulo or _('Chat %(numero)s') % {'numero': numero}, 'configuracoes_url': reverse('configuracoes_chat', args=[chat.pk], query=query)})
             return redirect(url)
@@ -181,6 +201,7 @@ def index(request, chat_id=None, *, configuracoes_abertas=False):
         'erro': erro,
         'limite_mensagem': LIMITE_MENSAGEM,
         'configuracoes_abertas': configuracoes_abertas,
+        **_datas_conversa(),
     }, status=400 if erro else 200)
 
 
@@ -208,7 +229,7 @@ def _salvar_mensagens(conta, chat, conteudo, resposta, recebida_em):
 
 @never_cache
 @require_http_methods(['GET', 'HEAD', 'POST'])
-def suporte(request, conversa_id=None):
+def suporte(request, conversa_id=None, *, configuracoes_abertas=False):
     agora = timezone.now()
     json = request.headers.get('Accept') == 'application/json'
     if json and request.method == 'GET':
@@ -224,11 +245,12 @@ def suporte(request, conversa_id=None):
     else:
         limpar_visitantes_expirados(agora)
         conta, visitante = _conta_do_chat(request, agora)
-    atendente = request.user.has_perm('ChatBot.atender_suporte')
+    atendente = request.user.has_perm(PERMISSAO_SUPORTE)
     contexto = {
         'conta': conta,
         'visitante': visitante,
         'atendente': atendente,
+        'configuracoes_abertas': configuracoes_abertas,
         'limite_mensagem': LIMITE_MENSAGEM,
     }
     if conta is None:
@@ -240,9 +262,10 @@ def suporte(request, conversa_id=None):
 
     conversas = Conversas.objects.select_related('conta')
     if atendente:
+        atendentes = get_user_model().objects.with_perm(PERMISSAO_SUPORTE)
         conversas = conversas.filter(
             Q(conta__visitante__isnull=True) | Q(conta__visitante__expira_em__gt=agora),
-        ).order_by('conta__nome', 'conta_id', '-pk')
+        ).exclude(conta__usuario_django__in=atendentes).order_by('conta__nome', 'conta_id', '-pk')
     else:
         conversas = conversas.filter(conta=conta).order_by('-pk')
 
@@ -274,6 +297,7 @@ def suporte(request, conversa_id=None):
         'mensagens': conversa.mensagemconversas_set.order_by('criada_em', 'pk') if conversa else (),
         'conteudo': conteudo,
         'erro': erro,
+        **_datas_conversa(),
     })
     if json:
         if erro:
