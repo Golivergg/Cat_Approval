@@ -1,5 +1,6 @@
 from django.contrib.auth.views import LogoutView
 from django.urls import path
+from django.views.i18n import set_language
 
 from . import views
 
@@ -9,6 +10,7 @@ urlpatterns = [
     path('registro/', views.registrar, name='registro'),
     path('chats/<int:chat_id>/', views.index, name='chat'),
     path('configuracoes/', views.configuracoes, name='configuracoes'),
+    path('idioma/', set_language, name='set_language'),
     path('chats/<int:chat_id>/configuracoes/', views.configuracoes, name='configuracoes_chat'),
     path('suporte/', views.suporte, name='suporte'),
     path('suporte/<int:conversa_id>/', views.suporte, name='conversa_suporte'),

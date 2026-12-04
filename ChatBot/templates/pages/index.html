@@ -1,7 +1,8 @@
 {% extends "pages/base.html" %}
+{% load i18n %}
 {% load static %}
 
-{% block title %}{% if configuracoes_abertas %}Configurações · {% endif %}FunnyCat bot{% endblock %}
+{% block title %}{% if configuracoes_abertas %}{% translate "Configurações" %} · {% endif %}FunnyCat bot{% endblock %}
 
 {% block content %}
 <div class="aplicativo" id="aplicativo">
@@ -13,34 +14,26 @@
         <a class="voltar-chat"
            href="{% if chat_id %}{% url 'chat' chat_id %}{% else %}{% url 'index' %}{% endif %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}"
            data-navegacao-chat>
-          {% include "pages/icone.html" with icone="voltar" only %} Voltar ao chat
+          {% include "pages/icone.html" with icone="voltar" only %} {% translate "Voltar ao chat" %}
         </a>
       {% endif %}
-      <div class="acoes-conta">
-        {% if user.is_authenticated %}
-          {% if perms.ChatBot.atender_suporte %}
-            <a class="botao botao-texto" href="{% url 'suporte' %}">Atendimentos de suporte</a>
-          {% endif %}
-          <form action="{% url 'logout' %}" method="post">
-            {% csrf_token %}
-            <button class="botao {% if configuracoes_abertas %}botao-texto{% else %}botao-primario{% endif %}" type="submit">Sair</button>
-          </form>
-        {% else %}
+      {% if not user.is_authenticated %}
+        <div class="acoes-conta">
           {% include "pages/links_conta.html" %}
-        {% endif %}
-      </div>
+        </div>
+      {% endif %}
     </header>
 
     {% if configuracoes_abertas %}
       {% include "pages/configuracoes.html" %}
     {% else %}
       <div class="chat{% if numero_chat_atual %} chat-ativo{% endif %}">
-        <img class="foto-chat foto-gato" src="{% static 'chatbot/gato.png' %}" alt="Gato laranja deitado no sofá" width="768" height="512" />
+        <img class="foto-chat foto-gato" src="{% static 'chatbot/gato.png' %}" alt="{% translate 'Gato laranja deitado no sofá' %}" width="768" height="512" />
 
         {% if numero_chat_atual %}
-          <h1 class="somente-leitor">Chat {{ numero_chat_atual }}</h1>
+          <h1 class="somente-leitor">{% blocktranslate with numero=numero_chat_atual %}Chat {{ numero }}{% endblocktranslate %}</h1>
         {% else %}
-          <h1 class="saudacao">Como posso ajudar?</h1>
+          <h1 class="saudacao">{% translate "Como posso ajudar?" %}</h1>
         {% endif %}
 
         {% include "pages/mensagens.html" %}
@@ -51,10 +44,10 @@
 </div>
 
 <dialog class="painel-ajuda" id="painel-ajuda" aria-labelledby="titulo-ajuda">
-  <h2 id="titulo-ajuda">Ajuda</h2>
-  <p>Abra um novo chat para enviar uma pergunta ou use a busca da barra lateral para encontrar uma conversa.</p>
-  <p><a href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>Falar com o suporte</a></p>
-  <form method="dialog"><button class="botao botao-primario" type="submit">Fechar</button></form>
+  <h2 id="titulo-ajuda">{% translate "Ajuda" %}</h2>
+  <p>{% translate "Abra um novo chat para enviar uma pergunta ou use a busca da barra lateral para encontrar uma conversa." %}</p>
+  <p><a href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>{% translate "Falar com o suporte" %}</a></p>
+  <form method="dialog"><button class="botao botao-primario" type="submit">{% translate "Fechar" %}</button></form>
 </dialog>
 <script src="{% static 'chatbot/interface.js' %}" defer></script>
 {% if not configuracoes_abertas %}

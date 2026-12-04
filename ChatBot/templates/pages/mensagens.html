@@ -1,36 +1,36 @@
-{% load tz %}
-<section class="mensagens" id="mensagens" aria-label="Mensagens" tabindex="0"{% if not mensagens %} hidden{% endif %}>
+{% load tz i18n %}
+<section class="mensagens" id="mensagens" aria-label="{% translate 'Mensagens' %}" tabindex="0"{% if not mensagens %} hidden{% endif %}>
   {% for mensagem in mensagens %}
     <article class="mensagem {% if mensagem.eh_do_bot %}mensagem-bot{% else %}mensagem-usuario{% endif %}">
       <div class="corpo-mensagem">
         <div class="balao-mensagem">
           <span class="orelhas-balao" aria-hidden="true"></span>
-          <strong class="somente-leitor">{% if mensagem.eh_do_bot %}Bot{% else %}{{ conta.nome }}{% endif %}</strong>
+          <strong class="somente-leitor">{% if mensagem.eh_do_bot %}Bot{% elif visitante %}{% translate "Visitante" %}{% else %}{{ conta.nome }}{% endif %}</strong>
           {{ mensagem.conteudo|linebreaks }}
           {% if mensagem.eh_do_bot and mensagem.resposta_rag %}
-            {% if mensagem.resposta_rag.status == "conflito" %}<p><strong>Conflito entre as fontes.</strong></p>{% endif %}
+            {% if mensagem.resposta_rag.status == "conflito" %}<p><strong>{% translate "Conflito entre as fontes." %}</strong></p>{% endif %}
             {% if mensagem.resposta_rag.limite %}<p>{{ mensagem.resposta_rag.limite }}</p>{% endif %}
-            {% if mensagem.resposta_rag.encaminhar_humano %}<p><strong>Esta dúvida precisa de revisão de um responsável.</strong></p>{% endif %}
+            {% if mensagem.resposta_rag.encaminhar_humano %}<p><strong>{% translate "Esta dúvida precisa de revisão de um responsável." %}</strong></p>{% endif %}
             {% if mensagem.resposta_rag.status == "abstencao" %}
-              <p>Sinto muito por não conseguir responder.
-                <a href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>Entre em contato com o nosso suporte</a>
-                para tentar sanar suas dúvidas.</p>
+              <p>{% translate "Sinto muito por não conseguir responder." %}
+                <a href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>{% translate "Entre em contato com o nosso suporte" %}</a>
+                {% translate "para tentar sanar suas dúvidas." %}</p>
             {% endif %}
-            {% if mensagem.resposta_rag.data_referencia and mensagem.resposta_rag.status != "conversa" %}<p><small>Data de referência: {{ mensagem.resposta_rag.data_referencia }}</small></p>{% endif %}
+            {% if mensagem.resposta_rag.data_referencia and mensagem.resposta_rag.status != "conversa" %}<p><small>{% translate "Data de referência:" %} {{ mensagem.resposta_rag.data_referencia }}</small></p>{% endif %}
           {% endif %}
         </div>
         {% timezone "America/Sao_Paulo" %}
-          <time class="horario" datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'d/m/Y H:i' }}</time>
+          <time class="horario" datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'SHORT_DATETIME_FORMAT' }}</time>
         {% endtimezone %}
         {% if mensagem.eh_do_bot and mensagem.resposta_rag.citacoes %}
           <details class="fontes-mensagem">
-            <summary>Fontes da resposta</summary>
+            <summary>{% translate "Fontes da resposta" %}</summary>
             <ol>
               {% for fonte in mensagem.resposta_rag.citacoes %}
                 <li>
-                  <p><strong>{{ fonte.documento }}</strong> · versão {{ fonte.versao }} · cláusula {{ fonte.clausula }} · página {{ fonte.pagina }}</p>
-                  <p><small>{{ fonte.arquivo }} · Vigência: {{ fonte.vigente_desde }}{% if fonte.vigente_ate %} a {{ fonte.vigente_ate }}{% else %} em diante{% endif %}</small></p>
-                  {% if fonte.errata_origem %}<p><small>Errata de referência: {{ fonte.errata_origem }}</small></p>{% endif %}
+                  <p><strong>{{ fonte.documento }}</strong> · {% translate "versão" %} {{ fonte.versao }} · {% translate "cláusula" %} {{ fonte.clausula }} · {% translate "página" %} {{ fonte.pagina }}</p>
+                  <p><small>{{ fonte.arquivo }} · {% translate "Vigência:" %} {{ fonte.vigente_desde }}{% if fonte.vigente_ate %} {% translate "a" %} {{ fonte.vigente_ate }}{% else %} {% translate "em diante" %}{% endif %}</small></p>
+                  {% if fonte.errata_origem %}<p><small>{% translate "Errata de referência:" %} {{ fonte.errata_origem }}</small></p>{% endif %}
                   <blockquote>{{ fonte.trecho|linebreaksbr }}</blockquote>
                 </li>
               {% endfor %}

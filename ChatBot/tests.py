@@ -249,16 +249,17 @@ class IndexacaoTests(TestCase):
 
 
 class CorpusRealTests(TestCase):
-    def test_manifesto_aprova_apenas_tres_manuais_e_cinco_erratas(self):
+    def test_acervo_anterior_preserva_tres_manuais_e_cinco_erratas(self):
         sources = rag.carregar_fontes()
-        self.assertEqual(len(sources), 8)
+        anteriores = [info for info in sources.values() if info["tipo"] != "complementar"]
+        self.assertEqual(len(anteriores), 8)
         self.assertFalse(any("caderno" in path or "guia" in path or "gabarito" in path for path in sources))
         old = next(info for info in sources.values() if info["versao"] == "1.0")
         self.assertEqual(old["vigente_ate"], "2026-10-01")
 
     def test_cada_manual_real_tem_exatamente_56_clausulas(self):
         for relative, info in rag.carregar_fontes().items():
-            if info["tipo"] == "errata":
+            if info["tipo"] in {"errata", "complementar"}:
                 continue
             docs = rag.preparar_trechos(rag.PyPDFLoader(str(rag.PASTA_DOCUMENTOS / relative)).load(), info)
             self.assertEqual(len(docs), 56)
@@ -266,7 +267,7 @@ class CorpusRealTests(TestCase):
             self.assertTrue(all(re.fullmatch(r"\d+\.\d+", d.metadata["clausula"]) for d in docs))
             self.assertEqual(docs[0].metadata["pagina"], 5)
 
-    def test_indexacao_real_persiste_e_nao_reprocessa_os_oito_pdfs(self):
+    def test_indexacao_real_persiste_e_nao_reprocessa_pdfs_inalterados(self):
         with tempfile.TemporaryDirectory() as directory:
             store = None
             try:
@@ -279,7 +280,7 @@ class CorpusRealTests(TestCase):
                             rag.atualizar_base(embeddings)
                     self.assertEqual(embeddings.document_calls, calls)
                     saved = store.get(include=["metadatas"])
-                    self.assertEqual(len({m["source"] for m in saved["metadatas"]}), 8)
+                    self.assertEqual(len({m["source"] for m in saved["metadatas"]}), len(rag.carregar_fontes()))
             finally:
                 if store is not None:
                     fechar_chroma(store)

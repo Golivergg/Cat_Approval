@@ -1,0 +1,290 @@
+msgid ""
+msgstr "Language: en\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(saudacao)s Como posso ajudar? Você pode tirar dúvidas sobre os documentos da CAT ECONOMY."
+msgstr "%(saudacao)s How can I help? You can ask about the CAT ECONOMY documents."
+
+msgid "A mensagem deve ter até 8.000 caracteres."
+msgstr "The message must be 8,000 characters or fewer."
+
+msgid "Abra um novo chat para enviar uma pergunta ou use a busca da barra lateral para encontrar uma conversa."
+msgstr "Start a new chat to ask a question or use the sidebar search to find a conversation."
+
+msgid "Ainda não tenho uma conta"
+msgstr "I don't have an account yet"
+
+msgid "Ajuda"
+msgstr "Help"
+
+msgid "Assunto"
+msgstr "Subject"
+
+msgid "Atendimentos"
+msgstr "Support requests"
+
+msgid "Atendimentos de suporte"
+msgstr "Support requests"
+
+msgid "Atualizar atendimentos"
+msgstr "Refresh support requests"
+
+msgid "Atualizar conversa"
+msgstr "Refresh conversation"
+
+msgid "Até mais! Estarei por aqui quando precisar."
+msgstr "See you! I'll be here whenever you need help."
+
+msgid "Barra lateral"
+msgstr "Sidebar"
+
+msgid "Boa noite!"
+msgstr "Good evening!"
+
+msgid "Boa tarde!"
+msgstr "Good afternoon!"
+
+msgid "Bom dia!"
+msgstr "Good morning!"
+
+msgid "Buscar chats"
+msgstr "Search chats"
+
+msgid "Buscar por título"
+msgstr "Search by title"
+
+msgid "Chat %(numero)s"
+msgstr "Chat %(numero)s"
+
+msgid "Claro"
+msgstr "Light"
+
+msgid "Como posso ajudar?"
+msgstr "How can I help?"
+
+msgid "Configurações"
+msgstr "Settings"
+
+msgid "Confirmar"
+msgstr "Confirm"
+
+msgid "Confirmar senha"
+msgstr "Confirm password"
+
+msgid "Conflito entre as fontes."
+msgstr "The sources conflict."
+
+msgid "Conta"
+msgstr "Account"
+
+msgid "Conversas"
+msgstr "Conversations"
+
+msgid "Criar conta"
+msgstr "Create an account"
+
+msgid "Data de referência:"
+msgstr "Reference date:"
+
+msgid "Digite uma mensagem antes de enviar."
+msgstr "Type a message before sending."
+
+msgid "Digite uma mensagem com até 8.000 caracteres."
+msgstr "Type a message of up to 8,000 characters."
+
+msgid "Digite uma mensagem para enviar."
+msgstr "Type a message to send."
+
+msgid "E-mail"
+msgstr "Email"
+
+msgid "E-mail ou senha incorretos."
+msgstr "Incorrect email or password."
+
+msgid "Entrar"
+msgstr "Sign in"
+
+msgid "Entrar com Google"
+msgstr "Sign in with Google"
+
+msgid "Entre em contato com o nosso suporte"
+msgstr "Contact our support team"
+
+msgid "Enviando ao atendimento…"
+msgstr "Sending to support…"
+
+msgid "Enviar mensagem"
+msgstr "Send message"
+
+msgid "Envie uma mensagem"
+msgstr "Type a message"
+
+msgid "Errata de referência:"
+msgstr "Related erratum:"
+
+msgid "Escuro"
+msgstr "Dark"
+
+msgid "Esta dúvida precisa de revisão de um responsável."
+msgstr "This question needs human review."
+
+msgid "Expandir barra lateral"
+msgstr "Expand sidebar"
+
+msgid "Falar com o suporte"
+msgstr "Contact support"
+
+msgid "Fechar"
+msgstr "Close"
+
+msgid "Fontes da resposta"
+msgstr "Sources"
+
+msgid "Gato laranja deitado no sofá"
+msgstr "Orange cat lying on a couch"
+
+msgid "Homem falando ao telefone"
+msgstr "Man talking on the phone"
+
+msgid "Idioma"
+msgstr "Language"
+
+msgid "Informe um assunto com até %(limite)s caracteres."
+msgstr "Enter a subject with up to %(limite)s characters."
+
+msgid "Já existe uma conta com este e-mail."
+msgstr "An account with this email already exists."
+
+msgid "Já tenho uma conta"
+msgstr "I already have an account"
+
+msgid "Mensagem com envio não confirmado"
+msgstr "Message delivery not confirmed"
+
+msgid "Mensagens"
+msgstr "Messages"
+
+msgid "Mensagens do atendimento"
+msgstr "Support messages"
+
+msgid "Muitas tentativas. Tente novamente em alguns minutos."
+msgstr "Too many attempts. Try again in a few minutes."
+
+msgid "Nenhum atendimento ainda."
+msgstr "No support requests yet."
+
+msgid "Nenhum atendimento recebido."
+msgstr "No support requests received."
+
+msgid "Nenhum chat ainda."
+msgstr "No chats yet."
+
+msgid "Nenhum chat encontrado."
+msgstr "No chats found."
+
+msgid "Nenhuma regra foi confirmada nesta tentativa."
+msgstr "No rule was confirmed in this attempt."
+
+msgid "Nome"
+msgstr "Name"
+
+msgid "Nome completo"
+msgstr "Full name"
+
+msgid "Nome de usuário"
+msgstr "Username"
+
+msgid "Novo atendimento"
+msgstr "New support request"
+
+msgid "Novo chat"
+msgstr "New chat"
+
+msgid "Não consegui consultar os documentos agora. Tente novamente em instantes."
+msgstr "I couldn't check the documents right now. Please try again shortly."
+
+msgid "Não encontrei evidência suficiente para responder com segurança."
+msgstr "I couldn't find enough evidence to answer confidently."
+
+msgid "Não foi possível confirmar o envio. Recarregue a conversa antes de tentar novamente."
+msgstr "Could not confirm delivery. Refresh the conversation before trying again."
+
+msgid "Não há trechos de fontes vigentes para a data informada."
+msgstr "No source excerpts are effective on the specified date."
+
+msgid "O modelo não produziu citações verificáveis para sustentar a resposta."
+msgstr "The model did not provide verifiable citations to support the answer."
+
+msgid "Olá!"
+msgstr "Hi!"
+
+msgid "Por nada! Se tiver outra dúvida sobre os documentos, é só perguntar."
+msgstr "You're welcome! Feel free to ask another question about the documents."
+
+msgid "Preferências"
+msgstr "Preferences"
+
+msgid "Preparando a resposta..."
+msgstr "Preparing a reply..."
+
+msgid "Recolher barra lateral"
+msgstr "Collapse sidebar"
+
+msgid "Registrar"
+msgstr "Sign up"
+
+msgid "Registrar com Google"
+msgstr "Sign up with Google"
+
+msgid "Sair"
+msgstr "Sign out"
+
+msgid "Salvar idioma"
+msgstr "Save language"
+
+msgid "Selecione um atendimento na barra lateral para ver as mensagens e responder."
+msgstr "Select a support request in the sidebar to read and reply."
+
+msgid "Senha"
+msgstr "Password"
+
+msgid "Sinto muito por não conseguir responder."
+msgstr "I'm sorry I couldn't answer."
+
+msgid "Suporte"
+msgstr "Support"
+
+msgid "Tema"
+msgstr "Theme"
+
+msgid "Vigência:"
+msgstr "Effective date:"
+
+msgid "Visitante"
+msgstr "Guest"
+
+msgid "Visitante anônimo"
+msgstr "Anonymous guest"
+
+msgid "Voltar ao chat"
+msgstr "Back to chat"
+
+msgid "Voltar aos chats"
+msgstr "Back to chats"
+
+msgid "a"
+msgstr "to"
+
+msgid "cláusula"
+msgstr "clause"
+
+msgid "em diante"
+msgstr "onward"
+
+msgid "para tentar sanar suas dúvidas."
+msgstr "for help with your question."
+
+msgid "página"
+msgstr "page"
+
+msgid "versão"
+msgstr "version"

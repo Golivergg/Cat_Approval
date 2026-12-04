@@ -1,5 +1,6 @@
 (() => {
   const sistema = window.matchMedia("(prefers-color-scheme: dark)");
+  const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)");
   const chave = "funnycat.tema";
   let preferencia;
 
@@ -37,7 +38,11 @@
       } catch {
         // O tema ainda pode ser aplicado nesta página.
       }
-      aplicarTema();
+      if (document.startViewTransition && !movimentoReduzido.matches) {
+        document.startViewTransition(aplicarTema);
+      } else {
+        aplicarTema();
+      }
     });
   });
 })();

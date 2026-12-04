@@ -1,9 +1,13 @@
 from datetime import UTC, datetime
+from ipaddress import IPv6Address, ip_address
 
+from django.conf import settings
 from django.db.models import F
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseNotFound
+from django.middleware.locale import LocaleMiddleware
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
+from django.utils.translation import activate, gettext as _
 
 from .models import LimiteAutenticacao
 
@@ -30,6 +34,35 @@ def _registrar_tentativa(rota, tipo, valor, expira_em, limite):
     return bool(LimiteAutenticacao.objects.filter(
         chave=chave, tentativas__lt=limite,
     ).update(tentativas=F('tentativas') + 1))
+
+
+class IdiomaMiddleware(LocaleMiddleware):
+    def process_request(self, request):
+        idioma = request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME)
+        request.LANGUAGE_CODE = idioma if idioma in dict(settings.LANGUAGES) else settings.LANGUAGE_CODE
+        activate(request.LANGUAGE_CODE)
+
+
+class AcessoAdminMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        caminho = request.path_info.removeprefix('/')
+        if caminho == settings.ADMIN_PATH.rstrip('/') or caminho.startswith(settings.ADMIN_PATH):
+            if not self._rede_autorizada(request) or not (request.user.is_active and request.user.is_staff):
+                return HttpResponseNotFound(headers={'Cache-Control': 'no-store'})
+        return self.get_response(request)
+
+    @staticmethod
+    def _rede_autorizada(request):
+        try:
+            ip = ip_address(request.META.get('REMOTE_ADDR', ''))
+        except ValueError:
+            return False
+        if isinstance(ip, IPv6Address) and ip.ipv4_mapped is not None:
+            ip = ip.ipv4_mapped
+        return any(ip in rede for rede in settings.ADMIN_ALLOWED_NETWORKS)
 
 
 class LimiteAutenticacaoMiddleware:
@@ -63,7 +96,7 @@ class LimiteAutenticacaoMiddleware:
             return None
 
         return HttpResponse(
-            'Muitas tentativas. Tente novamente em alguns minutos.',
+            _('Muitas tentativas. Tente novamente em alguns minutos.'),
             status=429,
             content_type='text/plain; charset=utf-8',
             headers={'Retry-After': str(espera), 'Cache-Control': 'no-store'},

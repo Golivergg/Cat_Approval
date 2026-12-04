@@ -1,4 +1,5 @@
-<a class="botao {% if entrada_contorno %}botao-contorno{% else %}botao-texto{% endif %}"
-   href="{% url 'login' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>Entrar</a>
+{% load i18n %}
+<a class="botao botao-texto{% if entrada_destacada %} botao-link{% endif %}"
+   href="{% url 'login' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>{% translate "Entrar" %}</a>
 <a class="botao botao-primario" href="{% url 'registro' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}"
-   data-navegacao-chat>Registrar</a>
+   data-navegacao-chat>{% translate "Registrar" %}</a>

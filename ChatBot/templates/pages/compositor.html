@@ -1,19 +1,17 @@
+{% load i18n %}
 <div class="area-envio">
   {% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
-  {% if atendimento and not conversa %}
-    <div class="campo-assunto">
-      <label for="assunto">Assunto</label>
-      <input class="campo" id="assunto" name="assunto" form="enviar-mensagem"
-             value="{{ assunto }}" maxlength="{{ limite_assunto }}" required{% if not conta %} disabled{% endif %} />
-    </div>
-  {% endif %}
   <p id="estado-envio" role="status" aria-live="polite"></p>
-  <form class="compositor" id="enviar-mensagem" method="post"{% if atendimento %} data-estado-envio="Enviando ao atendimento…"{% endif %}>
+  <form class="compositor" id="enviar-mensagem" method="post"
+        {% if atendimento %}data-atendimento="{% if conversa %}aberto{% else %}novo{% endif %}" data-estado-envio="{% translate 'Enviando ao atendimento…' %}"{% else %}data-estado-envio="{% translate 'Preparando a resposta...' %}"{% endif %}
+        data-mensagem-vazia="{% translate 'Digite uma mensagem antes de enviar.' %}"
+        data-envio-incerto="{% translate 'Mensagem com envio não confirmado' %}"
+        data-erro-envio="{% translate 'Não foi possível confirmar o envio. Recarregue a conversa antes de tentar novamente.' %}">
     {% csrf_token %}
-    <label class="somente-leitor" for="mensagem">Envie uma mensagem</label>
+    <label class="somente-leitor" for="mensagem">{% translate "Envie uma mensagem" %}</label>
     <textarea id="mensagem" name="mensagem" rows="1" maxlength="{{ limite_mensagem }}"
-              placeholder="Envie uma mensagem" required{% if not conta %} disabled{% endif %}>{{ conteudo|default:"" }}</textarea>
-    <button class="botao-primario botao-circular" type="submit" aria-label="Enviar mensagem"{% if not conta %} disabled{% endif %}>
+              placeholder="{% translate 'Envie uma mensagem' %}" required{% if not conta %} disabled{% endif %}>{{ conteudo|default:"" }}</textarea>
+    <button class="botao-primario botao-enviar" type="submit" aria-label="{% translate 'Enviar mensagem' %}"{% if not conta %} disabled{% endif %}>
       {% include "pages/icone.html" with icone="enviar" only %}
     </button>
   </form>

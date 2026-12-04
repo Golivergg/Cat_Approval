@@ -13,7 +13,7 @@ formularioChat.classList.add("compositor-adaptavel");
 window.addEventListener("resize", ajustarAlturaMensagem);
 campoMensagem.addEventListener("input", () => {
   campoMensagem.setCustomValidity(
-    campoMensagem.value && !campoMensagem.value.trim() ? "Digite uma mensagem antes de enviar." : ""
+    campoMensagem.value && !campoMensagem.value.trim() ? formularioChat.dataset.mensagemVazia : ""
   );
   ajustarAlturaMensagem();
 });
@@ -46,7 +46,7 @@ function mostrarMensagemEnviada(texto) {
   horario.className = "horario";
   const agora = new Date();
   horario.dateTime = agora.toISOString();
-  horario.textContent = new Intl.DateTimeFormat("pt-BR", {timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short"}).format(agora);
+  horario.textContent = new Intl.DateTimeFormat(document.documentElement.lang, {timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short"}).format(agora);
   corpo.append(balao, horario);
   mensagem.append(corpo);
   lista.hidden = false;
@@ -82,7 +82,7 @@ function atualizarConversa(dados) {
     atual = document.createElement("a");
     atual.href = url.href;
     atual.rel = "noopener";
-    atual.textContent = "Chat " + dados.numero;
+    atual.textContent = dados.titulo;
     linha.append(atual);
     chats.prepend(linha);
   }
@@ -92,7 +92,7 @@ function atualizarConversa(dados) {
 }
 
 formularioChat.addEventListener("submit", async (evento) => {
-  if (formularioChat.dataset.estadoEnvio) {
+  if (formularioChat.dataset.atendimento === "novo") {
     if (botaoChat.disabled) { evento.preventDefault(); return; }
     botaoChat.disabled = true;
     formularioChat.setAttribute("aria-busy", "true");
@@ -106,22 +106,37 @@ formularioChat.addEventListener("submit", async (evento) => {
   if (!texto) return;
   const dados = new FormData(formularioChat);
   dados.set("mensagem", texto);
-  const mensagem = mostrarMensagemEnviada(texto);
-  campoMensagem.value = "";
-  ajustarAlturaMensagem();
+  const atendimento = formularioChat.dataset.atendimento === "aberto";
+  const mensagem = atendimento ? null : mostrarMensagemEnviada(texto);
+  if (!atendimento) {
+    campoMensagem.value = "";
+    ajustarAlturaMensagem();
+  }
   botaoChat.disabled = true;
   campoMensagem.readOnly = true;
   formularioChat.setAttribute("aria-busy", "true");
-  estadoChat.textContent = "Preparando a resposta...";
+  estadoChat.textContent = formularioChat.dataset.estadoEnvio;
   try {
     const resposta = await fetch(formularioChat.action || location.href, {method: "POST", body: dados, headers: {Accept: "application/json"}, credentials: "same-origin"});
-    if (!resposta.ok || !resposta.headers.get("content-type")?.includes("application/json")) throw new Error("Envio não confirmado");
-    atualizarConversa(await resposta.json());
+    if (!resposta.headers.get("content-type")?.includes("application/json")) throw new Error();
+    const retorno = await resposta.json();
+    if (resposta.status === 400 && retorno.erro) {
+      estadoChat.textContent = retorno.erro;
+      return;
+    }
+    if (!resposta.ok) throw new Error();
+    if (atendimento) {
+      atualizarSuporte(retorno, true);
+      campoMensagem.value = "";
+      ajustarAlturaMensagem();
+    } else {
+      atualizarConversa(retorno);
+    }
     estadoChat.textContent = "";
   } catch {
     // Não repete o POST: o servidor pode ter salvado a mensagem antes da falha de rede.
-    mensagem.setAttribute("aria-label", "Mensagem com envio não confirmado");
-    estadoChat.textContent = "Não foi possível confirmar o envio. Recarregue a conversa antes de tentar novamente.";
+    mensagem?.setAttribute("aria-label", formularioChat.dataset.envioIncerto);
+    estadoChat.textContent = formularioChat.dataset.erroEnvio;
   } finally {
     botaoChat.disabled = campoMensagem.disabled;
     campoMensagem.readOnly = false;

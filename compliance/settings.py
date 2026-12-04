@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 import os
+from ipaddress import ip_network
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
@@ -49,6 +50,13 @@ SECURE_REFERRER_POLICY = 'same-origin'
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 
+ADMIN_PATH = 'admin/'
+redes_admin = os.environ.get('DJANGO_ADMIN_ALLOWED_NETWORKS', '127.0.0.1,::1' if DEBUG else '')
+try:
+    ADMIN_ALLOWED_NETWORKS = tuple(ip_network(rede.strip()) for rede in redes_admin.split(',') if rede.strip())
+except ValueError as erro:
+    raise ImproperlyConfigured('DJANGO_ADMIN_ALLOWED_NETWORKS deve conter IPs ou redes CIDR válidas.') from erro
+
 
 # Application definition
 
@@ -65,9 +73,11 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'ChatBot.middleware.IdiomaMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'ChatBot.middleware.AcessoAdminMiddleware',
     'ChatBot.middleware.LimiteAutenticacaoMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
@@ -126,7 +136,8 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'pt-br'
+LANGUAGES = [('pt-br', 'Português'), ('en', 'English')]
 
 TIME_ZONE = 'UTC'
 

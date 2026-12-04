@@ -1,0 +1,19 @@
+{% load tz i18n %}
+{% for mensagem in mensagens %}
+  <article class="mensagem {% if mensagem.eh_do_usuario != atendente %}mensagem-usuario{% else %}mensagem-bot{% endif %}" data-mensagem="{{ mensagem.pk }}">
+    <div class="corpo-mensagem">
+      <div class="balao-mensagem">
+        <span class="orelhas-balao" aria-hidden="true"></span>
+        <strong class="somente-leitor">
+          {% if mensagem.eh_do_usuario %}
+            {% if conversa.conta.usuario_django_id %}{{ conversa.conta.nome }}{% else %}{% translate "Visitante anônimo" %}{% endif %}
+          {% else %}{% translate "Suporte" %}{% endif %}
+        </strong>
+        {{ mensagem.conteudo|linebreaks }}
+      </div>
+      {% timezone "America/Sao_Paulo" %}
+        <time class="horario" datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'SHORT_DATETIME_FORMAT' }}</time>
+      {% endtimezone %}
+    </div>
+  </article>
+{% endfor %}

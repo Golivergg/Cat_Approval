@@ -5,17 +5,18 @@ from django import forms
 from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.forms import BaseUserCreationForm
 from django.db.models import Q
+from django.utils.translation import gettext_lazy as _
 
 
 User = get_user_model()
-EMAIL_EM_USO = 'Já existe uma conta com este e-mail.'
+EMAIL_EM_USO = _('Já existe uma conta com este e-mail.')
 
 
 class LoginForm(forms.Form):
-    email = forms.EmailField(label='E-mail', max_length=254, widget=forms.EmailInput(
+    email = forms.EmailField(label=_('E-mail'), max_length=254, widget=forms.EmailInput(
         attrs={'autocomplete': 'email', 'autofocus': True},
     ))
-    senha = forms.CharField(label='Senha', strip=False, widget=forms.PasswordInput(
+    senha = forms.CharField(label=_('Senha'), strip=False, widget=forms.PasswordInput(
         attrs={'autocomplete': 'current-password'},
     ))
 
@@ -38,21 +39,21 @@ class LoginForm(forms.Form):
             User().set_password(senha)
 
         if self.usuario is None:
-            raise forms.ValidationError('E-mail ou senha incorretos.')
+            raise forms.ValidationError(_('E-mail ou senha incorretos.'))
         return dados
 
 
 class RegistroForm(BaseUserCreationForm):
-    nome = forms.CharField(label='Nome completo', max_length=150, widget=forms.TextInput(
+    nome = forms.CharField(label=_('Nome completo'), max_length=150, widget=forms.TextInput(
         attrs={'autocomplete': 'name', 'autofocus': True},
     ))
-    email = forms.EmailField(label='E-mail', max_length=254, widget=forms.EmailInput(
+    email = forms.EmailField(label=_('E-mail'), max_length=254, widget=forms.EmailInput(
         attrs={'autocomplete': 'email'},
     ))
-    password1 = forms.CharField(label='Senha', strip=False, widget=forms.PasswordInput(
+    password1 = forms.CharField(label=_('Senha'), strip=False, widget=forms.PasswordInput(
         attrs={'autocomplete': 'new-password'},
     ))
-    password2 = forms.CharField(label='Confirmar senha', strip=False, widget=forms.PasswordInput(
+    password2 = forms.CharField(label=_('Confirmar senha'), strip=False, widget=forms.PasswordInput(
         attrs={'autocomplete': 'new-password'},
     ))
 

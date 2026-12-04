@@ -1,0 +1,25 @@
+{% load i18n %}
+<footer class="perfil-barra" aria-label="{% translate 'Conta' %}">
+  {% if user.is_authenticated %}
+    <details class="menu-conta" id="menu-conta">
+      <summary class="perfil-identidade">
+        <img src="{% url 'avatar' %}" alt="" width="40" height="40" />
+        <span>{{ conta.nome }}</span>
+      </summary>
+      <form class="opcoes-conta" action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button class="botao botao-texto" type="submit">{% translate "Sair" %}</button>
+      </form>
+    </details>
+  {% else %}
+    <div class="perfil-identidade">
+      <img src="{% url 'avatar' %}" alt="" width="40" height="40" />
+      <span>{% translate "Visitante" %}</span>
+    </div>
+  {% endif %}
+  <a class="botao-icone" id="abrir-configuracoes"
+     href="{% if chat_id %}{% url 'configuracoes_chat' chat_id %}{% else %}{% url 'configuracoes' %}{% endif %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}"
+     data-navegacao-chat aria-label="{% translate 'Configurações' %}" title="{% translate 'Configurações' %}"{% if configuracoes_abertas %} aria-current="page"{% endif %}>
+    {% include "pages/icone.html" with icone="configuracoes" only %}
+  </a>
+</footer>

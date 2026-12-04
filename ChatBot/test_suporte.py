@@ -24,7 +24,7 @@ class SuporteTests(TestCase):
     def abrir_atendimento(self):
         self.client.force_login(self.usuario)
         resposta = self.client.post(self.inicio, {
-            'assunto': 'Prazo de resgate',
+            'assunto': 'Título enviado fora do formulário',
             'mensagem': 'Podem confirmar o prazo de resgate?',
             'eh_do_usuario': False,
             'conta': self.outra.pk,
@@ -38,16 +38,19 @@ class SuporteTests(TestCase):
     def test_usuario_e_atendente_trocam_mensagens_sem_consultar_o_bot(self, rag):
         conversa, rota = self.abrir_atendimento()
         pergunta = conversa.mensagemconversas_set.get()
-        self.assertEqual(conversa.assunto, 'Prazo de resgate')
+        self.assertEqual(conversa.assunto, 'Podem confirmar o prazo de resgate?')
         self.assertEqual(pergunta.conta.usuario_django, self.usuario)
         self.assertTrue(pergunta.eh_do_usuario)
         self.assertContains(self.client.get(rota), 'Voltar aos chats')
 
         self.client.force_login(self.atendente)
-        self.assertContains(self.client.get(reverse('index')), 'Atendimentos de suporte')
+        self.assertContains(
+            self.client.get(reverse('index')),
+            f'class="botao botao-texto acesso-atendimentos" href="{self.inicio}"',
+        )
         caixa = self.client.get(self.inicio)
         self.assertContains(caixa, '<h3>Ana</h3>', html=True)
-        self.assertContains(caixa, 'Prazo de resgate')
+        self.assertContains(caixa, 'Podem confirmar o prazo de resgate?')
         self.assertContains(self.client.get(rota), pergunta.conteudo)
         self.assertRedirects(self.client.post(rota, {
             'mensagem': 'Vou verificar. <script>teste</script>',
@@ -73,26 +76,41 @@ class SuporteTests(TestCase):
         self.assertEqual(self.client.post(rota, {'mensagem': 'Teste'}).status_code, 404)
         self.assertEqual(MensagemConversas.objects.count(), 1)
 
-    def test_abertura_valida_campos_e_exige_csrf(self):
+    def test_abertura_valida_mensagem_e_exige_csrf(self):
         self.client.force_login(self.usuario)
+        self.assertNotContains(self.client.get(self.inicio), 'name="assunto"')
         self.assertContains(self.client.post(self.inicio, {
-            'assunto': 'x' * 121, 'mensagem': 'Dúvida',
-        }), 'Informe um assunto', status_code=400)
+            'mensagem': 'x' * 8001,
+        }), 'Digite uma mensagem', status_code=400)
         self.assertContains(self.client.post(self.inicio, {
-            'assunto': 'Prazo', 'mensagem': ' ',
+            'mensagem': ' ',
         }), 'Digite uma mensagem', status_code=400)
         navegador = Client(enforce_csrf_checks=True)
         navegador.force_login(self.usuario)
         self.assertEqual(navegador.post(self.inicio, {
-            'assunto': 'Prazo', 'mensagem': 'Dúvida',
+            'mensagem': 'Dúvida',
         }).status_code, 403)
         self.assertFalse(Conversas.objects.exists())
+
+    def test_titulo_resume_primeira_mensagem_e_permanece_nas_respostas(self):
+        self.client.force_login(self.usuario)
+        texto = 'Falha no acesso\n\n' + 'Detalhes do erro ' * 6
+        resposta = self.client.post(self.inicio, {'mensagem': texto})
+        conversa = Conversas.objects.get()
+        titulo = conversa.assunto
+        self.assertTrue(titulo.startswith('Falha no acesso Detalhes'))
+        self.assertTrue(titulo.endswith('…'))
+        self.assertLessEqual(len(titulo), 72)
+        self.assertEqual(conversa.mensagemconversas_set.get().conteudo, texto.strip())
+        self.client.post(resposta.url, {'mensagem': 'Encontrei mais informações.'})
+        conversa.refresh_from_db()
+        self.assertEqual(conversa.assunto, titulo)
 
     def abrir_como_visitante(self):
         aba = uuid4()
         inicio = reverse('suporte', query={'aba': aba})
         self.client.get(inicio)
-        resposta = self.client.post(inicio, {'assunto': 'Acesso', 'mensagem': 'Preciso de ajuda'})
+        resposta = self.client.post(inicio, {'mensagem': 'Preciso de ajuda'})
         visitante = Visitante.objects.get(aba=aba)
         conversa = Conversas.objects.get(conta=visitante.conta)
         self.assertRedirects(resposta, reverse('conversa_suporte', args=[conversa.pk], query={'aba': aba}))
@@ -120,6 +138,28 @@ class SuporteTests(TestCase):
         self.assertEqual(conversa.conta, conta)
         self.assertEqual(conversa.mensagemconversas_set.get().conta, conta)
         self.assertFalse(Visitante.objects.filter(pk=visitante.pk).exists())
+
+    def test_atualizacao_entrega_resposta_e_nao_renova_visitante(self):
+        visitante, conversa, rota = self.abrir_como_visitante()
+        visitante.refresh_from_db()
+        atendente = Client()
+        atendente.force_login(self.atendente)
+        caixa = atendente.get(self.inicio, HTTP_ACCEPT='application/json')
+        self.assertIn('Visitante anônimo', caixa.json()['atendimentos'])
+        resposta = atendente.post(rota, {'mensagem': 'Dúvida recebida.'}, HTTP_ACCEPT='application/json')
+        self.assertEqual(resposta.status_code, 200)
+        self.assertIn('Dúvida recebida.', resposta.json()['mensagens'])
+
+        consulta = self.client.get(rota, HTTP_ACCEPT='application/json')
+        self.assertIn('Dúvida recebida.', consulta.json()['mensagens'])
+        pagina, expira_em = visitante.pagina, visitante.expira_em
+        visitante.refresh_from_db()
+        self.assertEqual((visitante.pagina, visitante.expira_em), (pagina, expira_em))
+        self.assertEqual(conversa.mensagemconversas_set.count(), 2)
+        self.assertEqual(Client().get(rota, HTTP_ACCEPT='application/json').status_code, 410)
+        outro = Client()
+        outro.force_login(self.outra)
+        self.assertEqual(outro.get(rota, HTTP_ACCEPT='application/json').status_code, 404)
 
     @patch('ChatBot.views.responder_pergunta')
     def test_ajuda_e_abstencao_oferecem_o_suporte(self, rag):

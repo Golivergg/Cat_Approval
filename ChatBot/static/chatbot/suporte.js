@@ -1,0 +1,54 @@
+const listaAtendimentos = document.getElementById("lista-atendimentos");
+const historicoSuporte = document.getElementById("mensagens");
+let htmlAtendimentos = listaAtendimentos.innerHTML;
+let versaoSuporte = 0;
+
+function atualizarSuporte(dados, enviado = false) {
+  if (enviado) versaoSuporte += 1;
+  const parser = new DOMParser();
+  if (dados.atendimentos !== htmlAtendimentos && !listaAtendimentos.contains(document.activeElement)) {
+    listaAtendimentos.replaceChildren(...parser.parseFromString(dados.atendimentos, "text/html").body.childNodes);
+    htmlAtendimentos = dados.atendimentos;
+  }
+  if (!historicoSuporte) return;
+
+  const novos = [...parser.parseFromString(dados.mensagens, "text/html").querySelectorAll("[data-mensagem]")];
+  const atuais = [...historicoSuporte.children];
+  if (atuais.length === novos.length && atuais.every((el, i) => el.dataset.mensagem === novos[i].dataset.mensagem)) return;
+  const noFim = historicoSuporte.scrollHeight - historicoSuporte.scrollTop - historicoSuporte.clientHeight < 32;
+  const posicao = historicoSuporte.scrollTop;
+  if (atuais.every((el, i) => el.dataset.mensagem === novos[i]?.dataset.mensagem)) {
+    historicoSuporte.append(...novos.slice(atuais.length));
+  } else {
+    historicoSuporte.replaceChildren(...novos);
+  }
+  historicoSuporte.scrollTop = enviado || noFim ? historicoSuporte.scrollHeight : posicao;
+}
+
+async function consultarSuporte() {
+  if (document.visibilityState !== "visible") return;
+  const versao = versaoSuporte;
+  const resposta = await fetch(location.href, {
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (resposta.status === 404 || resposta.status === 410) {
+    location.replace(document.getElementById("aplicativo").dataset.inicioSuporte);
+    return;
+  }
+  if (!resposta.ok) return;
+  const dados = await resposta.json();
+  if (versao === versaoSuporte) atualizarSuporte(dados);
+}
+
+async function manterSuporteAtualizado() {
+  try {
+    await consultarSuporte();
+  } catch {
+    // A consulta seguinte tenta recuperar a conexão, sem repetir envios.
+  } finally {
+    window.setTimeout(manterSuporteAtualizado, 1500);
+  }
+}
+
+manterSuporteAtualizado();

@@ -1,0 +1,94 @@
+{
+  "data": "2026-12-03",
+  "calculos_e_datas_verificados": 26,
+  "gabaritos": 65,
+  "documentos": [
+    {
+      "documento": "CAT-PRD-001",
+      "paginas": 3,
+      "rodapes_e_marcadores": "OK",
+      "indexado": true
+    },
+    {
+      "documento": "CAT-LIQ-001",
+      "paginas": 3,
+      "rodapes_e_marcadores": "OK",
+      "indexado": true
+    },
+    {
+      "documento": "CAT-SAI-001",
+      "paginas": 4,
+      "rodapes_e_marcadores": "OK",
+      "indexado": true
+    },
+    {
+      "documento": "CAT-TAR-001",
+      "paginas": 3,
+      "rodapes_e_marcadores": "OK",
+      "indexado": true
+    },
+    {
+      "documento": "CAT-ACO-001",
+      "paginas": 4,
+      "rodapes_e_marcadores": "OK",
+      "indexado": true
+    },
+    {
+      "documento": "CAT-ETF-001",
+      "paginas": 3,
+      "rodapes_e_marcadores": "OK",
+      "indexado": true
+    },
+    {
+      "documento": "CAT-REN-001",
+      "paginas": 3,
+      "rodapes_e_marcadores": "OK",
+      "indexado": true
+    },
+    {
+      "documento": "CAT-PAG-001",
+      "paginas": 3,
+      "rodapes_e_marcadores": "OK",
+      "indexado": true
+    },
+    {
+      "documento": "CAT-EXT-001",
+      "paginas": 3,
+      "rodapes_e_marcadores": "OK",
+      "indexado": true
+    },
+    {
+      "documento": "CAT-COT-001",
+      "paginas": 3,
+      "rodapes_e_marcadores": "OK",
+      "indexado": true
+    },
+    {
+      "documento": "CAT-OBJ-001",
+      "paginas": 3,
+      "rodapes_e_marcadores": "OK",
+      "indexado": true
+    },
+    {
+      "documento": "CAT-PRO-001",
+      "paginas": 3,
+      "rodapes_e_marcadores": "OK",
+      "indexado": true
+    },
+    {
+      "documento": "CAT-INT-001",
+      "paginas": 1,
+      "rodapes_e_marcadores": "OK",
+      "indexado": false
+    },
+    {
+      "documento": "CAT-INT-002",
+      "paginas": 1,
+      "rodapes_e_marcadores": "OK",
+      "indexado": false
+    }
+  ],
+  "arquivos_anteriores_preservados": 18,
+  "sha256_anteriores": "Todos idênticos ao início do trabalho.",
+  "modelo_real": "Não consultado nesta revisão; testes de integração usam modelos simulados."
+}

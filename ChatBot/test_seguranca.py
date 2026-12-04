@@ -1,8 +1,9 @@
 from datetime import UTC, datetime, timedelta
+from ipaddress import ip_network
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from .middleware import LIMITES
@@ -34,7 +35,40 @@ class SegurancaTest(TestCase):
         self.assertTrue(usuario.check_password(senha))
         self.assertNotEqual(usuario.password, senha)
         self.assertEqual(Usuario.objects.get(usuario_django=usuario).senha, '')
-        self.assertEqual(self.client.get(reverse('admin:index')).status_code, 302)
+        self.assertEqual(self.client.get(reverse('admin:index')).status_code, 404)
+
+    def test_painel_exige_login_e_permissao_de_equipe(self):
+        url = reverse('admin:index')
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertEqual(self.client.get(reverse('admin:login')).status_code, 404)
+        equipe = get_user_model().objects.create_user(
+            username='equipe', email='equipe@example.test', password='Equipe-teste!52', is_staff=True,
+        )
+        resposta = self.client.post(reverse('login'), {'email': equipe.email, 'senha': 'Equipe-teste!52'})
+        self.assertRedirects(resposta, reverse('index'))
+        self.assertEqual(self.client.get(url).status_code, 200)
+
+    @override_settings(ADMIN_ALLOWED_NETWORKS=(ip_network('192.0.2.0/24'), ip_network('2001:db8::/64')))
+    def test_painel_valida_origem_em_todos_os_caminhos(self):
+        equipe = get_user_model().objects.create_user(username='equipe', is_staff=True)
+        self.client.force_login(equipe)
+        for caminho in (reverse('admin:index').rstrip('/'), reverse('admin:index'), reverse('admin:login')):
+            with self.subTest(caminho=caminho):
+                resposta = self.client.get(
+                    caminho, REMOTE_ADDR='198.51.100.8',
+                    HTTP_X_FORWARDED_FOR='192.0.2.10', HTTP_X_REAL_IP='192.0.2.10',
+                )
+                self.assertEqual(resposta.status_code, 404)
+                self.assertEqual(resposta.headers['Cache-Control'], 'no-store')
+        for ip in ('192.0.2.10', '::ffff:192.0.2.10', '2001:db8::10'):
+            self.assertEqual(self.client.get(reverse('admin:index'), REMOTE_ADDR=ip).status_code, 200)
+        self.assertEqual(self.client.get(reverse('index'), REMOTE_ADDR='198.51.100.8').status_code, 200)
+
+    @override_settings(ADMIN_ALLOWED_NETWORKS=())
+    def test_painel_fica_fechado_sem_rede_configurada(self):
+        equipe = get_user_model().objects.create_user(username='equipe', is_staff=True)
+        self.client.force_login(equipe)
+        self.assertEqual(self.client.get(reverse('admin:index')).status_code, 404)
 
     def test_chat_e_mensagens_so_sao_acessiveis_pela_conta_dona(self):
         dona = get_user_model().objects.create_user(username='dona')
@@ -94,7 +128,12 @@ class SegurancaTest(TestCase):
             'registro': (1, None, None),
             'admin:login': (1, 'username', 1),
         }), patch('ChatBot.middleware.timezone.now', return_value=agora):
-            for nome in ('registro', 'admin:login'):
-                rota = reverse(nome)
-                self.assertEqual(self.client.post(rota).status_code, 200)
-                self.assertEqual(self.client.post(rota).status_code, 429)
+            registro = reverse('registro')
+            self.assertEqual(self.client.post(registro).status_code, 200)
+            self.assertEqual(self.client.post(registro).status_code, 429)
+
+            equipe = get_user_model().objects.create_user(username='equipe', is_staff=True)
+            self.client.force_login(equipe)
+            admin_login = reverse('admin:login')
+            self.assertEqual(self.client.post(admin_login).status_code, 200)
+            self.assertEqual(self.client.post(admin_login).status_code, 429)

@@ -1,0 +1,16 @@
+{% load i18n %}
+{% if atendente %}
+  {% regroup conversas by conta as grupos %}
+  {% for grupo in grupos %}
+    <div class="grupo-atendimento">
+      <h3>{% if grupo.grouper.usuario_django_id %}{{ grupo.grouper.nome }}{% else %}{% translate "Visitante anônimo" %}{% endif %}</h3>
+      {% include "pages/lista_suporte.html" with conversas=grupo.list %}
+    </div>
+  {% empty %}
+    <p class="texto-muted">{% translate "Nenhum atendimento recebido." %}</p>
+  {% endfor %}
+{% elif conversas %}
+  {% include "pages/lista_suporte.html" %}
+{% else %}
+  <p class="texto-muted">{% translate "Nenhum atendimento ainda." %}</p>
+{% endif %}

@@ -1,41 +1,48 @@
+{% load i18n %}
+{% get_current_language as idioma_atual %}
 <section class="configuracoes" aria-labelledby="titulo-configuracoes">
-  <h1 id="titulo-configuracoes">Configurações</h1>
+  <h1 id="titulo-configuracoes">{% translate "Configurações" %}</h1>
 
   <section class="grupo-configuracoes" aria-labelledby="titulo-conta">
-    <h2 id="titulo-conta">Conta</h2>
+    <h2 id="titulo-conta">{% translate "Conta" %}</h2>
     {% if user.is_authenticated %}
       <dl class="dados-conta">
         {% if conta.nome %}
-          <div class="linha-configuracao"><dt>Nome</dt><dd>{{ conta.nome }}</dd></div>
+          <div class="linha-configuracao"><dt>{% translate "Nome" %}</dt><dd>{{ conta.nome }}</dd></div>
         {% endif %}
-        <div class="linha-configuracao"><dt>Nome de usuário</dt><dd>{{ user.get_username }}</dd></div>
+        <div class="linha-configuracao"><dt>{% translate "Nome de usuário" %}</dt><dd>{{ user.get_username }}</dd></div>
         {% with email=conta.email|default:user.email %}
           {% if email %}
-            <div class="linha-configuracao"><dt>E-mail</dt><dd>{{ email }}</dd></div>
+            <div class="linha-configuracao"><dt>{% translate "E-mail" %}</dt><dd>{{ email }}</dd></div>
           {% endif %}
         {% endwith %}
       </dl>
     {% else %}
       <div class="acoes-conta configuracoes-acoes">
-        {% include "pages/links_conta.html" with entrada_contorno=True %}
+        {% include "pages/links_conta.html" with entrada_destacada=True %}
       </div>
     {% endif %}
   </section>
 
   <section class="grupo-configuracoes" aria-labelledby="titulo-preferencias">
-    <h2 id="titulo-preferencias">Preferências</h2>
+    <h2 id="titulo-preferencias">{% translate "Preferências" %}</h2>
+    <form class="linha-configuracao" id="formulario-idioma" action="{% url 'set_language' %}" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+      <label for="idioma">{% translate "Idioma" %}</label>
+      <div class="controle-preferencia seletor-campo">
+        <select class="campo" id="idioma" name="language">
+          <option value="pt-br" lang="pt-br"{% if idioma_atual == "pt-br" %} selected{% endif %}>Português</option>
+          <option value="en" lang="en"{% if idioma_atual == "en" %} selected{% endif %}>English</option>
+        </select>
+      </div>
+      <noscript><button class="botao botao-primario" type="submit">{% translate "Salvar idioma" %}</button></noscript>
+    </form>
     <div class="linha-configuracao">
-      <label for="idioma">Idioma</label>
-      <select class="campo controle-preferencia" id="idioma">
-        <option value="pt-BR" selected>Português</option>
-        <option value="en" lang="en">English</option>
-      </select>
-    </div>
-    <div class="linha-configuracao">
-      <span id="rotulo-tema">Tema</span>
+      <span id="rotulo-tema">{% translate "Tema" %}</span>
       <div class="controle-preferencia opcoes-tema" role="radiogroup" aria-labelledby="rotulo-tema">
-        <label><input class="somente-leitor" type="radio" name="tema" value="claro" /><span>Claro</span></label>
-        <label><input class="somente-leitor" type="radio" name="tema" value="escuro" /><span>Escuro</span></label>
+        <label><input class="somente-leitor" type="radio" name="tema" value="claro" /><span>{% translate "Claro" %}</span></label>
+        <label><input class="somente-leitor" type="radio" name="tema" value="escuro" /><span>{% translate "Escuro" %}</span></label>
       </div>
     </div>
   </section>

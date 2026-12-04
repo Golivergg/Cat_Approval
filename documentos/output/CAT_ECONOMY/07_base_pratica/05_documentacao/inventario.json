@@ -1,0 +1,103 @@
+{
+  "data": "2026-12-03",
+  "documentos": [
+    {
+      "id": "CAT-PRD-001",
+      "path": "01_documentos/CAT-PRD-001.pdf",
+      "pages": 3,
+      "indexed": true,
+      "sha256": "705772cdf52bda06597eb9a09a8bb47b4d8905ff9cf98588d82b977611e89f45"
+    },
+    {
+      "id": "CAT-LIQ-001",
+      "path": "01_documentos/CAT-LIQ-001.pdf",
+      "pages": 3,
+      "indexed": true,
+      "sha256": "f7f07bdac66e5d169a5253ba03fa8f61505f9890453f2f04d3412f1c1d94775c"
+    },
+    {
+      "id": "CAT-SAI-001",
+      "path": "01_documentos/CAT-SAI-001.pdf",
+      "pages": 4,
+      "indexed": true,
+      "sha256": "e852d72efc61e159cc95307766ca93e9ff70c85a516f440457e0407d5773a470"
+    },
+    {
+      "id": "CAT-TAR-001",
+      "path": "01_documentos/CAT-TAR-001.pdf",
+      "pages": 3,
+      "indexed": true,
+      "sha256": "ee0fbf72eece6322f19f0d7c600a8d9156c992a4a83f1f99cc8bc91c7571d243"
+    },
+    {
+      "id": "CAT-ACO-001",
+      "path": "01_documentos/CAT-ACO-001.pdf",
+      "pages": 4,
+      "indexed": true,
+      "sha256": "d3a3bb0e7df0e9998ebe02e59c5c94f025eef0a95f705c65fa70cefb9409c0c1"
+    },
+    {
+      "id": "CAT-ETF-001",
+      "path": "01_documentos/CAT-ETF-001.pdf",
+      "pages": 3,
+      "indexed": true,
+      "sha256": "83261241de3344a35615c4c980e953dcb9d10218c222492a4ee3e06dc01a6e64"
+    },
+    {
+      "id": "CAT-REN-001",
+      "path": "01_documentos/CAT-REN-001.pdf",
+      "pages": 3,
+      "indexed": true,
+      "sha256": "90fa38351d83b5faaae4d057729febc6b917583ec8d78c87309ef80907505eea"
+    },
+    {
+      "id": "CAT-PAG-001",
+      "path": "01_documentos/CAT-PAG-001.pdf",
+      "pages": 3,
+      "indexed": true,
+      "sha256": "d19e379e508a2efc818ae84428da961d30231bca753c8939a5ca96cc84153e08"
+    },
+    {
+      "id": "CAT-EXT-001",
+      "path": "01_documentos/CAT-EXT-001.pdf",
+      "pages": 3,
+      "indexed": true,
+      "sha256": "46e8a2178111ad15e2670d7260b603220b5ab48e8e96b44789a0c1d64f8a562a"
+    },
+    {
+      "id": "CAT-COT-001",
+      "path": "01_documentos/CAT-COT-001.pdf",
+      "pages": 3,
+      "indexed": true,
+      "sha256": "f97347a8bb63a0fcba32f7efbb62ee5de2b69cc6552b9a74c1454808d60482a4"
+    },
+    {
+      "id": "CAT-OBJ-001",
+      "path": "01_documentos/CAT-OBJ-001.pdf",
+      "pages": 3,
+      "indexed": true,
+      "sha256": "c7381648350e19867f2f88d88cfcdba0ea0b66c7d2f9cb96f60a7bbf4aa01de7"
+    },
+    {
+      "id": "CAT-PRO-001",
+      "path": "01_documentos/CAT-PRO-001.pdf",
+      "pages": 3,
+      "indexed": true,
+      "sha256": "817a046a7fc79a8eede76f244e5e70c3cdb4cf16572c1e95e873805e537b6d29"
+    },
+    {
+      "id": "CAT-INT-001",
+      "path": "04_distratores_nao_indexar/CAT-INT-001.pdf",
+      "pages": 1,
+      "indexed": false,
+      "sha256": "6a62e82a5f06c777a4c45d7d965389c7a2e57acd96719ce8ca3c332e33193b7f"
+    },
+    {
+      "id": "CAT-INT-002",
+      "path": "04_distratores_nao_indexar/CAT-INT-002.pdf",
+      "pages": 1,
+      "indexed": false,
+      "sha256": "6d68326e24be6cb33666268313457a1dafe3a2a3442206574fe0c7ab58910f56"
+    }
+  ]
+}

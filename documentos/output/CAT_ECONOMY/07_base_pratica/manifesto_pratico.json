@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "fictional": true,
+  "created_at": "2026-12-03",
+  "scope": "Linha Cotidiano | base nova; documentos anteriores preservados",
+  "documents": [
+    {
+      "path": "07_base_pratica/01_documentos/CAT-PRD-001.pdf",
+      "document_id": "CAT-PRD-001",
+      "title": "Onde colocar e como usar seu dinheiro",
+      "version": "1.0",
+      "published_at": "2026-12-03",
+      "valid_from": "2026-12-03",
+      "valid_until": null,
+      "fictional": true,
+      "scope": "Linha Cotidiano | não altera Estrutura Horizonte",
+      "clause_count": 3
+    },
+    {
+      "path": "07_base_pratica/01_documentos/CAT-LIQ-001.pdf",
+      "document_id": "CAT-LIQ-001",
+      "title": "Quando o dinheiro fica disponível",
+      "version": "1.0",
+      "published_at": "2026-12-03",
+      "valid_from": "2026-12-03",
+      "valid_until": null,
+      "fictional": true,
+      "scope": "Linha Cotidiano | não altera Estrutura Horizonte",
+      "clause_count": 3
+    },
+    {
+      "path": "07_base_pratica/01_documentos/CAT-SAI-001.pdf",
+      "document_id": "CAT-SAI-001",
+      "title": "Quanto custa sair antes da hora",
+      "version": "1.0",
+      "published_at": "2026-12-03",
+      "valid_from": "2026-12-03",
+      "valid_until": null,
+      "fictional": true,
+      "scope": "Linha Cotidiano | não altera Estrutura Horizonte",
+      "clause_count": 4
+    },
+    {
+      "path": "07_base_pratica/01_documentos/CAT-TAR-001.pdf",
+      "document_id": "CAT-TAR-001",
+      "title": "Quanto você paga em cada operação",
+      "version": "1.0",
+      "published_at": "2026-12-03",
+      "valid_from": "2026-12-03",
+      "valid_until": null,
+      "fictional": true,
+      "scope": "Linha Cotidiano | não altera Estrutura Horizonte",
+      "clause_count": 3
+    },
+    {
+      "path": "07_base_pratica/01_documentos/CAT-ACO-001.pdf",
+      "document_id": "CAT-ACO-001",
+      "title": "Comprar e vender ações na prática",
+      "version": "1.0",
+      "published_at": "2026-12-03",
+      "valid_from": "2026-12-03",
+      "valid_until": null,
+      "fictional": true,
+      "scope": "Linha Cotidiano | não altera Estrutura Horizonte",
+      "clause_count": 4
+    },
+    {
+      "path": "07_base_pratica/01_documentos/CAT-ETF-001.pdf",
+      "document_id": "CAT-ETF-001",
+      "title": "ETF sem confundir cota com dinheiro livre",
+      "version": "1.0",
+      "published_at": "2026-12-03",
+      "valid_from": "2026-12-03",
+      "valid_until": null,
+      "fictional": true,
+      "scope": "Linha Cotidiano | não altera Estrutura Horizonte",
+      "clause_count": 3
+    },
+    {
+      "path": "07_base_pratica/01_documentos/CAT-REN-001.pdf",
+      "document_id": "CAT-REN-001",
+      "title": "Rentabilidade que aparece no extrato",
+      "version": "1.0",
+      "published_at": "2026-12-03",
+      "valid_from": "2026-12-03",
+      "valid_until": null,
+      "fictional": true,
+      "scope": "Linha Cotidiano | não altera Estrutura Horizonte",
+      "clause_count": 3
+    },
+    {
+      "path": "07_base_pratica/01_documentos/CAT-PAG-001.pdf",
+      "document_id": "CAT-PAG-001",
+      "title": "Pagar, transferir e entender seu saldo",
+      "version": "1.0",
+      "published_at": "2026-12-03",
+      "valid_from": "2026-12-03",
+      "valid_until": null,
+      "fictional": true,
+      "scope": "Linha Cotidiano | não altera Estrutura Horizonte",
+      "clause_count": 3
+    },
+    {
+      "path": "07_base_pratica/01_documentos/CAT-EXT-001.pdf",
+      "document_id": "CAT-EXT-001",
+      "title": "Leia um extrato antes de decidir",
+      "version": "1.0",
+      "published_at": "2026-12-03",
+      "valid_from": "2026-12-03",
+      "valid_until": null,
+      "fictional": true,
+      "scope": "Linha Cotidiano | não altera Estrutura Horizonte",
+      "clause_count": 3
+    },
+    {
+      "path": "07_base_pratica/01_documentos/CAT-COT-001.pdf",
+      "document_id": "CAT-COT-001",
+      "title": "Preços e condições do cenário de 3 de dezembro",
+      "version": "1.0",
+      "published_at": "2026-12-03",
+      "valid_from": "2026-12-03",
+      "valid_until": null,
+      "fictional": true,
+      "scope": "Linha Cotidiano | não altera Estrutura Horizonte",
+      "clause_count": 3
+    },
+    {
+      "path": "07_base_pratica/01_documentos/CAT-OBJ-001.pdf",
+      "document_id": "CAT-OBJ-001",
+      "title": "Decidir pelo prazo e pela necessidade de caixa",
+      "version": "1.0",
+      "published_at": "2026-12-03",
+      "valid_from": "2026-12-03",
+      "valid_until": null,
+      "fictional": true,
+      "scope": "Linha Cotidiano | não altera Estrutura Horizonte",
+      "clause_count": 3
+    },
+    {
+      "path": "07_base_pratica/01_documentos/CAT-PRO-001.pdf",
+      "document_id": "CAT-PRO-001",
+      "title": "Proventos e aportes sem confusão",
+      "version": "1.0",
+      "published_at": "2026-12-03",
+      "valid_from": "2026-12-03",
+      "valid_until": null,
+      "fictional": true,
+      "scope": "Linha Cotidiano | não altera Estrutura Horizonte",
+      "clause_count": 3
+    }
+  ]
+}

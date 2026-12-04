@@ -11,7 +11,7 @@ inicio.searchParams.set("aba", aba);
 if (scriptVisitante.dataset.aba !== aba) {
   location.replace(inicio.href);
 } else {
-  const formulario = document.querySelector("#enviar-mensagem, #formulario-conta");
+  const formularios = document.querySelectorAll("#enviar-mensagem, #formulario-conta, #formulario-idioma");
   const csrf = scriptVisitante.dataset.csrf;
   const endereco = scriptVisitante.dataset.atualizar;
   const dados = new URLSearchParams({
@@ -30,9 +30,11 @@ if (scriptVisitante.dataset.aba !== aba) {
   }
 
   setInterval(renovarAba, 30000);
-  formulario?.addEventListener("submit", (evento) => {
-    if (!evento.defaultPrevented) navegandoNoChat = true;
-  });
+  for (const formulario of formularios) {
+    formulario.addEventListener("submit", (evento) => {
+      if (!evento.defaultPrevented) navegandoNoChat = true;
+    });
+  }
   document.addEventListener("click", (evento) => {
     const link = evento.target.closest("nav a, a[data-navegacao-chat]");
     const modificador = evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey;

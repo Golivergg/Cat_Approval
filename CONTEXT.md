@@ -20,6 +20,12 @@ O Cat Approval é um projeto Django com contas, chats e visitantes temporários.
 4. Antes de publicar, rode `python manage.py check --deploy` com as configurações reais. Confirme HTTPS no ambiente, configure a proteção do acesso administrativo e da entrada HTTP, revise os alertas de segurança das dependências e verifique que banco, backups e segredos estão fora da área pública. Se a antiga chave fixa do Django tiver sido usada em algum ambiente, substitua-a nesse ambiente.
 5. Antes de integrar mudanças sensíveis, rode `python manage.py check`, `python manage.py test ChatBot.test_seguranca` e os testes dos fluxos afetados. Inclua casos de acesso entre contas, cadastro sem privilégios, CSRF, limites e entradas fora do esperado.
 
+### Acesso ao painel administrativo
+
+- Primeiro autentique-se no `/login/` com uma conta ativa com acesso de equipe do Django (`is_staff`). O painel `/admin/` também exige uma origem de rede autorizada e mantém as permissões do Django para cada operação. A permissão de atendimento em `/suporte/` é independente.
+- Em desenvolvimento, o painel aceita somente `127.0.0.1` e `::1` por padrão. Em produção, fica fechado por padrão. Para liberá-lo em uma rede privada ou VPN, configure `DJANGO_ADMIN_ALLOWED_NETWORKS` no ambiente do servidor com os IPs ou redes CIDR autorizados, separados por vírgulas.
+- A verificação usa `REMOTE_ADDR` que o servidor entrega ao Django. Cabeçalhos enviados pelo navegador ficam fora da decisão. Se um proxy entrega o mesmo endereço para todo o tráfego, restrinja `/admin/` no firewall ou proxy antes de habilitar o painel e mantenha o backend inacessível por fora do proxy. Nunca autorize no Django o endereço de um proxy que aceita encaminhar `/admin/` do público.
+
 Ative `DJANGO_HSTS_SUBDOMAINS=1` apenas depois de confirmar HTTPS em todos os subdomínios aplicáveis. Use `DJANGO_HSTS_PRELOAD=1` quando o domínio atender aos requisitos de preload.
 
 O cadastro atual usa o e-mail como identificador. Para comprovar a posse do endereço, implemente a confirmação por e-mail antes de usá-lo como prova de identidade ou para recuperação de conta. Antes de habilitar o envio, configure SMTP com STARTTLS por meio de `DJANGO_EMAIL_HOST`, `DJANGO_EMAIL_PORT`, `DJANGO_EMAIL_USER` e `DJANGO_EMAIL_PASSWORD`.
@@ -35,13 +41,31 @@ Referências oficiais do [Django](https://docs.djangoproject.com/en/6.0/howto/de
 - Clientes dos modelos ficam em memória no servidor. Reinicie o processo após alterar chave ou modelo no .env.
 - Um bloqueio de arquivo serializa atualização e leitura do índice entre requisições. O botão evita reenvios acidentais na tela; controle de volume global de consultas ainda precisa ser definido para produção.
 - Falhas de API geram aviso genérico no chat e registro apenas da classe do erro, sem chave, corpo da requisição ou texto privado.
-- A resposta com status `abstencao` oferece um link de suporte. O atendimento só é criado quando a pessoa informa o assunto e envia a primeira mensagem.
+- A resposta com status `abstencao` oferece um link de suporte. O atendimento é criado no envio da primeira mensagem e recebe um título que resume visualmente seu início em até 72 caracteres.
+
+## Fontes da Linha Cotidiano
+
+Desde 03/12/2026, o carregador aceita também os PDFs explicitamente declarados
+em `documentos/output/CAT_ECONOMY/07_base_pratica/manifesto_pratico.json`.
+O cadastro complementar é controlado no servidor e passa pela verificação de
+caminhos e vigência antes de alterar o índice. Documentos novos têm identidade
+própria e não podem se apresentar como substitutos do manual Horizonte.
+Gabaritos, caderno de leitura, fontes editáveis e distratores não estão no
+cadastro autorizado. Carteiras demonstrativas são exemplos públicos sintéticos,
+não informações sobre a conta do usuário. A consulta continua sem executar
+movimentações, ordens ou mudanças de estado.
 
 ## Atendimento humano
 
 - O histórico de suporte usa `Conversas` e `MensagemConversas`. Abrir um atendimento não transfere o histórico do bot. As mensagens de suporte não são consultadas pelo RAG.
 - Contas comuns só leem e escrevem nas próprias conversas. Para conceder acesso à caixa de atendimento, um administrador autorizado atribui a permissão **Pode atender conversas de suporte** no painel do Django, diretamente ou por grupo. A permissão concede acesso à caixa de suporte sem exigir acesso ao painel do Django. O cadastro público não concede permissões.
 - Visitantes usam a mesma conta temporária ao navegar entre o bot e o suporte. O histórico de suporte é removido com essa conta ou transferido para a conta autenticada ao entrar ou se cadastrar enquanto a sessão de visitante está válida.
+- Com JavaScript, as telas de suporte abertas consultam as atualizações periodicamente. Cada consulta verifica propriedade ou permissão no servidor. As consultas de visitante são somente leitura e a renovação da presença continua no fluxo separado.
+
+## Idioma
+
+- Português é o padrão. A preferência de idioma usa o cookie do Django e os textos da interface vêm do catálogo em `ChatBot/locale`. Ao editar o catálogo, gere o arquivo compilado com `python manage.py compilemessages -l en`.
+- O bot responde novas perguntas no idioma selecionado. Mensagens humanas, títulos de atendimento, respostas já gravadas e citações literais são exibidos como foram registrados.
 
 - Conversa simples reconhecida por mensagem completa recebe texto fixo local, sem API. Cumprimento junto de dúvida mantém a consulta e a validação do RAG; apenas a conclusão recebe a saudação. O modelo não pode escolher o status local conversa.
 

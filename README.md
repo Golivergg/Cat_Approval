@@ -155,6 +155,26 @@ Formatos diferentes precisam de adaptação do leitor, sem adivinhar metadados.
 
 ## 3. Atualização, vigência e eventos
 
+### Linha Cotidiano adicionada em 03/12/2026
+
+O acervo original foi preservado. O carregador também lê o cadastro explícito
+`documentos/output/CAT_ECONOMY/07_base_pratica/manifesto_pratico.json`, quando
+presente. Ele autoriza 12 PDFs financeiros novos, com identidade documental
+própria, datas e cláusulas. A nova linha em reais não altera a Estrutura
+Horizonte em dólares: preços, carência, tarifas e liquidação são específicos
+do produto. Um complemento não pode usar a identidade do manual principal.
+
+O guia de leitura e o inventário estão em `07_base_pratica/05_documentacao`.
+Os 65 casos de desenvolvimento ficam em `03_avaliacao_nao_indexar`.
+Dois distratores editoriais ficam em `04_distratores_nao_indexar`, fora do
+índice padrão, para ensaios isolados de relevância. O caderno de leitura,
+fontes editáveis, gabaritos e distratores não são fontes autorizadas.
+
+Cada página dos complementos inicia uma cláusula, depois do cabeçalho visual.
+A sincronização existente incluirá os novos PDFs na próxima consulta que
+atualizar a base. A geração de embeddings usa o provedor configurado; os
+testes `ChatBot.test_base_pratica` verificam compatibilidade sem API paga.
+
 A cada consulta, o código verifica as assinaturas dos arquivos aprovados.
 PDFs inalterados não passam por nova extração nem por novos embeddings.
 Adicionar uma errata não regenera os embeddings dos manuais inalterados:
