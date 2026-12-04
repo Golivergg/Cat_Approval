@@ -110,6 +110,7 @@ function atualizarConversa(dados) {
   atual.setAttribute("aria-current", "page");
   filtrarChats();
   lista.scrollTop = lista.scrollHeight;
+  return [...lista.querySelectorAll(".mensagem-bot")].at(-1);
 }
 
 formularioChat.addEventListener("submit", async (evento) => {
@@ -173,8 +174,8 @@ formularioChat.addEventListener("submit", async (evento) => {
       campoMensagem.value = "";
       ajustarAlturaMensagem();
     } else {
-      atualizarConversa(retorno);
-      window.mascoteChat?.responder();
+      const mensagemBot = atualizarConversa(retorno);
+      window.mascoteChat?.responder(mensagemBot);
     }
     estadoChat.textContent = "";
   } catch {

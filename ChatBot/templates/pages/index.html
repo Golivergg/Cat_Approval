@@ -28,10 +28,7 @@
       {% include "pages/configuracoes.html" %}
     {% else %}
       <div class="chat{% if numero_chat_atual %} chat-ativo{% endif %}">
-        <div class="mascote-chat" id="mascote-chat" data-sprites="{% static 'chatbot/mascote/animacoes.webp' %}" aria-hidden="true">
-          <img src="{% static 'chatbot/mascote/repouso.webp' %}" alt="" width="512" height="512" />
-          <canvas width="512" height="512"></canvas>
-        </div>
+        {% include "pages/mascote.html" only %}
 
         {% if numero_chat_atual %}
           <h1 class="somente-leitor">{{ titulo_chat_atual }}</h1>

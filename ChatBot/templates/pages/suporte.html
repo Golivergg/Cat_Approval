@@ -18,7 +18,7 @@
             <h2 id="titulo-atendimentos">{% translate "Gestão de salas" %}</h2>
           </header>
         {% else %}
-          <a class="botao botao-texto voltar-ao-bot" href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>
+          <a class="botao botao-texto voltar-ao-bot" data-transferencia-suporte href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>
             {% include "pages/icone.html" with icone="voltar" only %} {% translate "Voltar aos chats" %}
           </a>
           <a class="botao botao-primario novo-chat" href="{% url 'suporte' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>
@@ -48,7 +48,7 @@
       {% include "pages/configuracoes.html" %}
     {% else %}
       <div class="chat chat-suporte{% if conversa %} chat-ativo{% endif %}">
-        <img class="foto-chat foto-suporte" src="{% static 'chatbot/suporte.png' %}" alt="{% translate 'Homem falando ao telefone' %}" width="2940" height="1960" />
+        {% include "pages/mascote.html" with humano=True only %}
         {% if conversa %}
           <section class="mensagens" id="mensagens" aria-label="{% translate 'Mensagens do atendimento' %}" aria-live="polite" tabindex="0">{% include "pages/suporte_mensagens.html" %}</section>
         {% else %}
@@ -65,6 +65,7 @@
   </main>
 </div>
 <script src="{% static 'chatbot/interface.js' %}" defer></script>
+{% if not configuracoes_abertas %}<script src="{% static 'chatbot/mascote.js' %}" defer></script>{% endif %}
 {% if not atendente or conversa %}<script src="{% static 'chatbot/chat.js' %}" defer></script>{% endif %}
 {% if conta %}<script src="{% static 'chatbot/suporte.js' %}" defer></script>{% endif %}
 {% if not user.is_authenticated %}

@@ -5,7 +5,7 @@
     {% with dia=mensagem.criada_em|date:"Y-m-d" %}
       {% ifchanged dia %}{% include "pages/dia_mensagens.html" %}{% endifchanged %}
     {% endwith %}
-    <article class="mensagem {% if mensagem.eh_do_bot %}mensagem-bot{% else %}mensagem-usuario{% endif %}">
+    <article class="mensagem {% if mensagem.eh_do_bot %}mensagem-bot{% else %}mensagem-usuario{% endif %}"{% if mensagem.eh_do_bot and mensagem.resposta_rag.status %} data-status-resposta="{{ mensagem.resposta_rag.status }}"{% endif %}>
       <div class="corpo-mensagem">
         <div class="balao-mensagem">
           <span class="orelhas-balao" aria-hidden="true"></span>

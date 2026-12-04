@@ -276,12 +276,8 @@ button:disabled { cursor: not-allowed; }
   min-height: 0;
   overflow-y: auto;
 }
-.foto-chat {
-  display: block;
-  border-radius: .5rem;
-  flex: none;
-}
 .mascote-chat {
+  position: relative;
   display: grid;
   flex: none;
   align-self: center;
@@ -295,14 +291,28 @@ button:disabled { cursor: not-allowed; }
 }
 .mascote-chat canvas, .mascote-chat[data-animacao] img { visibility: hidden; }
 .mascote-chat[data-animacao] canvas { visibility: visible; }
-.foto-suporte {
-  width: 100%;
-  height: clamp(8rem, 36dvh, 24rem);
-  max-height: 56vw;
-  margin-bottom: 1rem;
-  object-fit: cover;
-  object-position: center 26%;
+.chat-suporte .mascote-chat { margin-block-end: 1rem; }
+.mascote-chat[data-reacao]::after,
+.mascote-chat[data-animacao="lendo"]::after {
+  position: absolute;
+  inset: 17% auto auto 70%;
+  display: grid;
+  place-items: center;
+  width: clamp(1.5rem, 12%, 2.5rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: var(--fundo);
+  color: var(--texto);
+  font-size: clamp(.9rem, 3dvh, 1.35rem);
+  font-weight: 650;
+  line-height: 1;
+  pointer-events: none;
 }
+.mascote-chat[data-animacao="lendo"]::after { content: "…"; }
+.mascote-chat[data-reacao="aprovacao"]::after { content: "✓"; }
+.mascote-chat[data-reacao="reprovacao"]::after { content: "×"; color: var(--erro); }
+.mascote-chat[data-reacao="confusao"]::after { content: "?"; }
 .saudacao {
   margin: clamp(1rem, 3dvh, 2rem) 0 clamp(1rem, 3.5dvh, 2.25rem);
   text-align: center;
@@ -592,13 +602,11 @@ button:disabled { cursor: not-allowed; }
 @media (max-width: 460px) {
   .cabecalho-principal { flex-wrap: wrap; align-content: center; gap: .3rem; }
   .cabecalho-principal .acoes-conta { gap: .15rem; }
-  .foto-suporte { max-height: 47vw; }
   .chat { padding-top: .5rem; }
   .botao-enviar { width: 2.55rem; height: 2.55rem; }
   .mensagem .corpo-mensagem { max-width: 95%; }
 }
 @media (max-height: 540px) {
-  .foto-chat { max-height: 32dvh; }
   .mascote-chat { width: min(100%, 32dvh); }
 }
 

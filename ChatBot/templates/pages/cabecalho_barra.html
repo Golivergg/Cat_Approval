@@ -1,6 +1,7 @@
 {% load i18n %}
 <header class="cabecalho-barra">
-  <a class="marca" href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>FunnyCat bot</a>
+  <a class="marca"{% if area_suporte and not atendente %} data-transferencia-suporte{% endif %}
+     href="{% url 'index' %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" data-navegacao-chat>FunnyCat bot</a>
   <div class="ferramentas-barra">
     {% if not area_suporte %}
       <button class="botao-icone ferramenta-secundaria" type="button" id="alternar-busca" aria-label="{% translate 'Buscar chats' %}"

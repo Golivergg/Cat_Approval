@@ -1,0 +1,10 @@
+{% load static %}
+<div class="mascote-chat" id="mascote-chat" data-personagem="{% if humano %}atendente{% else %}gato{% endif %}"
+     data-sprites="{% static 'chatbot/mascote/animacoes.webp' %}" aria-hidden="true">
+  {% if humano %}
+    <img src="{% static 'chatbot/mascote/atendente.webp' %}" alt="" width="512" height="512" />
+  {% else %}
+    <img src="{% static 'chatbot/mascote/repouso.webp' %}" alt="" width="512" height="512" />
+  {% endif %}
+  <canvas width="512" height="512"></canvas>
+</div>
