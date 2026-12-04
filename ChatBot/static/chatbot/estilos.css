@@ -291,6 +291,7 @@ button:disabled { cursor: not-allowed; }
 }
 .mascote-chat canvas, .mascote-chat[data-animacao] img { visibility: hidden; }
 .mascote-chat[data-animacao] canvas { visibility: visible; }
+.mascote-chat[data-personagem="gato"] canvas { touch-action: manipulation; }
 .chat-suporte .mascote-chat { margin-block-end: 1rem; }
 .mascote-chat[data-reacao]::after,
 .mascote-chat[data-animacao="lendo"]::after {

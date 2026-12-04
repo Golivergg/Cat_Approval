@@ -33,6 +33,8 @@
   let olharX = 0;
   let olharY = 0;
   let folhaPousou = -Infinity;
+  let primeiroCliqueNoRosto = -Infinity;
+  let cliquesNoRosto = 0;
 
   const poseBrava = {linha: 0, coluna: 2, brava: true};
 
@@ -276,6 +278,24 @@
     return "carimbo";
   }
 
+  function mostrarPoseBrava(estado) {
+    pararQuadros();
+    palco.dataset.animacao = estado;
+    if (estado === "confusao") palco.dataset.reacao = estado;
+
+    suavizar(quadro ?? neutro, poseBrava, 170, () => {
+      quadro = poseBrava;
+      desenhar();
+      temporizador = setTimeout(() => {
+        delete palco.dataset.reacao;
+        suavizar(quadro, neutro, 170, () => {
+          quadro = neutro;
+          continuar();
+        });
+      }, 720);
+    });
+  }
+
   function continuar() {
     if (!carregado || destino || movimentoReduzido.matches) return;
     const reacao = fila.shift();
@@ -286,20 +306,7 @@
     }
 
     if (reacao === "confusao") {
-      pararQuadros();
-      palco.dataset.animacao = "confusao";
-      palco.dataset.reacao = reacao;
-      suavizar(quadro ?? neutro, poseBrava, 170, () => {
-        quadro = poseBrava;
-        desenhar();
-        temporizador = setTimeout(() => {
-          delete palco.dataset.reacao;
-          suavizar(quadro, neutro, 170, () => {
-            quadro = neutro;
-            continuar();
-          });
-        }, 720);
-      });
+      mostrarPoseBrava(reacao);
       return;
     }
 
@@ -323,6 +330,30 @@
   }
 
   if (!humano) {
+    canvas.addEventListener("click", (evento) => {
+      if (palco.dataset.animacao !== "idle" || evento.button !== 0) return;
+
+      const caixa = canvas.getBoundingClientRect();
+      const x = (evento.clientX - caixa.left) * tamanho / caixa.width;
+      const y = (evento.clientY - caixa.top) * tamanho / caixa.height;
+      // O rosto ocupa esta elipse no quadro de repouso de 512 × 512.
+      if (Math.hypot((x - 256) / 91, (y - 133) / 71) > 1) {
+        cliquesNoRosto = 0;
+        return;
+      }
+
+      const agora = performance.now();
+      if (cliquesNoRosto === 0 || agora - primeiroCliqueNoRosto > 1000) {
+        cliquesNoRosto = 0;
+        primeiroCliqueNoRosto = agora;
+      }
+      cliquesNoRosto += 1;
+      if (cliquesNoRosto === 3) {
+        cliquesNoRosto = 0;
+        mostrarPoseBrava("raiva");
+      }
+    });
+
     window.mascoteChat = {
       pensar() {
         pensando = true;
