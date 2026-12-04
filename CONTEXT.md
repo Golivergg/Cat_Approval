@@ -164,3 +164,13 @@ movimentações, ordens ou mudanças de estado.
 - .env.example lista só variáveis realmente lidas pelo RAG. O arquivo .env real não foi alterado.
 
 - O caderno atual é output/pdf/perguntas_teste.pdf e reúne instruções, 20 perguntas e gabaritos, a pedido da usuária. A revisão documental permanece no JSON próprio.
+
+
+## Clareza das respostas
+
+- Feedback manual: as dez primeiras perguntas foram consideradas corretas pela usuária, mas prolixas e com jargão. Não tratar esse feedback como avaliação automatizada completa.
+- O prompt orienta conclusão primeiro, linguagem cotidiana, explicação breve e cálculos em até quatro etapas. Citações continuam literais; condições financeiras e de vigência não podem ser removidas para encurtar.
+- limite pode ser string vazia apenas em respondido quando não existe ressalva adicional. Conclusão continua obrigatória e citações continuam exigidas. Ausência de campo/tipo inválido e lacunas/conflitos mantêm suas validações.
+- Não foi adicionada query translation, RAG Fusion ou chamada de reescrita: a recuperação atual permanece. O foco desta mudança é a geração da resposta, sem reindexação.
+
+- Verificação de estilo final: 70 regressões passaram e duas gerações reais com fontes fixas acertaram o conteúdo básico, com 36/46 palavras e limite vazio. A tentativa inicial que errou a fronteira inclusiva foi preservada. Relatório em avaliacao/relatorios/resultados_clareza.json; não representa dez casos nem o RAG completo.

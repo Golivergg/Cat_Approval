@@ -77,3 +77,27 @@ class CorrecaoRagTests(TestCase):
         resposta = rag.validar_resposta(texto, [], '2026-12-04')
         self.assertEqual(resposta['status'], 'solicitar_dados')
         self.assertFalse(resposta['encaminhar_humano'])
+
+    def test_resposta_fundamentada_pode_omitir_ressalva_redundante(self):
+        doc = documento('tarifa', '1.1', 'A tarifa é de R$ 0,00.')
+        texto = json.dumps({'status': 'respondido', 'conclusao': 'A tarifa é de R$ 0,00.', 'limite': '   ', 'citacoes': [{'fonte': 1, 'trecho': doc.page_content}]})
+        resposta = rag.validar_resposta(texto, [doc], '2026-12-04')
+        self.assertEqual(resposta['status'], 'respondido')
+        self.assertEqual(resposta['limite'], '')
+        self.assertEqual(len(resposta['citacoes']), 1)
+        self.assertFalse(resposta['encaminhar_humano'])
+
+    def test_ressalva_vazia_nao_dispensa_fonte(self):
+        texto = json.dumps({'status': 'respondido', 'conclusao': 'A tarifa é zero.', 'limite': '', 'citacoes': []})
+        with self.assertLogs(rag.logger, level='WARNING'):
+            resposta = rag.validar_resposta(texto, [], '2026-12-04')
+        self.assertEqual(resposta['status'], 'abstencao')
+        self.assertTrue(resposta['encaminhar_humano'])
+
+    def test_ressalva_vazia_nao_afrouxa_formato_nem_lacuna(self):
+        for status, limite in [('respondido', None), ('respondido', False), ('abstencao', ''), ('conflito', '')]:
+            texto = json.dumps({'status': status, 'conclusao': 'Resultado.', 'limite': limite, 'citacoes': []})
+            with self.subTest(status=status, limite=limite), self.assertLogs(rag.logger, level='WARNING'):
+                resposta = rag.validar_resposta(texto, [], '2026-12-04')
+            self.assertEqual(resposta['status'], 'abstencao')
+            self.assertTrue(resposta['encaminhar_humano'])

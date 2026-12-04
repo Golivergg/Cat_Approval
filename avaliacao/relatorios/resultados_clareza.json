@@ -1,0 +1,108 @@
+{
+  "executado_em": "2026-12-04T10:53:30.370231-03:00",
+  "modelo": "deepseek/deepseek-v4.1-flash-1017",
+  "prompt_sha256": "e9c75b2093c34277553e40f3e08c65147b5d9c95540e05de09fda210110dfacc",
+  "rag_py_sha256": "746b66896595cde093c5356f8fca8cb48bf670ab163f7f17b63d01e06fa9cdfc",
+  "escopo": "Duas gerações com cláusulas reais diretamente, sem busca Chroma e sem embeddings. Verifica o estilo e conteúdo selecionado, não todo o RAG.",
+  "limite_medicao": "Palavras e números não são avaliação semântica completa. Não equivale a executar as dez perguntas. Primeira tentativa teve erro na fronteira inclusiva e permanece no histórico.",
+  "resultados": [
+    {
+      "id": "T20-05",
+      "pergunta": "Pedido completo de CAT Reserva em 03/12/2026 às 14h00, no fuso de São Paulo, tem crédito previsto para quando?",
+      "resposta": {
+        "status": "respondido",
+        "conclusao": "O crédito está previsto para 03/12/2026, até 18h. O pedido foi feito às 14h00, exatamente no horário limite do CAT Reserva, que é até 14h00 inclusive; por isso, conta como pedido completo do próprio dia útil.",
+        "limite": "",
+        "citacoes": [
+          {
+            "documento": "Quando o dinheiro fica disponível",
+            "document_id": "CAT-LIQ-001",
+            "versao": "1.0",
+            "clausula": "1.1",
+            "pagina": 1,
+            "arquivo": "CAT-LIQ-001.pdf",
+            "vigente_desde": "2026-12-03",
+            "vigente_ate": "",
+            "publicado_em": "2026-12-03",
+            "versao_regra": "1.0",
+            "tipo_trecho": "regra",
+            "errata_origem": "",
+            "evento_seletor": "",
+            "trecho": "Na Linha Cotidiano, D é o dia útil de processamento do pedido completo. CAT Reserva processa até 14h00\ninclusive; CAT Planejado até 13h00 inclusive. Depois do corte ou em dia não útil, D é o próximo dia útil."
+          },
+          {
+            "documento": "Quando o dinheiro fica disponível",
+            "document_id": "CAT-LIQ-001",
+            "versao": "1.0",
+            "clausula": "1.1",
+            "pagina": 1,
+            "arquivo": "CAT-LIQ-001.pdf",
+            "vigente_desde": "2026-12-03",
+            "vigente_ate": "",
+            "publicado_em": "2026-12-03",
+            "versao_regra": "1.0",
+            "tipo_trecho": "regra",
+            "errata_origem": "",
+            "evento_seletor": "",
+            "trecho": "CAT Reserva cotiza e credita no próprio D, até 18h."
+          }
+        ],
+        "encaminhar_humano": false,
+        "data_referencia": "2026-12-04",
+        "data_evento": "2026-12-03"
+      },
+      "palavras_conclusao": 36,
+      "palavras_limite": 0,
+      "conteudo_basico_verificado": true
+    },
+    {
+      "id": "T20-09",
+      "pergunta": "Comprei 35 CATF3 a R$ 28, com custo total de aquisição de R$ 983,19. Simulando venda integral a R$ 27, qual a perda após custos?",
+      "resposta": {
+        "status": "respondido",
+        "conclusao": "A perda é de R$ 41,37, antes de tributos.\nVenda: 35 × R$ 27 = R$ 945,00; custos de venda R$ 3,18; recebido R$ 941,82.\nPerda = R$ 983,19 − R$ 941,82 = R$ 41,37 (R$ 35,00 de queda de preço + R$ 6,37 de custos).",
+        "limite": "",
+        "citacoes": [
+          {
+            "documento": "Comprar e vender ações na prática",
+            "document_id": "CAT-ACO-001",
+            "versao": "1.0",
+            "clausula": "1.3",
+            "pagina": 3,
+            "arquivo": "CAT-ACO-001.pdf",
+            "vigente_desde": "2026-12-03",
+            "vigente_ate": "",
+            "publicado_em": "2026-12-03",
+            "versao_regra": "1.0",
+            "tipo_trecho": "regra",
+            "errata_origem": "",
+            "evento_seletor": "",
+            "trecho": "No exemplo de 35 CATF3, custo de aquisição foi R$ 983,19. A venda a R$ 27 gera R$ 945 brutos, R$ 2,90\nde corretagem e R$ 0,28 de componente percentual, totalizando crédito de R$ 941,82. O resultado é perda\nde R$ 41,37, antes de tributos."
+          },
+          {
+            "documento": "Quanto você paga em cada operação",
+            "document_id": "CAT-TAR-001",
+            "versao": "1.0",
+            "clausula": "1.2",
+            "pagina": 2,
+            "arquivo": "CAT-TAR-001.pdf",
+            "vigente_desde": "2026-12-03",
+            "vigente_ate": "",
+            "publicado_em": "2026-12-03",
+            "versao_regra": "1.0",
+            "tipo_trecho": "regra",
+            "errata_origem": "",
+            "evento_seletor": "",
+            "trecho": "Na venda, crédito após custos = quantidade x preço - R$ 2,90 - 0,03% do financeiro."
+          }
+        ],
+        "encaminhar_humano": false,
+        "data_referencia": "2026-12-04",
+        "data_evento": null
+      },
+      "palavras_conclusao": 46,
+      "palavras_limite": 0,
+      "conteudo_basico_verificado": true
+    }
+  ]
+}

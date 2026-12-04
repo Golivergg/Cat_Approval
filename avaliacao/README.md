@@ -75,3 +75,22 @@ Executar testes manuais, concluir avaliação independente, revisar suporte sem�
 O perfil sintético de seis contas na mesma origem bloqueou 4/24 mensagens legítimas. O SQLite de teste apresentou contenção e 503. Isso deve acompanhar os resultados, sem ser ocultado por uma contagem de testes aprovados.
 
 Falha operacional não é abstenção correta. Não altere o gabarito só para aprovar uma resposta.
+
+
+## Clareza após o feedback manual
+
+A usuária considerou corretas as dez primeiras respostas manuais, com prolixidade
+e termos pouco intuitivos. O prompt foi ajustado para conclusão primeiro,
+linguagem cotidiana, etapas curtas e ressalvas sem repetição. Não foi adicionada
+query translation, RAG Fusion ou etapa extra de reescrita.
+
+A [verificação de clareza](relatorios/resultados_clareza.json) registra duas
+gerações com cláusulas reais fornecidas diretamente: prazo e cálculo de perda.
+Na redação final, ambas passaram na verificação básica de conteúdo, com 36 e 46
+palavras na conclusão e sem ressalva duplicada. Isso não avalia o RAG completo
+nem substitui repetir os testes manuais.
+
+A primeira tentativa errou o limite inclusivo do horário, e foi preservada em
+[histórico](relatorios/historico/resultados_clareza_inicial.json). A orientação
+foi corrigida e os exemplos repetidos. As 70 regressões dos fluxos afetados
+passaram, incluindo citações, ações do agente, integração e segurança.

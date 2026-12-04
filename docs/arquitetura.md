@@ -104,3 +104,21 @@ MensagemChatBot salva conteúdo, autoria, data e resposta_rag. Pergunta e respos
 | erro | Falha técnica, sem regra confirmada |
 
 buscar é intermediário. Abstenção e pedido de dados ocultam fontes na tela; conflitos podem exibir as evidências. Citação literal não prova correção semântica.
+
+
+## Clareza na geração
+
+O prompt orienta resposta direta primeiro, termos cotidianos e cálculos em etapas curtas.
+A conclusão simples tem preferência de concisão, sem truncamento que elimine condições.
+O campo limite pode ficar vazio em respondido quando não houver ressalva adicional; a tela
+já o oculta nesse caso. Fontes e citações continuam obrigatórias e literais. A mudança não
+adiciona buscas, reescrita por outra LLM ou reindexação.
+
+
+A instrução de concisão preserva limites inclusivos, marcos de contagem e valores.
+Quando a conclusão já diz antes de tributos, o campo limite não deve repetir
+a mesma ressalva. A preferência de tamanho não é truncamento automático.
+
+Query translation e RAG Fusion são opções para dificuldades de recuperação;
+a mudança atual atua na geração e não introduz buscas extras.
+[Referência LangChain sobre transformação de consultas](https://www.langchain.com/blog/query-transformations).
