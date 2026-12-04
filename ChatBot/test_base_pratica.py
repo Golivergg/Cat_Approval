@@ -1,9 +1,12 @@
 """Contrato do corpus novo com o leitor real, sem consultas pagas."""
 import json
+import gc
 import tempfile
 from pathlib import Path
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+
+from langchain_core.documents import Document
 
 from ChatBot.services import rag
 from ChatBot.tests import FakeEmbeddings, fechar_chroma
@@ -57,6 +60,8 @@ class BasePraticaTests(TestCase):
                     self.assertEqual(len({m['source'] for m in store.get(include=['metadatas'])['metadatas']}),20)
             finally:
                 if store is not None:fechar_chroma(store)
+                store = None
+                gc.collect()
 
     def test_sem_cadastro_pratico_acervo_antigo_continua_funcionando(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -82,3 +87,47 @@ class BasePraticaTests(TestCase):
             return text
         with patch.object(Path,'read_text',adulterado):
             with self.assertRaisesRegex(ValueError,'identidade propria'):rag.carregar_fontes()
+
+
+class ReferenciasTests(TestCase):
+    def buscar(self, referencia='2026-12-03', fonte_retirada=False):
+        ids = ['CAT-PRD-001', 'CAT-TAR-001', 'CAT-SAI-001', 'CAT-FUT-001']
+        docs = []
+        for codigo in ids:
+            metadata = {'document_id': codigo, 'documento_alvo': codigo, 'regra_id': codigo + ':1.1', 'clausula': '1.1', 'tipo_trecho': 'regra', 'tipo': 'complementar', 'versao_regra': '1.0', 'vigente_desde': '2026-12-03', 'publicado_em': '2026-12-03', 'vigente_ate': ''}
+            if codigo == 'CAT-FUT-001':
+                metadata.update(vigente_desde='2027-01-01', publicado_em='2027-01-01')
+            texto = 'CAT-SAI-001 define a saída; CAT-TAR-001 concentra tarifas; CAT-FUT-001 é futuro; CAT-FAKE-001 não é autorizado.' if codigo == 'CAT-PRD-001' else codigo + ': regra com custo documentado.'
+            docs.append(Document(page_content=texto, metadata=metadata))
+        if fonte_retirada:
+            docs = [doc for doc in docs if doc.metadata['document_id'] != 'CAT-TAR-001']
+        store = Mock()
+        store.get.return_value = {'metadatas': [doc.metadata for doc in docs]}
+        def recuperar(vetor, *, k, filter):
+            if k == 6:
+                return [docs[0]]
+            regras = filter['regra_id']['$in']
+            return [doc for doc in docs if doc.metadata['regra_id'] in regras][:k]
+        store.similarity_search_by_vector.side_effect = recuperar
+        embeddings = FakeEmbeddings()
+        with patch.object(rag, 'atualizar_base', return_value=store):
+            resultado = rag.recuperar_trechos('Quais taxas são cobradas para solicitar um resgate?', embeddings, referencia)
+        return resultado, store, embeddings
+
+    def test_catalogo_traz_regras_dos_documentos_citados_com_um_embedding(self):
+        docs, store, embeddings = self.buscar()
+        self.assertEqual({doc.metadata['document_id'] for doc in docs}, {'CAT-PRD-001', 'CAT-TAR-001', 'CAT-SAI-001'})
+        self.assertEqual(embeddings.query_calls, 1)
+        self.assertEqual(store.similarity_search_by_vector.call_count, 3)
+        self.assertTrue(all(call.kwargs['k'] == 2 for call in store.similarity_search_by_vector.call_args_list[1:]))
+
+    def test_referencia_futura_ou_nao_autorizada_nao_entra(self):
+        docs, store, embeddings = self.buscar()
+        self.assertFalse(any(doc.metadata['document_id'] in {'CAT-FUT-001', 'CAT-FAKE-001'} for doc in docs))
+        anteriores, store, embeddings = self.buscar(referencia='2026-12-02')
+        self.assertEqual(anteriores, [])
+        self.assertEqual(embeddings.query_calls, 0)
+
+    def test_fonte_retirada_nao_retorna_por_referencia_do_catalogo(self):
+        docs, store, embeddings = self.buscar(fonte_retirada=True)
+        self.assertNotIn('CAT-TAR-001', {doc.metadata['document_id'] for doc in docs})

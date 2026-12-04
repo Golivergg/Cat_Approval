@@ -147,8 +147,10 @@ def index(request, chat_id=None, *, configuracoes_abertas=False):
             erro = _('A mensagem deve ter até 8.000 caracteres.')
         else:
             # A API e consultada fora da transacao que grava as mensagens.
+            historico = list(chat.mensagemchatbot_set.filter(conta=conta).order_by('-criada_em', '-pk').values('conteudo', 'eh_do_bot')[:6]) if chat else []
+            historico = [{'role': 'assistant' if item['eh_do_bot'] else 'user', 'content': item['conteudo']} for item in reversed(historico)]
             try:
-                resposta = responder_pergunta(conteudo, recebida_em=agora)
+                resposta = responder_pergunta(conteudo, recebida_em=agora, historico=historico)
             except Exception as falha:
                 logger.warning("Consulta RAG indisponivel (%s).", type(falha).__name__)
                 resposta = {"status": "erro", "conclusao": _("Não consegui consultar os documentos agora. Tente novamente em instantes."), "limite": _("Nenhuma regra foi confirmada nesta tentativa."), "citacoes": [], "encaminhar_humano": False}
@@ -159,21 +161,21 @@ def index(request, chat_id=None, *, configuracoes_abertas=False):
                 mensagens = chat.mensagemchatbot_set.filter(conta=conta).order_by('criada_em', 'pk')
                 html = render_to_string('pages/mensagens.html', {'mensagens': mensagens, 'conta': conta, 'visitante': visitante}, request=request)
                 numero = chats.filter(pk__lte=chat.pk).count()
-                return JsonResponse({'mensagens': html, 'url': url, 'numero': numero, 'titulo': _('Chat %(numero)s') % {'numero': numero}, 'configuracoes_url': reverse('configuracoes_chat', args=[chat.pk], query=query)})
+                return JsonResponse({'mensagens': html, 'url': url, 'numero': numero, 'titulo': chat.titulo or _('Chat %(numero)s') % {'numero': numero}, 'configuracoes_url': reverse('configuracoes_chat', args=[chat.pk], query=query)})
             return redirect(url)
 
     mensagens = (
         chat.mensagemchatbot_set.filter(conta=conta).order_by('criada_em', 'pk')
         if chat and not configuracoes_abertas else ()
     )
-    numeros_dos_chats = {
-        pk: numero for numero, pk in enumerate(chats.order_by('pk').values_list('pk', flat=True), 1)
-    }
+    lista_chats = list(chats.order_by('pk'))
+    numeros_dos_chats = {item.pk: numero for numero, item in enumerate(lista_chats, 1)}
     return render(request, 'pages/index.html', {
         'conta': conta,
-        'chats': list(reversed(numeros_dos_chats.items())),
+        'chats': [(item.pk, item.titulo or _('Chat %(numero)s') % {'numero': numeros_dos_chats[item.pk]}) for item in reversed(lista_chats)],
         'chat_id': chat_id,
         'numero_chat_atual': numeros_dos_chats.get(chat_id),
+        'titulo_chat_atual': chat.titulo or _('Chat %(numero)s') % {'numero': numeros_dos_chats.get(chat_id)} if chat else '',
         'mensagens': mensagens,
         'visitante': visitante,
         'erro': erro,
@@ -191,6 +193,10 @@ def configuracoes(request, chat_id=None):
 def _salvar_mensagens(conta, chat, conteudo, resposta, recebida_em):
     if chat is None:
         chat = Chat.objects.create(conta=conta)
+    # O primeiro cumprimento não define o tema; a primeira pergunta define um título fixo.
+    if not chat.titulo and resposta.get('status') != 'conversa':
+        Chat.objects.filter(pk=chat.pk, conta=conta, titulo='').update(titulo=Chat.gerar_titulo(conteudo))
+        chat.refresh_from_db(fields=['titulo'])
     MensagemChatBot.objects.create(
         chat=chat, conta=conta, conteudo=conteudo, eh_do_bot=False, criada_em=recebida_em,
     )

@@ -210,3 +210,115 @@ class ChatRagTests(TestCase):
         response = self.client.post(reverse("index"), {"mensagem": " "}, HTTP_ACCEPT="application/json")
         self.assertEqual(response.status_code, 400)
         self.rag.assert_not_called()
+
+
+    def test_titulo_da_primeira_pergunta_atualiza_barra_e_persiste(self):
+        resposta = self.client.post(reverse('index'), {'mensagem': 'Bom dia! Qual é o prazo de resgate?', 'titulo': 'Título forjado'}, HTTP_ACCEPT='application/json')
+        chat = Chat.objects.get(conta=self.conta)
+        self.assertEqual(chat.titulo, 'Qual é o prazo de resgate?')
+        self.assertEqual(resposta.json()['titulo'], chat.titulo)
+        tela = self.client.get(resposta.json()['url'])
+        self.assertContains(tela, chat.titulo)
+        self.rag.assert_called_once()
+
+    def test_outra_pergunta_nao_troca_titulo_da_primeira(self):
+        self.enviar('Qual é o prazo de resgate?')
+        chat = Chat.objects.get(conta=self.conta)
+        resposta = self.client.post(reverse('chat', args=[chat.pk]), {'mensagem': 'E qual é a taxa?'}, HTTP_ACCEPT='application/json')
+        chat.refresh_from_db()
+        self.assertEqual(chat.titulo, 'Qual é o prazo de resgate?')
+        self.assertEqual(resposta.json()['titulo'], chat.titulo)
+
+    def test_cumprimento_aguarda_primeira_pergunta_para_definir_tema(self):
+        self.rag.return_value = dict(self.resposta, status='conversa', citacoes=[])
+        self.enviar('Olá!')
+        chat = Chat.objects.get(conta=self.conta)
+        self.assertEqual(chat.titulo, '')
+        self.rag.return_value = self.resposta
+        resposta = self.client.post(reverse('chat', args=[chat.pk]), {'mensagem': 'Quais são as taxas?'}, HTTP_ACCEPT='application/json')
+        chat.refresh_from_db()
+        self.assertEqual(chat.titulo, 'Quais são as taxas?')
+        self.assertEqual(resposta.json()['titulo'], chat.titulo)
+
+    def test_titulo_longo_limitado_e_html_escapado_na_barra(self):
+        texto = '<script>alert(1)</script> ' + 'taxas ' * 40
+        self.enviar(texto)
+        chat = Chat.objects.get(conta=self.conta)
+        self.assertLessEqual(len(chat.titulo), 72)
+        self.assertTrue(chat.titulo.endswith('…'))
+        tela = self.client.get(reverse('chat', args=[chat.pk]))
+        self.assertContains(tela, '&lt;script&gt;')
+        self.assertNotContains(tela, '<script>alert(1)</script>')
+
+    def test_titulos_de_chats_anteriores_sao_preenchidos_pela_migracao(self):
+        from importlib import import_module
+        from django.apps import apps
+        chat = Chat.objects.create(conta=self.conta)
+        for texto, bot, dados in [('Oi', False, {}), ('Olá!', True, {'status': 'conversa'}), ('Bom dia, qual é a taxa?', False, {}), ('Resposta', True, {'status': 'respondido'})]:
+            MensagemChatBot.objects.create(conta=self.conta, chat=chat, conteudo=texto, eh_do_bot=bot, resposta_rag=dados)
+        import_module('ChatBot.migrations.0005_titulo_chat').preencher_titulos(apps, None)
+        chat.refresh_from_db()
+        self.assertEqual(chat.titulo, 'qual é a taxa?')
+
+
+    def test_abstencao_oculta_fontes_mesmo_se_houver_citacoes_salvas(self):
+        self.resposta.update(status='abstencao', conclusao='Não há informação suficiente.', encaminhar_humano=True)
+        tela = self.enviar('Pergunta sem resposta')
+        self.assertContains(tela, 'Não há informação suficiente.')
+        self.assertContains(tela, 'revisão de um responsável')
+        self.assertNotContains(tela, 'Fontes da resposta')
+        self.assertTrue(MensagemChatBot.objects.get(conta=self.conta, eh_do_bot=True).resposta_rag['citacoes'])
+
+
+    def test_continuacao_recebe_apenas_historico_do_mesmo_chat(self):
+        self.enviar('Quero consultar o CAT Planejado.')
+        chat = Chat.objects.get(conta=self.conta)
+        outro = Chat.objects.create(conta=self.conta)
+        MensagemChatBot.objects.create(conta=self.conta, chat=outro, conteudo='Segredo de outro chat', eh_do_bot=False)
+        outra_conta = Usuario.objects.create(nome='Outra pessoa')
+        chat_alheio = Chat.objects.create(conta=outra_conta)
+        MensagemChatBot.objects.create(conta=outra_conta, chat=chat_alheio, conteudo='Segredo de outra conta', eh_do_bot=False)
+        self.client.post(reverse('chat', args=[chat.pk]), {'mensagem': 'Meu lote tem 60 dias.'}, HTTP_ACCEPT='application/json')
+        historico = self.rag.call_args.kwargs['historico']
+        self.assertEqual(historico, [{'role': 'user', 'content': 'Quero consultar o CAT Planejado.'}, {'role': 'assistant', 'content': self.resposta['conclusao']}])
+        self.assertNotIn('60 dias', str(historico))
+        self.assertNotIn('Segredo', str(historico))
+
+    def test_chat_novo_comeca_sem_memoria_de_outros_chats(self):
+        self.enviar('Primeiro assunto.')
+        self.enviar('Outro assunto em novo chat.')
+        self.assertEqual(self.rag.call_args.kwargs['historico'], [])
+
+    def test_historico_enviado_usa_as_seis_mensagens_mais_recentes(self):
+        chat = Chat.objects.create(conta=self.conta)
+        for n in range(10):
+            MensagemChatBot.objects.create(conta=self.conta, chat=chat, conteudo=f'Mensagem {n}', eh_do_bot=bool(n % 2))
+        self.client.post(reverse('chat', args=[chat.pk]), {'mensagem': 'Continue'}, HTTP_ACCEPT='application/json')
+        self.assertEqual([m['content'] for m in self.rag.call_args.kwargs['historico']], [f'Mensagem {n}' for n in range(4, 10)])
+
+    def test_memoria_de_visitantes_e_separada_por_aba(self):
+        cliente = Client()
+        aba_a, aba_b = uuid4(), uuid4()
+        inicio_a, inicio_b = reverse('index', query={'aba': aba_a}), reverse('index', query={'aba': aba_b})
+        cliente.get(inicio_a)
+        cliente.post(inicio_a, {'mensagem': 'Assunto da aba A'}, HTTP_ACCEPT='application/json')
+        cliente.get(inicio_b)
+        cliente.post(inicio_b, {'mensagem': 'Assunto da aba B'}, HTTP_ACCEPT='application/json')
+        self.assertEqual(self.rag.call_args.kwargs['historico'], [])
+        chat_a = Chat.objects.get(mensagemchatbot__conteudo='Assunto da aba A')
+        cliente.post(reverse('chat', args=[chat_a.pk], query={'aba': aba_a}), {'mensagem': 'Continue A'}, HTTP_ACCEPT='application/json')
+        historico = self.rag.call_args.kwargs['historico']
+        self.assertEqual(historico[0]['content'], 'Assunto da aba A')
+        self.assertNotIn('Assunto da aba B', str(historico))
+
+
+    def test_pedido_de_dados_aparece_sem_fontes_nem_encaminhamento(self):
+        self.resposta.update(status='solicitar_dados', conclusao='Qual é o valor bruto do lote?', limite='', citacoes=[], encaminhar_humano=False, campos_faltantes=['valor_bruto'])
+        tela = self.enviar('Quero calcular o desconto.')
+        self.assertContains(tela, 'Qual é o valor bruto do lote?')
+        self.assertNotContains(tela, 'Fontes da resposta')
+        self.assertNotContains(tela, 'revisão de um responsável')
+        self.assertNotContains(tela, 'Entre em contato com o nosso suporte')
+        chat = Chat.objects.get(conta=self.conta)
+        self.client.post(reverse('chat', args=[chat.pk]), {'mensagem': 'R$ 1.000 brutos'}, HTTP_ACCEPT='application/json')
+        self.assertIn('Qual é o valor bruto do lote?', str(self.rag.call_args.kwargs['historico']))

@@ -82,10 +82,10 @@ function atualizarConversa(dados) {
     atual = document.createElement("a");
     atual.href = url.href;
     atual.rel = "noopener";
-    atual.textContent = dados.titulo;
     linha.append(atual);
     chats.prepend(linha);
   }
+  atual.textContent = dados.titulo;
   atual.setAttribute("aria-current", "page");
   filtrarChats();
   lista.scrollTop = lista.scrollHeight;

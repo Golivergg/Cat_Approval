@@ -31,7 +31,7 @@
         <img class="foto-chat foto-gato" src="{% static 'chatbot/gato.png' %}" alt="{% translate 'Gato laranja deitado no sofá' %}" width="768" height="512" />
 
         {% if numero_chat_atual %}
-          <h1 class="somente-leitor">{% blocktranslate with numero=numero_chat_atual %}Chat {{ numero }}{% endblocktranslate %}</h1>
+          <h1 class="somente-leitor">{{ titulo_chat_atual }}</h1>
         {% else %}
           <h1 class="saudacao">{% translate "Como posso ajudar?" %}</h1>
         {% endif %}

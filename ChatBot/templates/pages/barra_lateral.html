@@ -19,10 +19,10 @@
       <h2 id="titulo-chats">{% translate "Conversas" %}</h2>
       {% if chats %}
         <ul class="lista-chats">
-          {% for id_chat, numero in chats %}
+          {% for id_chat, titulo in chats %}
             <li data-chat>
               <a href="{% url 'chat' id_chat %}{% if visitante %}?aba={{ visitante.aba }}{% endif %}" rel="noopener"
-                 {% if id_chat == chat_id and not configuracoes_abertas %}aria-current="page"{% endif %}>{% blocktranslate with numero=numero %}Chat {{ numero }}{% endblocktranslate %}</a>
+                 {% if id_chat == chat_id and not configuracoes_abertas %}aria-current="page"{% endif %}>{{ titulo }}</a>
             </li>
           {% endfor %}
         </ul>

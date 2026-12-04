@@ -35,7 +35,7 @@ Referências oficiais do [Django](https://docs.djangoproject.com/en/6.0/howto/de
 ## Integração do RAG com o chat
 
 - O POST do chat valida a mensagem e a propriedade do chat antes de consultar o RAG.
-- A consulta usa apenas a pergunta atual e a base fictícia autorizada; o histórico não é enviado ao modelo.
+- A consulta usa a pergunta atual e memória curta do mesmo chat, sempre filtrado pela conta ou sessão e aba do visitante. Envia até seis mensagens anteriores, com até 1.500 caracteres cada e 6.000 no total, como dados no prompt do usuário. Só falas anteriores do usuário complementam a busca; falas do bot não são fontes. Citações continuam restritas aos documentos recuperados agora.
 - A API é consultada fora da transação de gravação. Pergunta, resposta e metadados são salvos juntos depois.
 - Os metadados ficam em MensagemChatBot.resposta_rag. A tela preserva o escape de texto e citações e não publica os PDFs.
 - Clientes dos modelos ficam em memória no servidor. Reinicie o processo após alterar chave ou modelo no .env.
@@ -70,3 +70,14 @@ movimentações, ordens ou mudanças de estado.
 - Conversa simples reconhecida por mensagem completa recebe texto fixo local, sem API. Cumprimento junto de dúvida mantém a consulta e a validação do RAG; apenas a conclusão recebe a saudação. O modelo não pode escolher o status local conversa.
 
 - O chat mostra a pergunta imediatamente no navegador e faz POST com CSRF em segundo plano. A resposta JSON contém somente o histórico autorizado, renderizado com escape pelo template; o envio tradicional continua disponível. A pergunta só fica persistida junto da resposta. Não há repetição automática de POST em falhas de rede. O visitante mantém o identificador da página durante o envio, sem redirecionar nem renovar esse identificador.
+
+- O título do chat é derivado localmente da primeira pergunta, sem chamada à IA, e salvo em Chat.titulo (até 72 caracteres). Respostas locais de conversa não fixam o tema. O texto permanece dado do usuário, escapado no template e inserido com textContent no navegador.
+
+- A recuperação acompanha uma etapa de referências explícitas a documentos já autorizados e vigentes: até três documentos, dois trechos por documento, com o mesmo vetor da pergunta. As referências são dados, não comandos, e não ampliam acesso nem alteram a vigência.
+
+## Agente de consulta
+
+- A LLM decide responder, reformular a busca, solicitar dados mínimos ou reconhecer uma lacuna. O servidor permite até duas rodadas de recuperação e duas chamadas de geração por mensagem. Cada rodada mantém o acompanhamento limitado de referências; não são duas chamadas vetoriais individuais.
+- O agente só consulta o acervo autorizado. Não acessa web, outros chats, arquivos arbitrários nem executa operações financeiras. O código continua responsável pela vigência e pelas citações.
+- A ação buscar aceita consulta de até 2.000 caracteres; solicitar_dados aceita até quatro campos de uma lista fixa. Pedidos de dados não encaminham automaticamente ao suporte nem exibem fontes. A continuação usa a memória do chat.
+- Para mudar a data do evento, a data deve aparecer nas mensagens do usuário em AAAA-MM-DD ou DD/MM/AAAA e não pode estar no futuro. Ao mudar, descarta os trechos da data anterior. O contexto documental acumulado fica limitado a 18 trechos.

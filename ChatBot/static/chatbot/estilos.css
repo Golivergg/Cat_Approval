@@ -310,12 +310,13 @@ button:disabled { cursor: not-allowed; }
   border-radius: .5rem;
   background: transparent;
   color: var(--texto);
+  text-align: justify;
 }
 .compositor textarea::placeholder { color: var(--texto-secundario); }
-.compositor textarea, .balao-mensagem { font-family: var(--fonte-pixel); font-size: 1.15rem; }
+.compositor textarea, .balao-mensagem { font-family: var(--fonte-pixel); font-size: .95rem; }
 .compositor-adaptavel textarea { resize: none; }
 .compositor textarea:focus-visible { outline: none; }
-#estado-envio { color: var(--texto-secundario); margin: 0 0 .35rem .75rem; font-size: 1rem; }
+#estado-envio { color: var(--texto-secundario); margin: 0 0 .35rem .75rem; font-size: .9rem; }
 #estado-envio:empty { display: none; }
 .erro, .errorlist { color: var(--erro); }
 .errorlist { font-size: 1rem; margin: .25rem 0; padding-inline-start: 1.15rem; }
@@ -343,7 +344,7 @@ button:disabled { cursor: not-allowed; }
   background: var(--balao-bot);
   color: var(--texto);
   overflow-wrap: anywhere;
-  text-align: left;
+  text-align: justify;
 }
 .mensagem-usuario .balao-mensagem { background: var(--balao-usuario); }
 .orelhas-balao::before, .orelhas-balao::after, .balao-mensagem::after {
@@ -378,6 +379,7 @@ button:disabled { cursor: not-allowed; }
   color: var(--texto-secundario);
   overflow-wrap: anywhere;
   font-size: .89rem;
+  text-align: justify;
 }
 .fontes-mensagem summary { cursor: pointer; font-weight: 650; }
 .fontes-mensagem[open] { border-top: 1px solid var(--borda); }

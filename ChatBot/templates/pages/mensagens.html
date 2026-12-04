@@ -22,7 +22,7 @@
         {% timezone "America/Sao_Paulo" %}
           <time class="horario" datetime="{{ mensagem.criada_em|date:'c' }}">{{ mensagem.criada_em|date:'SHORT_DATETIME_FORMAT' }}</time>
         {% endtimezone %}
-        {% if mensagem.eh_do_bot and mensagem.resposta_rag.citacoes %}
+        {% if mensagem.eh_do_bot and mensagem.resposta_rag.citacoes and mensagem.resposta_rag.status != "abstencao" and mensagem.resposta_rag.status != "solicitar_dados" %}
           <details class="fontes-mensagem">
             <summary>{% translate "Fontes da resposta" %}</summary>
             <ol>

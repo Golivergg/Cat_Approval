@@ -131,7 +131,7 @@ Trocar somente o modelo de resposta não exige reindexar.
 
 O recorte atual usa 1.000 caracteres por trecho e sobreposição de 200.
 A busca retorna até seis trechos de regra e acrescenta suas transições.
-A saída da LLM usa `RAG_MAX_ANSWER_TOKENS`, com padrão de 700 tokens.
+A saída da LLM usa `RAG_MAX_ANSWER_TOKENS`, com padrão de 700 tokens. A conexão solicita raciocínio desativado e resposta em JSON, reservando esse limite para a resposta e suas citações.
 As demais variáveis RAG_* do .env.example ainda não são lidas pelo rag.py;
 o recorte e a quantidade de trechos permanecem nas constantes e na busca.
 
@@ -243,8 +243,7 @@ o chat. Visitantes mantêm as regras anteriores de sessão, aba e expiração.
 Cumprimentos, agradecimentos e despedidas simples recebem respostas locais, sem consumir a API.
 Se houver cumprimento junto de uma dúvida, a resposta cumprimenta e mantém a consulta ao RAG, com fontes ou indicação de revisão humana.
 
-O histórico é exibido, mas somente a pergunta atual é enviada ao RAG; memória
-de conversa e coleta de datas em mensagens seguintes ainda não foram implementadas.
+O RAG usa memória curta do mesmo chat: até seis mensagens anteriores, com até 1.500 caracteres cada e 6.000 no total. O histórico já salvo é reutilizado ao reabrir a conversa, sem misturar contas ou abas de visitantes. Isso acrescenta contexto às consultas e consome tokens de entrada, sem uma chamada extra de resumo. A extração automática de datas do evento ainda não foi implementada.
 
 A chave fica no servidor. Alterações no .env exigem reiniciar o Django para
 recriar os clientes dos modelos. Falhas do serviço exibem uma mensagem genérica
@@ -288,3 +287,7 @@ Referências:
 - [ChatOpenRouter](https://reference.langchain.com/python/langchain-openrouter/chat_models/ChatOpenRouter)
 - [Embeddings OpenRouter](https://openrouter.ai/docs/api_reference/embeddings)
 - [Chroma com LangChain](https://docs.langchain.com/oss/python/integrations/vectorstores/chroma)
+
+Os chats recebem automaticamente um título de até 72 caracteres a partir da primeira pergunta, sem chamada adicional à IA. Cumprimentos não fixam o tema; o título permanece no histórico e é atualizado na barra lateral sem recarregar a tela.
+
+O agente usa a mesma LLM e pode reformular uma busca ou solicitar dados mínimos. O limite é de duas rodadas por mensagem, com no máximo duas chamadas à LLM; cada rodada pode acompanhar referências documentais limitadas. Os embeddings apenas localizam trechos. Fontes, vigência e citações permanecem sob validação do servidor. O status solicitar_dados mantém a conversa aberta, sem fontes e sem encaminhamento humano automático. Não há acesso à web nem execução de operações.

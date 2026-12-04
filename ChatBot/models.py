@@ -1,3 +1,5 @@
+import re
+
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
@@ -28,6 +30,13 @@ class Visitante(models.Model):
 
 class Chat(models.Model):
     conta = models.ForeignKey(Usuario, models.CASCADE)
+    titulo = models.CharField(max_length=72, blank=True, default='')
+
+    @staticmethod
+    def gerar_titulo(pergunta):
+        texto = ' '.join(pergunta.split())
+        texto = re.sub(r'^(?:bom dia|boa tarde|boa noite|olá|ola|oi|hello|hi|good morning|good afternoon|good evening)\b[\s,!.:;?—-]*', '', texto, flags=re.IGNORECASE) or texto
+        return texto if len(texto) <= 72 else texto[:71].rstrip() + '…'
 
 
 class MensagemChatBot(models.Model):
